@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="高一化学">
+<title>高一化学 · 课后巩固学习网（人教必修一）</title>
+<style>
+/* ===== 基础变量 ===== */
+:root{
+  --blue:#2563eb; --blue-deep:#1e40af; --blue-soft:#dbeafe;
+  --green:#0d9488; --green-soft:#ccfbf1;
+  --amber:#d97706; --amber-soft:#fef3c7;
+  --red:#dc2626; --red-soft:#fee2e2;
+  --ink:#1e293b; --ink-2:#475569; --ink-3:#94a3b8;
+  --line:#e2e8f0; --bg:#f1f5f9; --card:#ffffff;
+  --shadow:0 1px 3px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.04);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+
+/* ===== 暗色主题 ===== */
+body.dark{
+  --blue:#60a5fa; --blue-deep:#93c5fd; --blue-soft:#1e3a5f;
+  --green:#2dd4bf; --green-soft:#134e4a;
+  --amber:#fbbf24; --amber-soft:#78350f;
+  --red:#f87171; --red-soft:#7f1d1d;
+  --ink:#e2e8f0; --ink-2:#cbd5e1; --ink-3:#64748b;
+  --line:#334155; --bg:#0f172a; --card:#1e293b;
+  --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.2);
+}
+body.dark .topbar,body.dark .sidebar,body.dark .rightbar{background:#16213a}
+body.dark .dia-fill{opacity:.9}
+
+/* ===== 顶部导航 ===== */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1600px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:10px 22px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;flex-shrink:0}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--green));color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(37,99,235,.25)}
+.logo-text strong{display:block;font-size:16px;letter-spacing:.5px}
+.logo-text small{display:block;font-size:11px;color:var(--ink-3)}
+.main-nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.nav-btn{border:0;background:transparent;color:var(--ink-2);padding:8px 12px;border-radius:9px;font-size:13.5px;font-weight:600;transition:.18s;white-space:nowrap}
+.nav-btn:hover{background:var(--blue-soft);color:var(--blue-deep)}
+.nav-btn.active{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.25)}
+.nav-badge{display:inline-block;min-width:18px;padding:0 5px;background:var(--red);color:#fff;border-radius:9px;font-size:11px;line-height:18px;text-align:center;margin-left:2px}
+.topbar-tools{display:flex;align-items:center;gap:8px}
+.search-wrap{position:relative}
+.search-wrap input{width:210px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-size:13px;outline:none;transition:.2s}
+.search-wrap input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.search-result{position:absolute;top:110%;right:0;width:320px;max-height:380px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);display:none;padding:6px}
+.search-result.show{display:block}
+.search-result .sr-item{padding:9px 11px;border-radius:8px;cursor:pointer;font-size:13px}
+.search-result .sr-item:hover{background:var(--blue-soft)}
+.search-result .sr-item small{display:block;color:var(--ink-3);font-size:11px}
+.search-result .sr-empty{padding:16px;text-align:center;color:var(--ink-3);font-size:13px}
+.theme-btn{border:1px solid var(--line);background:var(--card);color:var(--ink-2);width:36px;height:36px;border-radius:9px;font-size:17px}
+.theme-btn:hover{color:var(--blue);border-color:var(--blue)}
+.menu-toggle{display:none;border:0;background:transparent;color:var(--ink);font-size:22px}
+.sidebar-toggle{display:none;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:9px;padding:7px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.sidebar-toggle:hover{color:var(--blue);border-color:var(--blue)}
+.sidebar-mask{display:none}
+
+/* ===== 三栏布局 ===== */
+.layout{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr) 220px;gap:20px;padding:20px 22px 60px;align-items:start}
+
+/* ===== 左侧目录 ===== */
+.sidebar,.rightbar{position:sticky;top:76px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.sidebar-title{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:1px;margin-bottom:12px;text-transform:uppercase}
+.tree-home,.tree-item{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink-2);padding:8px 10px;border-radius:8px;font-size:13px;margin-bottom:2px;transition:.15s;position:relative}
+.tree-item:hover,.tree-home:hover{background:var(--blue-soft);color:var(--blue-deep)}
+.tree-item.active,.tree-home.active{background:var(--blue-soft);color:var(--blue-deep);font-weight:700}
+.tree-group{margin-top:14px}
+.tree-group-head{font-size:12.5px;font-weight:700;color:var(--ink);padding:6px 10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tree-group .tree-item{padding-left:20px;font-size:12.5px}
+.tree-tag{font-size:10px;font-weight:600;color:var(--green);background:var(--green-soft);padding:1px 6px;border-radius:20px}
+.dot-key{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-left:4px;vertical-align:middle}
+.sidebar-foot{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-3)}
+
+/* ===== 主内容 ===== */
+.content{min-width:0}
+.page{display:none;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Hero */
+.hero{background:linear-gradient(120deg,var(--blue-deep),var(--blue) 55%,var(--green));color:#fff;border-radius:18px;padding:38px 40px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;border:1px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 40px rgba(255,255,255,.05),0 0 0 80px rgba(255,255,255,.04)}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:20px;font-size:12px;margin-bottom:14px}
+.hero h1{font-size:32px;font-weight:800;letter-spacing:1px;margin-bottom:10px}
+.hero p{max-width:660px;font-size:14.5px;opacity:.95}
+.hero-actions{display:flex;gap:12px;margin-top:22px;position:relative;z-index:1}
+.btn{border:0;padding:11px 22px;border-radius:10px;font-size:14px;font-weight:700;transition:.18s}
+.btn-primary{background:#fff;color:var(--blue-deep)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.15)}
+.btn-ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* 通用区块标题 */
+.section-head{display:flex;align-items:baseline;gap:14px;margin:30px 2px 14px}
+.section-head h2{font-size:19px;font-weight:800}
+.section-head span{font-size:12px;color:var(--ink-3)}
+.notice-card{display:flex;gap:14px;align-items:flex-start;background:var(--amber-soft);border:1px solid rgba(217,119,6,.25);border-radius:12px;padding:16px 18px;margin-top:20px;font-size:13.5px;color:var(--ink-2)}
+.notice-card.small{margin:0 0 18px}
+.notice-icon{font-size:22px;flex-shrink:0}
+
+/* 路线图 */
+.roadmap{display:flex;align-items:stretch;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.road-step{flex:1;text-align:center;padding:12px 8px;background:var(--bg);border-radius:11px;position:relative}
+.road-num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-bottom:6px}
+.road-step b{display:block;font-size:13.5px}
+.road-step small{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-top:4px}
+.road-arrow{align-self:center;color:var(--blue);font-size:20px;font-weight:700;flex-shrink:0}
+
+/* 章节卡片 */
+.chapter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.chapter-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;cursor:pointer;transition:.2s;box-shadow:var(--shadow)}
+.chapter-card:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 12px 28px rgba(37,99,235,.12)}
+.cc-top{display:flex;justify-content:space-between;align-items:center}
+.cc-num{font-size:11.5px;color:var(--blue);font-weight:700;letter-spacing:1px}
+.chapter-card h3{font-size:16px;margin:8px 0 6px}
+.chapter-card p{font-size:12.5px;color:var(--ink-3);min-height:40px}
+.cc-bar{height:5px;background:var(--bg);border-radius:3px;margin-top:10px;overflow:hidden}
+.cc-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:3px;transition:width .4s}
+.cc-prog{font-size:11px;color:var(--ink-3);display:block;margin-top:5px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;font-size:12px;color:var(--ink-3);padding:14px;background:var(--card);border:1px dashed var(--line);border-radius:10px}
+.legend span{display:flex;align-items:center;gap:6px}
+
+/* 等级标签 */
+.lvl{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;font-style:normal;white-space:nowrap}
+.lvl-key{background:var(--red-soft);color:var(--red)}
+.lvl-imp{background:var(--blue-soft);color:var(--blue-deep)}
+.lvl-basic{background:var(--bg);color:var(--ink-3);border:1px solid var(--line)}
+body.dark .lvl-basic{background:#334155;color:var(--ink-2)}
+
+/* ===== 章节学习页 ===== */
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.page-head h1{font-size:24px;font-weight:800}
+.page-head .sub{font-size:13px;color:var(--ink-3);margin-top:2px}
+.chapter-switch{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:11px;border:1px solid var(--line)}
+.cs-btn{border:0;background:transparent;color:var(--ink-2);padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600}
+.cs-btn.active{background:var(--blue);color:#fff}
+.chapter-body{display:none}
+.chapter-body.active{display:block;animation:fadeIn .3s}
+.chapter-banner{background:linear-gradient(120deg,var(--blue-deep),var(--blue));color:#fff;border-radius:14px;padding:24px 26px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.chapter-banner.ch2{background:linear-gradient(120deg,#0f766e,#0d9488)}
+.chapter-banner.ch3{background:linear-gradient(120deg,#b45309,#d97706)}
+.chapter-banner.ch4{background:linear-gradient(120deg,#6d28d9,#7c3aed)}
+.cb-num{font-size:12px;opacity:.85;letter-spacing:2px}
+.chapter-banner h2{font-size:22px;margin:3px 0 5px}
+.chapter-banner p{font-size:13px;opacity:.9}
+.cb-meta{display:flex;gap:8px;flex-wrap:wrap}
+.chapter-banner .lvl{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.35)}
+
+.sec-block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+.sec-title{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--blue-soft),transparent 60%)}
+.sec-id{font-size:13px;font-weight:800;color:var(--blue);background:var(--card);padding:3px 9px;border-radius:7px}
+.sec-title h3{font-size:17px;flex:1}
+.module{padding:18px 20px;border-bottom:1px dashed var(--line)}
+.module:last-child{border-bottom:0}
+.module h4{font-size:14px;font-weight:800;margin-bottom:12px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.m-ico{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;border-radius:7px;background:var(--blue-soft);font-size:13px}
+.kp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.kp-card{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:9px;padding:13px 15px;font-size:13px;color:var(--ink-2)}
+.kp-card b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:4px}
+.module-warn{background:var(--red-soft);border-left:4px solid var(--red)}
+.module-warn .m-ico{background:rgba(220,38,38,.15)}
+.mistake-list{list-style:none;font-size:13px;color:var(--ink-2)}
+.mistake-list li{padding:6px 0 6px 22px;position:relative}
+.mistake-list li:before{content:"✕";position:absolute;left:2px;color:var(--red);font-weight:800}
+.module-story{background:var(--amber-soft);border-left:4px solid var(--amber)}
+.module-story .m-ico{background:rgba(217,119,6,.15)}
+.story-box{font-size:13px;color:var(--ink-2)}
+.story-box b{display:block;color:var(--amber);font-size:14px;margin-bottom:5px}
+.module-metaphor{background:var(--green-soft);border-left:4px solid var(--green)}
+.module-metaphor .m-ico{background:rgba(13,148,136,.15)}
+.module-metaphor p{font-size:13px;color:var(--ink-2)}
+.visual-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.vt-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink-2);padding:6px 14px;border-radius:8px;font-size:12.5px}
+.vt-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.visual-panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto}
+.visual-panel.active{display:block}
+.dia{width:100%;height:auto;min-width:520px}
+.dia text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+/* SVG 颜色用硬编码色值，避免部分安卓浏览器/WebView 不解析 SVG 上的 CSS 变量而显示黑块 */
+.dia-root{fill:#2563eb;stroke:#1e40af;stroke-width:1}
+.dia-n1{fill:#dbeafe;stroke:#2563eb;stroke-width:1.2}
+.dia-n2{fill:#fee2e2;stroke:#dc2626;stroke-width:1.2}
+.dia-n3{fill:#ccfbf1;stroke:#0d9488;stroke-width:1.2}
+.dia-eq{fill:#ffffff;stroke:#2563eb;stroke-width:1.5}
+.dia-t{fill:#1e293b;font-size:14px;font-weight:700}
+.dia-s{fill:#475569;font-size:13px}
+.dia-h{fill:#1e293b;font-size:14px;font-weight:700}
+.dia-cap{fill:#94a3b8;font-size:11px}
+.dia-eq-t{fill:#1e293b;font-size:15px;font-weight:700}
+.dia-ln{stroke:#94a3b8;stroke-width:1.2;fill:none}
+.dia-ln-a{stroke:#2563eb;stroke-width:1.6;fill:none;marker-end:url(#diaArrow)}
+.dia-ln-b{stroke:#0d9488;stroke-width:1.6;fill:none;marker-end:url(#diaArrow)}
+/* 暗色主题下的 SVG 配色（同样硬编码） */
+body.dark .dia-root{fill:#60a5fa;stroke:#93c5fd}
+body.dark .dia-n1{fill:#1e3a5f;stroke:#60a5fa}
+body.dark .dia-n2{fill:#7f1d1d;stroke:#f87171}
+body.dark .dia-n3{fill:#134e4a;stroke:#2dd4bf}
+body.dark .dia-eq{fill:#1e293b;stroke:#60a5fa}
+body.dark .dia-t,body.dark .dia-eq-t,body.dark .dia-h{fill:#f1f5f9}
+body.dark .dia-s{fill:#cbd5e1}
+body.dark .dia-cap{fill:#94a3b8}
+body.dark .dia-ln{stroke:#64748b}
+body.dark .dia-ln-a{stroke:#60a5fa}
+body.dark .dia-ln-b{stroke:#2dd4bf}
+
+/* ===== 知识深挖模块 ===== */
+.deep-wrap{padding:0 20px 6px}
+.deep-block{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:15px 17px;margin:0 0 12px}
+.deep-block h5{font-size:13.5px;font-weight:800;color:var(--blue-deep);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+body.dark .deep-block h5{color:var(--blue)}
+.deep-block p{font-size:12.8px;color:var(--ink-2);margin:7px 0;line-height:1.7}
+.deep-block b{color:var(--ink)}
+.deep-list{padding-left:20px;font-size:12.8px;color:var(--ink-2)}
+.deep-list li{margin:5px 0;line-height:1.65}
+.formula-line{background:var(--card);border-left:3px solid var(--green);padding:7px 12px;border-radius:6px;font-family:"Cambria Math","Times New Roman",serif;font-size:14px;color:var(--ink);margin:8px 0}
+.mini-table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+.mini-table th,.mini-table td{border:1px solid var(--line);padding:6px 9px;text-align:left;line-height:1.5}
+.mini-table th{background:var(--blue-soft);color:var(--blue-deep);font-weight:700}
+body.dark .mini-table th{color:var(--ink)}
+.mini-table td{color:var(--ink-2)}
+.mini-table tr:nth-child(even) td{background:rgba(148,163,184,.06)}
+
+/* 打卡按钮 */
+.check-btn{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink-3);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;transition:.18s}
+.check-btn:hover{border-color:var(--green);color:var(--green)}
+.cb-box{width:14px;height:14px;border:2px solid var(--ink-3);border-radius:4px;display:inline-block;position:relative}
+.check-btn.done{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.check-btn.done .cb-box{background:var(--green);border-color:var(--green)}
+.check-btn.done .cb-box:after{content:"✓";position:absolute;left:1px;top:-3px;color:#fff;font-size:11px;font-weight:800}
+
+/* ===== 测验卡片 ===== */
+.quiz-slot{padding:16px 20px}
+.quiz-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+.qc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.qc-title{font-size:14px;font-weight:800}
+.qc-tag{font-size:10.5px;color:var(--blue);background:var(--blue-soft);padding:2px 8px;border-radius:20px;font-weight:700}
+.quiz-q{font-size:13.5px;line-height:1.7;margin-bottom:12px}
+.quiz-q .qnum{font-weight:800;color:var(--blue);margin-right:5px}
+.opt{display:block;padding:9px 13px;border:1px solid var(--line);border-radius:9px;margin:7px 0;font-size:13px;cursor:pointer;transition:.15s;color:var(--ink-2)}
+.opt:hover{border-color:var(--blue);background:var(--blue-soft)}
+.opt.selected{border-color:var(--blue);background:var(--blue-soft);font-weight:700;color:var(--blue-deep)}
+.opt.correct{border-color:var(--green);background:var(--green-soft);color:var(--green);font-weight:700}
+.opt.wrong{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.qc-actions{display:flex;gap:10px;margin-top:12px;align-items:center}
+.btn-sm{padding:7px 16px;font-size:12.5px;border:0;border-radius:8px;font-weight:700}
+.btn-submit{background:var(--blue);color:#fff}
+.btn-submit:hover{background:var(--blue-deep)}
+.btn-reset{background:var(--bg);color:var(--ink-2);border:1px solid var(--line)}
+.qc-feedback{margin-top:12px;padding:12px 14px;border-radius:9px;font-size:13px;display:none;line-height:1.7}
+.qc-feedback.show{display:block}
+.qc-feedback.ok{background:var(--green-soft);color:var(--green)}
+.qc-feedback.no{background:var(--red-soft);color:var(--red)}
+.qc-feedback b{display:block;margin-bottom:4px}
+.qc-qrow{padding:14px 0;border-bottom:1px dashed var(--line)}
+.qc-qrow:last-child{border-bottom:0}
+.quiz-bank{display:grid;gap:14px}
+.quiz-filter{display:flex;gap:6px;flex-wrap:wrap}
+.qf-btn{border:1px solid var(--line);background:var(--card);color:var(--ink-2);padding:7px 14px;border-radius:8px;font-size:12.5px}
+.qf-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ===== 专题页 ===== */
+.topic-list{display:grid;gap:16px}
+.topic-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.topic-head{display:flex;gap:14px;padding:18px 20px;background:linear-gradient(90deg,var(--green-soft),transparent);align-items:flex-start}
+.topic-ico{font-size:24px}
+.topic-head h3{font-size:16px;margin-bottom:4px}
+.topic-head p{font-size:13px;color:var(--ink-2)}
+.method-card{margin:0 20px;background:var(--bg);border:1px dashed var(--green);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--ink-2)}
+.method-card b{display:block;color:var(--green);margin-bottom:6px}
+.method-card ol{padding-left:20px}
+.method-card li{margin:4px 0}
+
+/* ===== 错题本 ===== */
+.mistake-stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.ms-item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 18px;min-width:120px;text-align:center}
+.ms-item b{display:block;font-size:22px;color:var(--blue)}
+.ms-item small{font-size:12px;color:var(--ink-3)}
+.mistake-list-page{display:grid;gap:12px}
+.mb-item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:11px;padding:15px 18px}
+.mb-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.mb-src{font-size:11.5px;color:var(--blue);background:var(--blue-soft);padding:2px 9px;border-radius:20px;font-weight:700}
+.mb-q{font-size:13.5px;font-weight:700;line-height:1.6}
+.mb-meta{font-size:12px;color:var(--ink-3);margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+.mb-del{border:0;background:var(--red-soft);color:var(--red);padding:4px 10px;border-radius:7px;font-size:11.5px;font-weight:700}
+.empty-state{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:50px 20px;text-align:center;color:var(--ink-3)}
+.empty-state .es-ico{font-size:40px;margin-bottom:10px}
+.empty-state b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+
+/* ===== 实验页 ===== */
+.safety-banner{display:flex;gap:14px;background:var(--red-soft);border:1px solid rgba(220,38,38,.3);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.safety-ico{font-size:24px}
+.safety-banner b{color:var(--red)}
+.safety-banner p{font-size:13px;color:var(--ink-2);margin-top:3px}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.lab-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.lab-num{display:inline-block;font-size:11px;font-weight:800;color:var(--green);background:var(--green-soft);padding:3px 10px;border-radius:20px;margin-bottom:8px}
+.lab-card h3{font-size:16px;margin-bottom:12px}
+.lab-flow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:14px;font-size:11.5px}
+.lab-flow span{background:var(--bg);border:1px solid var(--line);padding:3px 8px;border-radius:6px;color:var(--ink-2)}
+.lab-card p{font-size:12.8px;color:var(--ink-2);margin-bottom:8px}
+
+/* ===== 右侧栏 ===== */
+.progress-card{text-align:center}
+.pc-title{font-size:13px;font-weight:800;text-align:left;margin-bottom:14px}
+.progress-ring{position:relative;width:120px;height:120px;margin:0 auto}
+.progress-ring svg{width:120px;height:120px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--bg);stroke-width:10}
+.ring-fg{fill:none;stroke:var(--blue);stroke-width:10;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .5s}
+.dark .ring-bg{stroke:#334155}
+.ring-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.ring-label b{display:block;font-size:24px;color:var(--blue)}
+.ring-label small{font-size:11px;color:var(--ink-3)}
+.pc-detail{font-size:12px;color:var(--ink-3);margin:12px 0}
+.pc-reset{border:1px solid var(--line);background:var(--bg);color:var(--ink-3);padding:6px 12px;border-radius:7px;font-size:11.5px}
+.tip-card{margin-top:16px;background:var(--amber-soft);border:1px solid rgba(217,119,6,.2);border-radius:11px;padding:14px}
+.tip-head{font-size:12px;font-weight:800;color:var(--amber);margin-bottom:7px}
+.tip-body{font-size:12.5px;color:var(--ink-2);line-height:1.6;min-height:40px}
+.tip-next{border:0;background:transparent;color:var(--amber);font-size:11.5px;font-weight:700;margin-top:8px;padding:0}
+.right-note{margin-top:16px;font-size:11.5px;color:var(--ink-3);line-height:1.6;padding:12px;background:var(--green-soft);border-radius:10px}
+
+/* ===== 弹层 ===== */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;backdrop-filter:blur(3px)}
+.modal.show{display:flex}
+.modal-inner{background:var(--card);border-radius:16px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.modal-head h3{font-size:17px}
+.modal-close{border:0;background:var(--bg);color:var(--ink-2);width:30px;height:30px;border-radius:8px;font-size:17px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:11px 22px;border-radius:10px;font-size:13px;z-index:200;box-shadow:var(--shadow);animation:fadeIn .25s}
+
+/* ===== 响应式 ===== */
+@media(max-width:1200px){
+  .layout{grid-template-columns:210px minmax(0,1fr)}
+  .rightbar{display:none}
+}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding:14px}
+  .sidebar{display:none;position:fixed;left:0;top:60px;bottom:0;width:240px;z-index:60;border-radius:0;overflow:auto}
+  .sidebar.open{display:block;box-shadow:6px 0 24px rgba(0,0,0,.18)}
+  .menu-toggle{display:block}
+  .sidebar-toggle{display:inline-flex}
+  .sidebar-mask{display:block;position:fixed;top:58px;left:0;right:0;bottom:0;z-index:55;background:rgba(15,23,42,.42);opacity:0;visibility:hidden;transition:.2s}
+  .sidebar-mask.show{opacity:1;visibility:visible}
+  .topbar-inner{padding:9px 14px;gap:12px}
+  .main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--card);padding:10px 14px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .main-nav.open{display:flex}
+  .search-wrap input{width:150px}
+  .hero{padding:28px 24px}
+  .hero h1{font-size:25px}
+  .chapter-grid{grid-template-columns:1fr}
+  .roadmap{flex-wrap:wrap}
+  .road-step{min-width:42%}
+  .road-arrow{display:none}
+}
+@media(max-width:560px){
+  .search-wrap{display:none}
+  .kp-grid{grid-template-columns:1fr}
+  .page-head h1{font-size:20px}
+  .sec-title{flex-wrap:wrap}
+  .dia{min-width:480px}
+}
+
+/* ============ 配套网课视频区（知识学习中心） ============ */
+.video-slot{margin:14px 0 4px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--blue-soft)}
+.video-slot-head{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:13px;font-weight:700;color:var(--blue-deep)}
+.video-slot-head .vs-tag{font-size:11px;background:var(--blue);color:#fff;border-radius:6px;padding:1px 7px;font-weight:600}
+.video-slot-head .vs-status{margin-left:auto;font-weight:500;font-size:12px}
+.video-body{background:#0b1220;aspect-ratio:16/9;position:relative}
+.video-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#cbd5e1;font-size:13px;text-align:center;padding:0 20px}
+.video-placeholder .vp-btn{margin-top:6px;display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;padding:7px 16px;border-radius:9px;font-weight:700;font-size:13px;text-decoration:none}
+.video-placeholder .vp-btn:hover{filter:brightness(1.1)}
+.video-placeholder b{color:#fff;font-size:14px}
+
+</style>
+</head>
+<body>
+
+<!-- ============ 顶部导航 ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo" data-page="home">
+      <span class="logo-mark">化</span>
+      <div class="logo-text"><strong>高一化学</strong><small>课后巩固学习网</small></div>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <button class="nav-btn active" data-page="home">首页导览</button>
+      <button class="nav-btn" data-page="chapters">章节学习</button>
+      <button class="nav-btn" data-page="topics">专题突破</button>
+      <button class="nav-btn" data-page="quiz">习题测评</button>
+      <button class="nav-btn" data-page="mistakes">我的错题本 <span class="nav-badge" id="mistakeCount">0</span></button>
+      <button class="nav-btn" data-page="lab">实验与安全</button>
+      <button class="nav-btn" data-page="game">🎮 游戏闯关</button>
+      <button class="nav-btn" data-page="board">💬 留言互助板</button>
+    </nav>
+    <div class="topbar-tools">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="搜索知识点 / 题眼…" autocomplete="off">
+        <div class="search-result" id="searchResult"></div>
+      </div>
+      <button class="theme-btn" id="themeBtn" title="切换明暗">◐</button>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" title="章节目录">☰ 目录</button>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+  </div>
+</header>
+
+<div class="sidebar-mask" id="sidebarMask"></div>
+
+<div class="layout">
+
+  <!-- ============ 左侧章节树 ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-title">章节目录</div>
+    <button class="tree-item tree-home active" data-page="home">◈ 学习路线图</button>
+    <div class="tree-group">
+      <div class="tree-group-head">第一章 物质及其变化 <span class="tree-tag">基础</span></div>
+      <button class="tree-item" data-chapter="1" data-sec="1">1.1 物质的分类及转化</button>
+      <button class="tree-item" data-chapter="1" data-sec="2">1.2 离子反应 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="1" data-sec="3">1.3 氧化还原反应 <span class="dot-key"></span></button>
+    </div>
+    <div class="tree-group">
+      <div class="tree-group-head">第二章 钠和氯 <span class="tree-tag">含计算</span></div>
+      <button class="tree-item" data-chapter="2" data-sec="1">2.1 钠及其化合物</button>
+      <button class="tree-item" data-chapter="2" data-sec="2">2.2 氯及其化合物</button>
+      <button class="tree-item" data-chapter="2" data-sec="3">2.3 物质的量 <span class="dot-key"></span></button>
+    </div>
+    <div class="tree-group">
+      <div class="tree-group-head">第三章 铁 金属材料 <span class="tree-tag">重点</span></div>
+      <button class="tree-item" data-chapter="3" data-sec="1">3.1 铁及其化合物 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="3" data-sec="2">3.2 金属材料</button>
+    </div>
+    <div class="tree-group">
+      <div class="tree-group-head">第四章 物质结构 元素周期律 <span class="tree-tag">重点</span></div>
+      <button class="tree-item" data-chapter="4" data-sec="1">4.1 原子结构与元素周期表</button>
+      <button class="tree-item" data-chapter="4" data-sec="2">4.2 元素周期律 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="4" data-sec="3">4.3 化学键 <span class="dot-key"></span></button>
+    </div>
+    <div class="sidebar-foot">★ 标记为期末高频考点</div>
+  </aside>
+
+  <!-- ============ 主内容区 ============ -->
+  <main class="content" id="content">
+
+    <!-- ---------- 页面：首页 ---------- -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-badge">人教必修一 · 高一上学期</div>
+        <h1>把碎知识，串成一张网</h1>
+        <p>你好，我是林素。化学难在"知识点碎、推断链长、计算综合"。这里每一章都按 <b>核心知识点 → 易错点 → 小故事 → 图像化 → 生活比喻 → 配套习题</b> 排好，陪你把网一张张织起来。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-page="chapters">开始第一章</button>
+          <button class="btn btn-ghost" data-page="quiz">先做诊断题</button>
+        </div>
+      </div>
+
+      <div class="section-head"><h2>学习路线图</h2><span>建议按箭头顺序推进</span></div>
+      <div class="roadmap">
+        <div class="road-step"><span class="road-num">1</span><b>建分类网</b><small>物质分类及转化<br>先搭书架再放书</small></div>
+        <div class="road-arrow">→</div>
+        <div class="road-step"><span class="road-num">2</span><b>练两类反应</b><small>离子反应 + 氧化还原<br>两条主线打底</small></div>
+        <div class="road-arrow">→</div>
+        <div class="road-step"><span class="road-num">3</span><b>抓元素主线</b><small>钠氯铁<br>位—构—性串起来</small></div>
+        <div class="road-arrow">→</div>
+        <div class="road-step"><span class="road-num">4</span><b>算与结构</b><small>物质的量 + 周期律<br>计算地基 + 规律</small></div>
+      </div>
+
+      <div class="notice-card">
+        <div class="notice-icon">💡</div>
+        <div><b>林素老师的话：</b>物质的量（2.3）是整册计算的地基，离子反应和氧化还原是推断的骨架。这四块吃透了，后面水解、电化学都顺畅。别急着刷难题，先把网搭起来。</div>
+      </div>
+
+      <div class="section-head"><h2>四章速览</h2><span>点击卡片进入章节</span></div>
+      <div class="chapter-grid" id="chapterGrid">
+        <div class="chapter-card" data-chapter="1" data-sec="1">
+          <div class="cc-top"><span class="cc-num">第一章</span><span class="lvl lvl-basic">○ 基础</span></div>
+          <h3>物质及其变化</h3>
+          <p>分类与转化 · 离子反应 ★★ · 氧化还原 ★★</p>
+          <div class="cc-bar"><i style="width:0%"></i></div><small class="cc-prog">进度 0%</small>
+        </div>
+        <div class="chapter-card" data-chapter="2" data-sec="1">
+          <div class="cc-top"><span class="cc-num">第二章</span><span class="lvl lvl-key">★★ 含计算</span></div>
+          <h3>海水中的重要元素——钠和氯</h3>
+          <p>钠及其化合物 · 氯及其化合物 · 物质的量 ★★</p>
+          <div class="cc-bar"><i style="width:0%"></i></div><small class="cc-prog">进度 0%</small>
+        </div>
+        <div class="chapter-card" data-chapter="3" data-sec="1">
+          <div class="cc-top"><span class="cc-num">第三章</span><span class="lvl lvl-key">★★ 重点</span></div>
+          <h3>铁 金属材料</h3>
+          <p>铁三角 ★★ · 金属材料 ○ · 实验活动2</p>
+          <div class="cc-bar"><i style="width:0%"></i></div><small class="cc-prog">进度 0%</small>
+        </div>
+        <div class="chapter-card" data-chapter="4" data-sec="1">
+          <div class="cc-top"><span class="cc-num">第四章</span><span class="lvl lvl-key">★★ 重点</span></div>
+          <h3>物质结构 元素周期律</h3>
+          <p>原子结构 · 元素周期律 ★★ · 化学键 ★★</p>
+          <div class="cc-bar"><i style="width:0%"></i></div><small class="cc-prog">进度 0%</small>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><i class="lvl lvl-key">★★</i> 核心重点（期末必考 / 高考高频）</span>
+        <span><i class="lvl lvl-imp">★</i> 重要（需理解应用）</span>
+        <span><i class="lvl lvl-basic">○</i> 基础了解</span>
+      </div>
+    </section>
+
+    <!-- ---------- 页面：章节学习 ---------- -->
+    <section class="page" id="page-chapters">
+      <div class="page-head">
+        <div>
+          <h1>📖 知识学习中心</h1>
+          <p class="sub">每节顶部已配「📺 配套网课」视频区 · 文字精讲 + 视频双管齐下</p>
+        </div>
+        <div class="chapter-switch" id="chapterSwitch">
+          <button class="cs-btn active" data-chapter="1">第一章</button>
+          <button class="cs-btn" data-chapter="2">第二章</button>
+          <button class="cs-btn" data-chapter="3">第三章</button>
+          <button class="cs-btn" data-chapter="4">第四章</button>
+        </div>
+      </div>
+
+      <!-- ===== 第一章 ===== -->
+      <div class="chapter-body active" data-chapter-body="1">
+        <div class="chapter-banner">
+          <div><span class="cb-num">第一章</span><h2>物质及其变化</h2><p>先建"分类书架"，再练两条反应主线——这是全册的地基章。</p></div>
+          <div class="cb-meta"><span class="lvl lvl-basic">○ 1.1 基础</span><span class="lvl lvl-key">★★ 1.2 核心</span><span class="lvl lvl-key">★★ 1.3 核心</span></div>
+        </div>
+
+        <!-- 1.1 -->
+        <article class="sec-block" id="sec-1-1">
+          <div class="sec-title"><span class="sec-id">1.1</span><h3>物质的分类及转化</h3><span class="lvl lvl-basic">○ 基础了解</span></div>
+
+          <div class="module">
+            <h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>两种分类法</b><p>树状分类（像家谱，一层层分）与交叉分类（同一物质可归不同类，如 Na<sub>2</sub>CO<sub>3</sub> 既是钠盐又是碳酸盐）。</p></div>
+              <div class="kp-card"><b>分散系三兄弟</b><p>按分散质粒子直径分：溶液（&lt;1nm）、胶体（1~100nm）、浊液（&gt;100nm）。<b>本质区别是粒子直径</b>，丁达尔效应只是鉴别现象。</p></div>
+              <div class="kp-card"><b>物质转化</b><p>化合、分解、置换、复分解四大基本反应；氧化还原与四大反应的关系是"交叉"不是"包含"。</p></div>
+            </div>
+          </div>
+
+          <div class="module module-warn">
+            <h4><span class="m-ico">⚠</span>易错点（考试爱挖的坑）</h4>
+            <ul class="mistake-list">
+              <li>胶体是<b>混合物</b>不是纯净物；丁达尔效应是<b>物理变化</b>（光的散射），不是化学变化。</li>
+              <li>过滤<b>不能</b>分离胶体粒子与溶液（胶粒能透过滤纸），要用渗析（半透膜）。</li>
+              <li>"chemical 分类看对象"：树状分类的层级之间必须是<b>包含关系</b>，不能交叉混用。</li>
+            </ul>
+          </div>
+
+          <div class="module module-story">
+            <h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>法拉第给"离子"取名</b><p>1834 年，法拉第研究电解时发现：溶液里有带电的"旅行者"在电极间穿梭。他借希腊语 ion（意为"行走者"）命名为"离子"。所以离子方程式里的离子，真的像一群赶路的人——这正是 1.2 离子反应的画面感来源。</p></div>
+          </div>
+
+          <div class="module">
+            <h4><span class="m-ico">🖼</span>图像化呈现</h4>
+            <div class="visual-tabs" data-visual-group="1-1">
+              <button class="vt-btn active" data-vt="tree">结构图：树状分类</button>
+              <button class="vt-btn" data-vt="flow">示意图：分散系比较</button>
+            </div>
+            <div class="visual-panel active" data-vp="tree">
+              <svg viewBox="0 0 640 260" class="dia">
+                <rect x="270" y="12" width="100" height="34" rx="8" class="dia-root"/><text x="320" y="34" class="dia-t" text-anchor="middle">物质</text>
+                <line x1="300" y1="46" x2="150" y2="80" class="dia-ln"/><line x1="340" y1="46" x2="490" y2="80" class="dia-ln"/>
+                <rect x="60" y="80" width="180" height="34" rx="8" class="dia-n1"/><text x="150" y="102" class="dia-t" text-anchor="middle">纯净物</text>
+                <rect x="400" y="80" width="180" height="34" rx="8" class="dia-n2"/><text x="490" y="102" class="dia-t" text-anchor="middle">混合物</text>
+                <line x1="120" y1="114" x2="90" y2="150" class="dia-ln"/><line x1="180" y1="114" x2="210" y2="150" class="dia-ln"/>
+                <rect x="20" y="150" width="140" height="34" rx="8" class="dia-n1"/><text x="90" y="172" class="dia-s" text-anchor="middle">单质</text>
+                <rect x="150" y="150" width="140" height="34" rx="8" class="dia-n1"/><text x="220" y="172" class="dia-s" text-anchor="middle">化合物</text>
+                <line x1="430" y1="114" x2="420" y2="150" class="dia-ln"/><line x1="550" y1="114" x2="560" y2="150" class="dia-ln"/>
+                <rect x="350" y="150" width="140" height="34" rx="8" class="dia-n2"/><text x="420" y="172" class="dia-s" text-anchor="middle">溶液</text>
+                <rect x="490" y="150" width="140" height="34" rx="8" class="dia-n2"/><text x="560" y="172" class="dia-s" text-anchor="middle">胶体 / 浊液</text>
+                <text x="320" y="235" class="dia-cap" text-anchor="middle">同一层之间必须是包含关系，交叉分类才可"一物多属"</text>
+              </svg>
+            </div>
+            <div class="visual-panel" data-vp="flow">
+              <svg viewBox="0 0 640 240" class="dia">
+                <text x="40" y="30" class="dia-h">分散质粒子直径 →</text>
+                <rect x="40" y="55" width="170" height="90" rx="10" class="dia-n1"/><text x="125" y="82" class="dia-t" text-anchor="middle">溶液</text><text x="125" y="108" class="dia-s" text-anchor="middle">&lt; 1 nm</text><text x="125" y="130" class="dia-cap" text-anchor="middle">均一稳定·无丁达尔</text>
+                <rect x="235" y="55" width="170" height="90" rx="10" class="dia-n3"/><text x="320" y="82" class="dia-t" text-anchor="middle">胶体</text><text x="320" y="108" class="dia-s" text-anchor="middle">1 ~ 100 nm</text><text x="320" y="130" class="dia-cap" text-anchor="middle">有丁达尔效应</text>
+                <rect x="430" y="55" width="170" height="90" rx="10" class="dia-n2"/><text x="515" y="82" class="dia-t" text-anchor="middle">浊液</text><text x="515" y="108" class="dia-s" text-anchor="middle">&gt; 100 nm</text><text x="515" y="130" class="dia-cap" text-anchor="middle">不均一·静置分层</text>
+                <text x="320" y="190" class="dia-cap" text-anchor="middle">本质区别 = 粒子直径；丁达尔效应只是"看得到"的现象</text>
+                <text x="320" y="215" class="dia-cap" text-anchor="middle">胶粒能透过滤纸 → 过滤无效，渗析（半透膜）才行</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="module module-metaphor">
+            <h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>分类就像<b>整理图书馆</b>：先定"书架规则"（树状分类），同一本书又能贴多个标签（交叉分类）。胶体则是"人数刚好的一群人"——少（溶液）看不出队伍，多（浊液）自己挤成一团坐下，只有"不多不少"时，一束光打过来才看得见队伍（丁达尔）。</p>
+          </div>
+
+          <div class="quiz-slot" data-quiz="1-1"></div>
+        </article>
+
+        <!-- 1.2 -->
+        <article class="sec-block" id="sec-1-2">
+          <div class="sec-title"><span class="sec-id">1.2</span><h3>离子反应</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module">
+            <h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>电解质判断</b><p>在<b>水溶液或熔融态</b>能导电的<b>化合物</b>。酸、碱、盐、活泼金属氧化物、水是电解质；非金属氧化物、NH<sub>3</sub>、多数有机物是非电解质。单质和混合物"既不是也不是"。</p></div>
+              <div class="kp-card"><b>离子方程式四步法</b><p><b>写</b>（写出化学方程式）→ <b>拆</b>（易溶强电解质拆成离子）→ <b>删</b>（删去两边相同的离子）→ <b>查</b>（查原子守恒、电荷守恒）。</p></div>
+              <div class="kp-card"><b>离子共存</b><p>能生成沉淀、气体、弱电解质（水/弱酸/弱碱），或发生氧化还原、双水解的离子不能大量共存。抓<b>题眼</b>：颜色（Cu<sup>2+</sup>蓝、Fe<sup>3+</sup>棕黄）、酸性（H<sup>+</sup>）、碱性（OH<sup>-</sup>）。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn">
+            <h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li><b>"拆"的边界</b>：强酸强碱可溶盐拆；弱酸（CH<sub>3</sub>COOH、H<sub>2</sub>CO<sub>3</sub>）、弱碱、难溶物（BaSO<sub>4</sub>、CaCO<sub>3</sub>）、气体、氧化物、水<b>不拆</b>。</li>
+              <li>BaSO<sub>4</sub> 难溶但<b>是电解质</b>（熔融态导电）；SO<sub>2</sub>、NH<sub>3</sub> 水溶液导电是<b>生成物</b>导电，本身是非电解质。</li>
+              <li>微溶物（Ca(OH)<sub>2</sub>）：反应物为澄清溶液时拆，生成物或浊液时<b>不拆</b>并标 ↓。</li>
+              <li>离子方程式必须<b>电荷守恒</b>：如 Fe + Cu<sup>2+</sup> = Fe<sup>2+</sup> + Cu，两边电荷都是 +2。</li>
+            </ul>
+          </div>
+          <div class="module module-story">
+            <h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>一杯"分家"的盐水</b><p>把 NaCl 溶于水，它并不是"消失"了，而是悄悄拆成 Na<sup>+</sup> 和 Cl<sup>-</sup>，各自带着电荷在水里游。法拉第把这种会"走路"的粒子叫离子。当 Ag<sup>+</sup> 遇上 Cl<sup>-</sup>，两者一"握手"就变成不溶于水的 AgCl 白色沉淀 ↓——离子方程式的本质，就是"谁和谁握手、谁在旁边看"。</p></div>
+          </div>
+          <div class="module">
+            <h4><span class="m-ico">🖼</span>图像化呈现 · 离子方程式四步法流程</h4>
+            <div class="visual-panel active">
+              <svg viewBox="0 0 640 220" class="dia">
+                <rect x="20" y="60" width="120" height="60" rx="10" class="dia-n1"/><text x="80" y="84" class="dia-t" text-anchor="middle">写</text><text x="80" y="106" class="dia-cap" text-anchor="middle">化学方程式</text>
+                <line x1="140" y1="90" x2="175" y2="90" class="dia-ln-a"/>
+                <rect x="175" y="60" width="120" height="60" rx="10" class="dia-n3"/><text x="235" y="84" class="dia-t" text-anchor="middle">拆</text><text x="235" y="106" class="dia-cap" text-anchor="middle">强电解质拆</text>
+                <line x1="295" y1="90" x2="330" y2="90" class="dia-ln-a"/>
+                <rect x="330" y="60" width="120" height="60" rx="10" class="dia-n3"/><text x="390" y="84" class="dia-t" text-anchor="middle">删</text><text x="390" y="106" class="dia-cap" text-anchor="middle">删相同离子</text>
+                <line x1="450" y1="90" x2="485" y2="90" class="dia-ln-a"/>
+                <rect x="485" y="60" width="120" height="60" rx="10" class="dia-n3"/><text x="545" y="84" class="dia-t" text-anchor="middle">查</text><text x="545" y="106" class="dia-cap" text-anchor="middle">原子+电荷守恒</text>
+                <rect x="175" y="155" width="290" height="42" rx="10" class="dia-eq"/><text x="320" y="181" class="dia-eq-t" text-anchor="middle">Ag⁺ + Cl⁻ = AgCl↓</text>
+              </svg>
+            </div>
+          </div>
+          <div class="module module-metaphor">
+            <h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>离子反应像"<b>熟人见面才握手</b>"：一堆人在水里游（自由离子），只有 Ag<sup>+</sup> 撞见 Cl<sup>-</sup> 才会牵手沉淀；Na<sup>+</sup> 和 NO<sub>3</sub><sup>-</sup> 只是路过的"围观群众"，反应前后没变化，写方程式时就要把它们<b>删掉</b>。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="1-2"></div>
+        </article>
+
+        <!-- 1.3 -->
+        <article class="sec-block" id="sec-1-3">
+          <div class="sec-title"><span class="sec-id">1.3</span><h3>氧化还原反应</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module">
+            <h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>两个判断依据</b><p><b>特征</b>：化合价升降；<b>本质</b>：电子转移（得失或偏移）。口诀"升失氧、降得还"——化合价升高、失电子、被氧化，是还原剂。</p></div>
+              <div class="kp-card"><b>氧化剂 vs 还原剂</b><p>氧化剂：得电子、化合价降低、被还原、生成还原产物；还原剂反之。比较氧化性/还原性强弱看"强制弱"。</p></div>
+              <div class="kp-card"><b>电子守恒</b><p>氧化剂得电子总数 = 还原剂失电子总数。这是配平氧化还原方程式和计算的总钥匙。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn">
+            <h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li><b>氧化剂被还原</b>（不是被氧化！）；还原剂被氧化。记"施加变化者自身经历相反变化"。</li>
+              <li>歧化反应：同种元素既升又降，如 Cl<sub>2</sub> + 2NaOH = NaCl + NaClO + H<sub>2</sub>O，Cl<sub>2</sub> 既是氧化剂又是还原剂。</li>
+              <li>双线桥箭头<b>从反应物指向生成物</b>的同种元素，桥上标"升降电子数×原子个数"，不标"得失"。</li>
+            </ul>
+          </div>
+          <div class="module module-story">
+            <h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>燃素说的百年误会</b><p>18 世纪，人们认为物质燃烧是因为含有"燃素"，燃烧就是释放燃素。可金属燃烧后明明变重了，"燃素"怎么会有负重量？拉瓦锡用精密天平做了定量实验，推翻燃素说，提出氧化理论——燃烧是物质与氧的化合。氧化还原反应从此有了正确的名字。</p></div>
+          </div>
+          <div class="module">
+            <h4><span class="m-ico">🖼</span>图像化呈现 · 双线桥示意</h4>
+            <div class="visual-panel active">
+              <svg viewBox="0 0 640 210" class="dia">
+                <text x="120" y="70" class="dia-eq-t">Zn</text><text x="185" y="70" class="dia-eq-t">+</text><text x="230" y="70" class="dia-eq-t">2HCl</text><text x="330" y="70" class="dia-eq-t">=</text><text x="380" y="70" class="dia-eq-t">ZnCl₂</text><text x="475" y="70" class="dia-eq-t">+</text><text x="520" y="70" class="dia-eq-t">H₂↑</text>
+                <line x1="130" y1="40" x2="400" y2="40" class="dia-ln-a"/><text x="265" y="32" class="dia-cap" text-anchor="middle">Zn: 0 → +2，失 2e⁻，被氧化（还原剂）</text>
+                <line x1="250" y1="105" x2="540" y2="105" class="dia-ln-b"/><text x="395" y="128" class="dia-cap" text-anchor="middle">H: +1 → 0，得 2×1e⁻，被还原（氧化剂 HCl）</text>
+                <text x="320" y="180" class="dia-cap" text-anchor="middle">失电子总数 = 得电子总数 = 2e⁻（电子守恒）</text>
+              </svg>
+            </div>
+          </div>
+          <div class="module module-metaphor">
+            <h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>氧化还原就是"<b>电子抢凳子</b>"：还原剂大方，把电子"让"出去（自己被氧化）；氧化剂爱抢，把电子"收"进来（自己被还原）。电子不会凭空多或少——全场让出的凳子数，必须等于抢到的凳子数，这就是电子守恒。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="1-3"></div>
+        </article>
+      </div>
+
+      <!-- ===== 第二章 ===== -->
+      <div class="chapter-body" data-chapter-body="2">
+        <div class="chapter-banner ch2">
+          <div><span class="cb-num">第二章</span><h2>海水中的重要元素——钠和氯</h2><p>元素化合物第一次登场。沿"存在→性质→制法→用途"走，物质的量是本章的计算地基。</p></div>
+          <div class="cb-meta"><span class="lvl lvl-imp">★ 2.1</span><span class="lvl lvl-imp">★ 2.2</span><span class="lvl lvl-key">★★ 2.3 计算地基</span></div>
+        </div>
+
+        <article class="sec-block" id="sec-2-1">
+          <div class="sec-title"><span class="sec-id">2.1</span><h3>钠及其化合物</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>钠与水反应</b><p>现象"<b>浮熔游响红</b>"：浮（密度小）、熔（熔点低、放热）、游（生成 H<sub>2</sub> 推动）、响（反应剧烈）、红（加酚酞变红，生成 NaOH）。方程式：2Na + 2H<sub>2</sub>O = 2NaOH + H<sub>2</sub>↑</p></div>
+              <div class="kp-card"><b>两种氧化物</b><p>Na<sub>2</sub>O 白色，碱性氧化物；Na<sub>2</sub>O<sub>2</sub> 淡黄色，<b>不是碱性氧化物</b>（与水/CO<sub>2</sub> 都放 O<sub>2</sub>），有强氧化性和漂白性。</p></div>
+              <div class="kp-card"><b>碳酸钠 vs 碳酸氢钠</b><p>Na<sub>2</sub>CO<sub>3</sub>（苏打）溶解度大、热稳定；NaHCO<sub>3</sub>（小苏打）溶解度小、受热分解放 CO<sub>2</sub>。与同浓度盐酸反应，小苏打更快。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>钠投入盐溶液，<b>先与水反应</b>生成 NaOH，再看 NaOH 与盐是否反应（如 CuSO<sub>4</sub> 溶液得蓝色沉淀，不是置换出 Cu）。</li>
+              <li>Na<sub>2</sub>O<sub>2</sub> 与 CO<sub>2</sub>、H<sub>2</sub>O 反应都<b>放出 O<sub>2</sub></b>，常用于供氧剂、漂白剂。</li>
+              <li>焰色试验是<b>物理变化</b>；钠焰色黄色，观察钾焰色要透过蓝色钴玻璃滤去黄光。</li>
+            </ul>
+          </div>
+          <div class="module module-story"><h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>海水晒出的"苏打"</b><p>古代人们从盐湖和海水中得到天然碱（Na<sub>2</sub>CO<sub>3</sub>），用来洗衣、做面食。后来比利时人索尔维发明了制碱法，把盐水、石灰石和氨气变出纯碱；我国侯德榜又改进为"联合制碱法"，同时产出化肥氯化铵。小小纯碱，撑起了一个民族工业。</p></div>
+          </div>
+          <div class="module"><h4><span class="m-ico">🖼</span>图像化呈现 · 钠的转化关系图</h4>
+            <div class="visual-panel active">
+              <svg viewBox="0 0 640 200" class="dia">
+                <rect x="30" y="75" width="90" height="44" rx="9" class="dia-root"/><text x="75" y="102" class="dia-t" text-anchor="middle">Na</text>
+                <rect x="200" y="30" width="130" height="44" rx="9" class="dia-n1"/><text x="265" y="57" class="dia-t" text-anchor="middle">Na₂O / Na₂O₂</text>
+                <rect x="200" y="120" width="130" height="44" rx="9" class="dia-n1"/><text x="265" y="147" class="dia-t" text-anchor="middle">NaOH</text>
+                <rect x="410" y="30" width="180" height="44" rx="9" class="dia-n3"/><text x="500" y="57" class="dia-t" text-anchor="middle">Na₂CO₃</text>
+                <rect x="410" y="120" width="180" height="44" rx="9" class="dia-n3"/><text x="500" y="147" class="dia-t" text-anchor="middle">NaHCO₃</text>
+                <line x1="120" y1="90" x2="200" y2="55" class="dia-ln-a"/><text x="160" y="68" class="dia-cap">O₂</text>
+                <line x1="120" y1="105" x2="200" y2="140" class="dia-ln-a"/><text x="160" y="135" class="dia-cap">H₂O</text>
+                <line x1="330" y1="52" x2="410" y2="52" class="dia-ln-a"/><text x="370" y="45" class="dia-cap">CO₂</text>
+                <line x1="330" y1="142" x2="410" y2="142" class="dia-ln-a"/><text x="370" y="135" class="dia-cap">CO₂</text>
+                <line x1="500" y1="74" x2="500" y2="120" class="dia-ln-b"/><text x="565" y="102" class="dia-cap">△ / CO₂+H₂O</text>
+              </svg>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>钠像"<b>急性子的实习生</b>"：见水就冲（反应剧烈），所以实验室里要"供起来"（保存在煤油中，隔绝空气和水）。Na<sub>2</sub>O<sub>2</sub> 则是"身兼两职的漂白工"——既能供氧又能漂白，靠的是强氧化性。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="2-1"></div>
+        </article>
+
+        <article class="sec-block" id="sec-2-2">
+          <div class="sec-title"><span class="sec-id">2.2</span><h3>氯及其化合物</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>氯气性质</b><p>黄绿色、有毒气体。与 H<sub>2</sub> 点燃安静燃烧（苍白色火焰），光照则爆炸；与水反应 Cl<sub>2</sub> + H<sub>2</sub>O ⇌ HCl + HClO（<b>可逆</b>）；与 NaOH 制漂白液。</p></div>
+              <div class="kp-card"><b>氯水的成分</b><p>新制氯水：三分子（Cl<sub>2</sub>、H<sub>2</sub>O、HClO）、四离子（H<sup>+</sup>、Cl<sup>-</sup>、ClO<sup>-</sup>、OH<sup>-</sup>）。久置氯水 HClO 分解，变成稀盐酸。</p></div>
+              <div class="kp-card"><b>Cl<sup>-</sup> 检验</b><p>先加<b>稀硝酸酸化</b>（排除 CO<sub>3</sub><sup>2-</sup> 干扰），再加 AgNO<sub>3</sub> 溶液，生成白色沉淀 AgCl ↓ 且不溶于稀硝酸。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>氯水漂白的功臣是 <b>HClO</b>（强氧化性），不是 Cl<sub>2</sub>；SO<sub>2</sub> 漂白则是"化合"型，加热会复色，两者原理不同。</li>
+              <li><b>液氯是纯净物</b>（液态 Cl<sub>2</sub>），<b>氯水是混合物</b>，别混。</li>
+              <li>Cl<sub>2</sub> 与水反应是<b>可逆</b>的（⇌），写离子方程式时 Cl<sub>2</sub> 不拆。</li>
+            </ul>
+          </div>
+          <div class="module module-story"><h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>舍勒与"脱燃素的盐酸"</b><p>1774 年，瑞典化学家舍勒用浓盐酸与二氧化锰加热，制得一种黄绿色、刺鼻的气体。他发现它能漂白花瓣、腐蚀金属。这就是氯气。后来戴维确认它是一种元素，取名 chlorine——源自希腊语"黄绿色"。消毒自来水、漂白纸张，都靠它，但吸入过量会致命，实验室必须严加防护。</p></div>
+          </div>
+          <div class="module"><h4><span class="m-ico">🖼</span>图像化呈现 · 氯水成分树状图</h4>
+            <div class="visual-panel active">
+              <svg viewBox="0 0 640 200" class="dia">
+                <rect x="250" y="12" width="140" height="36" rx="9" class="dia-root"/><text x="320" y="36" class="dia-t" text-anchor="middle">新制氯水（混合物）</text>
+                <line x1="290" y1="48" x2="180" y2="82" class="dia-ln"/><line x1="350" y1="48" x2="460" y2="82" class="dia-ln"/>
+                <rect x="60" y="82" width="240" height="40" rx="9" class="dia-n1"/><text x="180" y="108" class="dia-t" text-anchor="middle">三分子：Cl₂、H₂O、HClO</text>
+                <rect x="340" y="82" width="240" height="40" rx="9" class="dia-n3"/><text x="460" y="108" class="dia-t" text-anchor="middle">四离子：H⁺、Cl⁻、ClO⁻、OH⁻</text>
+                <text x="320" y="165" class="dia-cap" text-anchor="middle">久置后 HClO 见光分解：2HClO —光→ 2HCl + O₂↑</text>
+                <text x="320" y="188" class="dia-cap" text-anchor="middle">久置氯水 ≈ 稀盐酸，漂白性消失</text>
+              </svg>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>新制氯水像一杯"<b>成分复杂的鸡尾酒</b>"：氯分子、次氯酸、各种离子都在里面各显身手。久置之后，"活性最强的那位"（HClO）见光就跑掉了，只剩普通的盐酸，漂白能力自然没了——所以要<b>现配现用、棕色瓶避光</b>。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="2-2"></div>
+        </article>
+
+        <article class="sec-block" id="sec-2-3">
+          <div class="sec-title"><span class="sec-id">2.3</span><h3>物质的量</h3><span class="lvl lvl-key">★★ 核心重点 · 计算地基</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>四个基本量</b><p>物质的量 n（mol）、阿伏加德罗常数 N<sub>A</sub>（≈6.02×10<sup>23</sup> mol<sup>-1</sup>）、摩尔质量 M（g/mol）、气体摩尔体积 V<sub>m</sub>（标况 22.4 L/mol）。</p></div>
+              <div class="kp-card"><b>物质的量浓度</b><p>c = n / V（mol/L）。配制一定物质的量浓度溶液：计算 → 称量 → 溶解 → 转移 → 洗涤 → 定容 → 摇匀，用到的核心仪器是<b>容量瓶</b>。</p></div>
+              <div class="kp-card"><b>换算链</b><p>n 是"换算枢纽"：微粒数 N = n·N<sub>A</sub>；质量 m = n·M；气体体积 V = n·V<sub>m</sub>；浓度 c = n/V。<b>一切计算先换成 n</b>。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>22.4 L/mol 只在<b>标准状况、气体</b>时成立；常温常压、液态水都不能用。</li>
+              <li>N<sub>A</sub> 有单位（mol<sup>-1</sup>），不是纯数字；"1 mol 氢"表述错误，须指明微粒（如 1 mol H<sub>2</sub>）。</li>
+              <li>定容时俯视 → 体积偏小 → 浓度<b>偏高</b>；仰视 → 偏低。转移时未洗涤烧杯 → 浓度偏低。</li>
+            </ul>
+          </div>
+          <div class="module module-story"><h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>给看不见的微粒"打包"</b><p>一个水分子小到无法称量，可化学家偏偏要"数"它。他们想了个办法：像工厂用"一打=12个"来数铅笔那样，定义"1 摩尔 = 6.02×10<sup>23</sup> 个"微粒。这样一来，微观的"个数"就能和宏观的"克数"对接了。阿伏加德罗常数，就是这座桥的桥墩。</p></div>
+          </div>
+          <div class="module"><h4><span class="m-ico">🖼</span>图像化呈现 · 以 n 为中心的换算链</h4>
+            <div class="visual-panel active">
+              <svg viewBox="0 0 640 240" class="dia">
+                <rect x="265" y="95" width="110" height="50" rx="12" class="dia-root"/><text x="320" y="126" class="dia-t" text-anchor="middle" style="font-size:18px">n (mol)</text>
+                <rect x="30" y="20" width="150" height="44" rx="9" class="dia-n1"/><text x="105" y="47" class="dia-t" text-anchor="middle">微粒数 N</text>
+                <rect x="30" y="180" width="150" height="44" rx="9" class="dia-n1"/><text x="105" y="207" class="dia-t" text-anchor="middle">质量 m (g)</text>
+                <rect x="460" y="20" width="150" height="44" rx="9" class="dia-n3"/><text x="535" y="47" class="dia-t" text-anchor="middle">气体体积 V (L)</text>
+                <rect x="460" y="180" width="150" height="44" rx="9" class="dia-n3"/><text x="535" y="207" class="dia-t" text-anchor="middle">浓度 c (mol/L)</text>
+                <line x1="180" y1="45" x2="265" y2="100" class="dia-ln-a"/><text x="195" y="65" class="dia-cap">÷Nₐ</text>
+                <line x1="180" y1="200" x2="265" y2="140" class="dia-ln-a"/><text x="195" y="185" class="dia-cap">÷M</text>
+                <line x1="375" y1="100" x2="460" y2="45" class="dia-ln-a"/><text x="420" y="65" class="dia-cap">×Vₘ</text>
+                <line x1="375" y1="140" x2="460" y2="200" class="dia-ln-a"/><text x="420" y="185" class="dia-cap">÷V</text>
+                <text x="320" y="232" class="dia-cap" text-anchor="middle">所有计算先把已知量换成 n，再从 n 出发求目标量</text>
+              </svg>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>物质的量就像"<b>化学界的打（dozen）</b>"：买铅笔论"打"，买微粒论"摩尔"。而且这个"摩尔牌打包机"很公平——1 摩尔任何粒子，个数都一样，只是每包"重量"不同（摩尔质量不同）。解题口诀：见到数字先问"这是 n 吗？不是就想办法换成 n"。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="2-3"></div>
+        </article>
+      </div>
+
+      <!-- ===== 第三章 ===== -->
+      <div class="chapter-body" data-chapter-body="3">
+        <div class="chapter-banner ch3">
+          <div><span class="cb-num">第三章</span><h2>铁 金属材料</h2><p>用"位—构—性"串起铁：铁的价态变化是主线，铁三角是核心考点。</p></div>
+          <div class="cb-meta"><span class="lvl lvl-key">★★ 3.1 核心</span><span class="lvl lvl-basic">○ 3.2 了解</span></div>
+        </div>
+
+        <article class="sec-block" id="sec-3-1">
+          <div class="sec-title"><span class="sec-id">3.1</span><h3>铁及其化合物</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>铁三角</b><p>Fe（0价）、Fe<sup>2+</sup>（+2，浅绿）、Fe<sup>3+</sup>（+3，棕黄）三者可相互转化：Fe → Fe<sup>2+</sup> 用弱氧化剂（H<sup>+</sup>、Cu<sup>2+</sup>）；Fe<sup>2+</sup> → Fe<sup>3+</sup> 用强氧化剂（Cl<sub>2</sub>、H<sub>2</sub>O<sub>2</sub>）；Fe<sup>3+</sup> → Fe<sup>2+</sup> 用还原剂（Fe、Cu）。</p></div>
+              <div class="kp-card"><b>离子检验</b><p>Fe<sup>3+</sup> 遇 KSCN 溶液显<b>血红色</b>；检验 Fe<sup>2+</sup>：先加 KSCN 无现象，再加氯水变血红（Fe<sup>2+</sup> 被氧化为 Fe<sup>3+</sup>）。</p></div>
+              <div class="kp-card"><b>氢氧化物</b><p>Fe(OH)<sub>2</sub> 白色沉淀，极易被氧化：<b>白色 → 灰绿 → 红褐色</b> Fe(OH)<sub>3</sub>。制备时要隔绝空气（煮沸过的水、油封、长胶头滴管伸入液面下）。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>铁与<b>氯气</b>反应，无论铁过量与否都生成 FeCl<sub>3</sub>（Cl<sub>2</sub> 氧化性强）；铁与<b>盐酸/稀硫酸</b>反应生成 Fe<sup>2+</sup>（H<sup>+</sup> 氧化性弱）。</li>
+              <li>Fe<sup>3+</sup> 能氧化 Cu：2Fe<sup>3+</sup> + Cu = 2Fe<sup>2+</sup> + Cu<sup>2+</sup>（印刷电路板腐蚀原理）。</li>
+              <li>观察 Fe(OH)<sub>2</sub> 白色沉淀要"隔绝氧气"，否则瞬间变色看不到白色。</li>
+            </ul>
+          </div>
+          <div class="module module-story"><h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>铁与电子工业</b><p>你手里的手机电路板，很多是"印刷电路板"：用 FeCl<sub>3</sub> 溶液把不需要的铜箔"吃掉"（2Fe<sup>3+</sup> + Cu → 2Fe<sup>2+</sup> + Cu<sup>2+</sup>），留下精细的导线。 Fe<sup>3+</sup> 的这个"蚀刻"本领，把铁三角从课本搬进了电子厂。</p></div>
+          </div>
+          <div class="module"><h4><span class="m-ico">🖼</span>图像化呈现 · 铁三角转化图</h4>
+            <div class="visual-panel active">
+              <svg viewBox="0 0 640 230" class="dia">
+                <rect x="265" y="15" width="110" height="44" rx="10" class="dia-root"/><text x="320" y="43" class="dia-t" text-anchor="middle">Fe (0)</text>
+                <rect x="60" y="160" width="140" height="44" rx="10" class="dia-n1"/><text x="130" y="188" class="dia-t" text-anchor="middle">Fe²⁺ (+2)</text>
+                <rect x="440" y="160" width="140" height="44" rx="10" class="dia-n3"/><text x="510" y="188" class="dia-t" text-anchor="middle">Fe³⁺ (+3)</text>
+                <line x1="290" y1="59" x2="150" y2="160" class="dia-ln-a"/><text x="170" y="95" class="dia-cap">弱氧化剂 H⁺/Cu²⁺</text>
+                <line x1="350" y1="59" x2="490" y2="160" class="dia-ln-a"/><text x="430" y="95" class="dia-cap">强氧化剂 Cl₂</text>
+                <line x1="200" y1="182" x2="440" y2="182" class="dia-ln-b"/><text x="320" y="175" class="dia-cap" text-anchor="middle">强氧化剂：Cl₂、H₂O₂、硝酸</text>
+                <path d="M440 205 Q320 250 200 205" class="dia-ln-b"/><text x="320" y="222" class="dia-cap" text-anchor="middle">还原剂：Fe、Cu（Fe³⁺ → Fe²⁺）</text>
+              </svg>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>铁三图像"<b>变脸演员</b>"：同一张脸（铁元素），换个"妆"（价态）性格就全变。Fe<sup>2+</sup> 温和带点绿，Fe<sup>3+</sup> 强势偏棕黄。遇到强氧化剂就"升级"到 +3，遇到铁粉就被"拉回"+2。认准颜色（浅绿/棕黄）和 KSCN 显色，推断题就有题眼了。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="3-1"></div>
+        </article>
+
+        <article class="sec-block" id="sec-3-2">
+          <div class="sec-title"><span class="sec-id">3.2</span><h3>金属材料</h3><span class="lvl lvl-basic">○ 基础了解</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>合金</b><p>由两种或两种以上金属（或金属与非金属）熔合而成，具有金属特性。合金一般<b>熔点更低、硬度更大、抗腐蚀性更强</b>。</p></div>
+              <div class="kp-card"><b>常见合金</b><p>铁合金：生铁（含碳 2%~4.3%）、钢（0.03%~2%）；铝合金（硬铝）、铜合金（黄铜、青铜）、新型合金（储氢合金、钛合金）。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list"><li>合金是<b>混合物</b>；钢中含碳量越低，韧性越好、硬度越小。</li><li>铝制品耐腐蚀，是因为表面生成致密的 Al<sub>2</sub>O<sub>3</sub> 保护膜（钝化），不是铝不活泼。</li></ul>
+          </div>
+          <div class="module module-story"><h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>从青铜到钢铁</b><p>人类先用铜，后来发现往铜里加点锡做成青铜，硬度大增，开启了青铜时代。再后来铁和钢的冶炼让工具更锋利。今天，铝合金让飞机轻盈，钛合金让人造关节与航天器更可靠——材料的进步，就是一部人类的"合金进化史"。</p></div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>合金就像"<b>团队搭配</b>"：纯金属是一个独奏演员，加入别的元素就像组乐队——不同"性格"的原子互相挤压，让位错更难移动，于是材料更硬、更耐腐蚀。单打独斗不如团队配合。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="3-2"></div>
+        </article>
+      </div>
+
+      <!-- ===== 第四章 ===== -->
+      <div class="chapter-body" data-chapter-body="4">
+        <div class="chapter-banner ch4">
+          <div><span class="cb-num">第四章</span><h2>物质结构 元素周期律</h2><p>本章把"位—构—性"主线讲透：位置决定结构，结构决定性质。推断题的总钥匙。</p></div>
+          <div class="cb-meta"><span class="lvl lvl-imp">★ 4.1</span><span class="lvl lvl-key">★★ 4.2</span><span class="lvl lvl-key">★★ 4.3</span></div>
+        </div>
+
+        <article class="sec-block" id="sec-4-1">
+          <div class="sec-title"><span class="sec-id">4.1</span><h3>原子结构与元素周期表</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>原子结构</b><p>原子 = 原子核（质子 + 中子）+ 核外电子。<b>原子序数 = 核电荷数 = 质子数 = 核外电子数</b>（原子中）。质量数 A = 质子数 Z + 中子数 N。</p></div>
+              <div class="kp-card"><b>周期表结构</b><p>7 个横行（周期）、18 个纵列（16 个族）。周期序数 = 电子层数；主族序数 = 最外层电子数。位置由"层数 + 最外层电子数"唯一确定。</p></div>
+              <div class="kp-card"><b>核素与同位素</b><p>质子数相同、中子数不同的同一元素的不同原子互称同位素（如 <sup>1</sup>H、<sup>2</sup>H、<sup>3</sup>H）。同位素化学性质几乎相同。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list"><li>同位素<b>质子数相同、中子数不同</b>；同素异形体是单质（如金刚石与石墨），别混为一谈。</li><li>元素种类由<b>质子数</b>决定，与中子数无关。</li></ul>
+          </div>
+          <div class="module module-story"><h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>门捷列夫的纸牌</b><p>1869 年，门捷列夫把当时已知的 63 种元素写成卡片，像玩纸牌一样反复排列。他发现按相对原子质量排序时，性质会周期性重复。他大胆给未知元素留下空格，并预言"类铝"（镓）的性质。几年后镓被发现，性质与预言几乎一致——周期表从"整理术"变成了" predicting 科学"。</p></div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>周期表就是"<b>元素的住址表</b>"：周期数 = 住第几层楼（电子层数），主族序数 = 门牌号（最外层电子数）。知道住址（位置），就能推想这户人家的"性格"（性质）——这就是位—构—性。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="4-1"></div>
+        </article>
+
+        <article class="sec-block" id="sec-4-2">
+          <div class="sec-title"><span class="sec-id">4.2</span><h3>元素周期律</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>半径比较</b><p>先看<b>电子层数</b>（层多半径大），层数相同再看<b>核电荷数</b>（核电荷大，吸引强，半径小）。这是半径题的两步判据。</p></div>
+              <div class="kp-card"><b>金属性/非金属性递变</b><p>同周期从左到右：金属性减弱、非金属性增强；同主族从上到下：金属性增强、非金属性减弱。依据：单质与水/酸反应剧烈程度、最高价氧化物水化物的酸碱性、气态氢化物稳定性。</p></div>
+              <div class="kp-card"><b>位—构—性</b><p>位置 → 结构（层数、最外层电子）→ 性质（半径、金属性）。由位置推性质，由性质反推位置，是推断题的通法。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list"><li>比较半径<b>先数电子层，再看核电荷</b>，顺序不能反。离子半径：阳离子小于原子，阴离子大于原子。</li><li>金属性强弱看"失电子难易"，<b>不是最外层电子数多少</b>（如 Na 最外层 1 个，比 Al 的 3 个金属性强）。</li></ul>
+          </div>
+          <div class="module module-story"><h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>稀有气体的"缺席"</b><p>门捷列夫的周期表起初没有稀有气体那一族。1894 年瑞利发现氩，随后氦、氖、氪、氙陆续被找出。它们化学性质极不活泼，恰好补上周期表最右边一整列（0 族）。这组"沉默的贵族"让周期表更加完整——也说明科学规律会预言未知。</p></div>
+          </div>
+          <div class="module"><h4><span class="m-ico">🖼</span>图像化呈现 · 位—构—性三角</h4>
+            <div class="visual-panel active">
+              <svg viewBox="0 0 640 230" class="dia">
+                <rect x="255" y="15" width="130" height="44" rx="10" class="dia-root"/><text x="320" y="43" class="dia-t" text-anchor="middle">位置（周期/族）</text>
+                <rect x="40" y="155" width="160" height="46" rx="10" class="dia-n1"/><text x="120" y="183" class="dia-t" text-anchor="middle">结构（层数/外层电子）</text>
+                <rect x="440" y="155" width="160" height="46" rx="10" class="dia-n3"/><text x="520" y="183" class="dia-t" text-anchor="middle">性质（半径/金属性）</text>
+                <line x1="285" y1="59" x2="150" y2="155" class="dia-ln-a"/><text x="175" y="100" class="dia-cap">决定</text>
+                <line x1="355" y1="59" x2="490" y2="155" class="dia-ln-a"/><text x="460" y="100" class="dia-cap">决定</text>
+                <line x1="200" y1="178" x2="440" y2="178" class="dia-ln-b"/><text x="320" y="170" class="dia-cap" text-anchor="middle">反映</text>
+                <text x="320" y="222" class="dia-cap" text-anchor="middle">由位置推性质 → 由性质反推位置，推断题的通法</text>
+              </svg>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>位—构—性像"<b>籍贯—长相—性格</b>"：一个人来自哪里（位置），决定了他的成长环境（结构），进而塑造性格（性质）。反过来，看性格和长相，也能猜他大概来自哪。周期律推断，就是在做这种" reverse 推理"。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="4-2"></div>
+        </article>
+
+        <article class="sec-block" id="sec-4-3">
+          <div class="sec-title"><span class="sec-id">4.3</span><h3>化学键</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>离子键</b><p>阴、阳离子之间的<b>静电作用</b>，一般形成于活泼金属与活泼非金属之间（如 NaCl）。含离子键的化合物是离子化合物。</p></div>
+              <div class="kp-card"><b>共价键</b><p>原子间通过<b>共用电子对</b>形成，一般形成于非金属之间（如 HCl、CO<sub>2</sub>）。只含共价键的化合物是共价化合物。</p></div>
+              <div class="kp-card"><b>电子式</b><p>用"."或"×"表示最外层电子。NaCl：Na<sup>+</sup>[∶Cl∶]<sup>-</sup>；Cl<sub>2</sub>：∶Cl∶Cl∶（中间一对共用）。写时注意离子要标电荷、阴离子加方括号。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list"><li>含金属元素的<b>不一定</b>是离子化合物（AlCl<sub>3</sub> 是共价化合物）；不含金属元素的<b>可能</b>是离子化合物（NH<sub>4</sub>Cl）。</li><li>离子化合物中<b>一定含离子键</b>，也可含共价键（NaOH 中 OH<sup>-</sup> 内是共价键）；共价化合物中只含共价键。</li><li>化学反应的本质是<b>旧键断裂、新键形成</b>；化学键只存在于分子/晶体内原子之间，分子间作用力不是化学键。</li></ul>
+          </div>
+          <div class="module module-story"><h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>NaCl 为什么是咸的晶体</b><p>钠原子很想丢掉最外层那个电子，氯原子很想得到一个电子。两人一拍即合：钠把电子"送"给氯，一个变 Na<sup>+</sup>，一个变 Cl<sup>-</sup>，靠静电牢牢吸在一起，排成整齐的立方晶体。这就是离子键——"给予与接受"成就的稳定。</p></div>
+          </div>
+          <div class="module"><h4><span class="m-ico">🖼</span>图像化呈现 · 两种化学键形成示意</h4>
+            <div class="visual-panel active">
+              <svg viewBox="0 0 640 210" class="dia">
+                <rect x="30" y="35" width="270" height="150" rx="12" class="dia-n1"/><text x="165" y="62" class="dia-t" text-anchor="middle">离子键（电子转移）</text>
+                <text x="95" y="110" class="dia-eq-t" text-anchor="middle">Na</text><text x="165" y="110" class="dia-eq-t" text-anchor="middle">→</text><text x="235" y="110" class="dia-eq-t" text-anchor="middle">Cl</text>
+                <text x="95" y="145" class="dia-cap" text-anchor="middle">失 1e⁻</text><text x="235" y="145" class="dia-cap" text-anchor="middle">得 1e⁻</text>
+                <text x="165" y="172" class="dia-s" text-anchor="middle">Na⁺ 与 Cl⁻ 静电吸引</text>
+                <rect x="340" y="35" width="270" height="150" rx="12" class="dia-n3"/><text x="475" y="62" class="dia-t" text-anchor="middle">共价键（共用电子对）</text>
+                <text x="420" y="110" class="dia-eq-t" text-anchor="middle">Cl</text><text x="475" y="110" class="dia-eq-t" text-anchor="middle">· ·</text><text x="530" y="110" class="dia-eq-t" text-anchor="middle">Cl</text>
+                <text x="475" y="145" class="dia-cap" text-anchor="middle">各出 1 电子，共用一对</text>
+                <text x="475" y="172" class="dia-s" text-anchor="middle">双方都达到稳定结构</text>
+              </svg>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>离子键像"<b>赠与</b>"：一方大方给电子，一方开心收电子，靠"吸引"在一起；共价键像"<b>合伙凑份子</b>"：两人各出一点钱（电子）合买一样东西（共用电子对），谁也不吃亏，都受益。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="4-3"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- 页面：专题突破 ---------- -->
+    <section class="page" id="page-topics">
+      <div class="page-head"><div><h1>专题突破</h1><p class="sub">跨章节的通法 · 把零散技巧炼成方法卡片</p></div></div>
+      <div class="topic-list">
+        <article class="topic-card">
+          <div class="topic-head"><span class="topic-ico">🔍</span><div><h3>专题一 · 离子共存与推断题眼</h3><p>看到"无色溶液"排除有色离子；看到"酸性"想到 H<sup>+</sup>；共存判断三看：沉淀、气体、弱电解质。</p></div></div>
+          <div class="method-card"><b>方法卡片</b><ol><li>颜色题眼：Cu<sup>2+</sup>蓝、Fe<sup>3+</sup>棕黄、Fe<sup>2+</sup>浅绿、MnO<sub>4</sub><sup>-</sup>紫红。</li><li>环境题眼：酸性（H<sup>+</sup>）不能共存 OH<sup>-</sup>、CO<sub>3</sub><sup>2-</sup>、HCO<sub>3</sub><sup>-</sup>；碱性（OH<sup>-</sup>）不能共存 NH<sub>4</sub><sup>+</sup>、HCO<sub>3</sub><sup>-</sup>、金属离子。</li><li>反应题眼：能生成沉淀/气体/弱电解质，或氧化还原，则不共存。</li></ol></div>
+          <div class="quiz-slot" data-quiz="t-1"></div>
+        </article>
+        <article class="topic-card">
+          <div class="topic-head"><span class="topic-ico">🧮</span><div><h3>专题二 · 电子守恒与物质的量计算</h3><p>遇到氧化还原计算，先找"得失电子总数相等"，再把 n 当枢纽串起质量、体积、浓度。</p></div></div>
+          <div class="method-card"><b>方法卡片（设→列→解→检）</b><ol><li><b>设</b>：设未知物质的量 n，单位写清。</li><li><b>列</b>：列电子守恒式 n(氧化剂)×得电子数 = n(还原剂)×失电子数。</li><li><b>解</b>：代入求解，注意标况 22.4 L/mol 的适用条件。</li><li><b>检</b>：查电荷、原子是否守恒，结果是否合理。</li></ol></div>
+          <div class="quiz-slot" data-quiz="t-2"></div>
+        </article>
+        <article class="topic-card">
+          <div class="topic-head"><span class="topic-ico">⚗️</span><div><h3>专题三 · 实验流程题四步法</h3><p>原料预处理 → 核心反应 → 分离提纯 → 产品获取。每一步都问"目的是什么、原理是什么"。</p></div></div>
+          <div class="method-card"><b>方法卡片</b><ol><li>预处理：粉碎（增大接触面积）、灼烧、酸浸（溶解目标元素）。</li><li>核心反应：写氧化还原方程式，调 pH 使杂质离子沉淀。</li><li>分离提纯：过滤、蒸发浓缩、冷却结晶、洗涤、干燥。</li><li>产品获取：称产率 = 实际产量 ÷ 理论产量 × 100%。</li></ol></div>
+          <div class="quiz-slot" data-quiz="t-3"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- 页面：习题测评 ---------- -->
+    <section class="page" id="page-quiz">
+      <div class="page-head"><div><h1>习题测评</h1><p class="sub">按章做题 · 即时判分 · 错题自动进错题本</p></div>
+        <div class="quiz-filter" id="quizFilter">
+          <button class="qf-btn active" data-qfilter="all">全部</button>
+          <button class="qf-btn" data-qfilter="1-">第一章</button>
+          <button class="qf-btn" data-qfilter="2-">第二章</button>
+          <button class="qf-btn" data-qfilter="3-">第三章</button>
+          <button class="qf-btn" data-qfilter="4-">第四章</button>
+          <button class="qf-btn" data-qfilter="t-">专题</button>
+        </div>
+      </div>
+      <div class="notice-card small"><div class="notice-icon">✍️</div><div>做题时先自己想，再点"提交答案"。错了别急看答案——先判断是<b>概念错、用语错、推断断链还是计算错</b>，这才是提分的关键。</div></div>
+      <div id="quizBank" class="quiz-bank"></div>
+    </section>
+
+    <!-- ---------- 页面：错题本 ---------- -->
+    <section class="page" id="page-mistakes">
+      <div class="page-head"><div><h1>我的错题本</h1><p class="sub">做错的题自动归集 · 按错因分类，反复攻克</p></div>
+        <button class="btn btn-ghost" id="clearMistakes">清空错题</button></div>
+      <div class="mistake-stats" id="mistakeStats"></div>
+      <div id="mistakeList" class="mistake-list-page"></div>
+    </section>
+
+    <!-- ---------- 页面：实验与安全 ---------- -->
+    <section class="page" id="page-lab">
+      <div class="page-head"><div><h1>实验与安全</h1><p class="sub">只讲原理与流程 · 危险操作必须在老师指导下于实验室进行</p></div></div>
+      <div class="safety-banner"><span class="safety-ico">⚠️</span><div><b>安全红线</b><p>涉及浓酸浓碱、有毒气体（Cl<sub>2</sub>）、活泼金属（Na）与易燃易爆（H<sub>2</sub>）的实验，<b>绝不要自行在家尝试</b>。本章只做原理讲解与流程分析，实操请在学校实验室、老师指导下进行。</p></div></div>
+      <div class="lab-grid">
+        <article class="lab-card"><div class="lab-num">实验活动 1</div><h3>配制一定物质的量浓度的溶液</h3>
+          <div class="lab-flow"><span>计算</span>→<span>称量</span>→<span>溶解</span>→<span>转移</span>→<span>洗涤</span>→<span>定容</span>→<span>摇匀</span></div>
+          <p><b>目的与原理：</b>用容量瓶精确配制指定浓度的溶液，核心是准确控制溶质物质的量 n 与溶液体积 V。</p>
+          <p><b>关键操作：</b>转移用玻璃棒引流；洗涤烧杯和玻璃棒 2~3 次并转入容量瓶；定容至刻度线 1~2 cm 处改用胶头滴管，视线与凹液面最低处相平。</p>
+        </article>
+        <article class="lab-card"><div class="lab-num">实验活动 2</div><h3>铁及其化合物的性质</h3>
+          <div class="lab-flow"><span>Fe 与酸</span>→<span>Fe²⁺/Fe³⁺ 检验</span>→<span>相互转化</span>→<span>氢氧化物制备</span></div>
+          <p><b>目的与原理：</b>用 KSCN 检验 Fe<sup>3+</sup>（血红色）；用还原剂/氧化剂实现 Fe<sup>2+</sup> 与 Fe<sup>3+</sup> 互转，验证铁三角。</p>
+          <p><b>关键操作：</b>制备 Fe(OH)<sub>2</sub> 时用煮沸过的蒸馏水、长胶头滴管伸入液面以下、油封隔绝空气，观察白色→灰绿→红褐色的变化。</p>
+        </article>
+        <article class="lab-card"><div class="lab-num">实验活动 3</div><h3>同周期、同主族元素性质的递变</h3>
+          <div class="lab-flow"><span>取钠/镁/铝</span>→<span>与水/酸反应</span>→<span>比较剧烈程度</span>→<span>归纳递变</span></div>
+          <p><b>目的与原理：</b>通过金属与水或酸反应的剧烈程度、最高价氧化物水化物的酸碱性，验证同周期金属性递变规律。</p>
+          <p><b>关键操作：</b>钠与水反应剧烈，需小块、戴护目镜；镁与冷水反应慢、与沸水加快；铝需除氧化膜。对比现象得出结论。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- 页面：游戏闯关（占位，下一步实现） ---------- -->
+    <section class="page" id="page-game">
+      <div class="page-head"><div><h1>🎮 化学跑酷 · 答题闯关</h1><p class="sub">奔跑躲障碍 · 答题换道具 · 9 关逐章解锁</p></div></div>
+      <div class="notice-card small"><div class="notice-icon">🚧</div><div><b>关卡地图搭建中</b><p style="margin:6px 0 0;color:var(--ink-2)">规划中的玩法：小化学家在"分子反应长廊"跑酷，每个答题节点暂停出题——答对得护盾/磁铁/加速道具，答错扣血。共 9 关对应 9 节新课，累计经验升级解锁皮肤。题库直接复用"习题测评"的题。下一个版本交付。</p></div></div>
+    </section>
+
+    <!-- ---------- 页面：留言互助板（Giscus 真实多用户） ---------- -->
+    <section class="page" id="page-board">
+      <div class="page-head"><div><h1>💬 留言互助板</h1><p class="sub">提问 · 解答 · 同学互助（基于 Giscus · 需 GitHub 账号登录留言）</p></div></div>
+
+      <!-- 新手引导卡片 -->
+      <div class="notice-card" style="background:#eff6ff;border-color:#bfdbfe">
+        <div class="notice-icon">🚀</div>
+        <div>
+          <b>第一次用？看这里 30 秒搞定</b>
+          <ol style="margin:8px 0 0 18px;padding:0;color:var(--ink-2);line-height:1.8">
+            <li>留言需要 <b>GitHub 账号</b>（全球最大程序员社区，免费）</li>
+            <li>点下方按钮注册（只需邮箱，2 分钟）</li>
+            <li>回到本页面，点留言框 → <b>"使用 GitHub 登录"</b> → 授权</li>
+            <li>之后就能发帖、回复、点赞了，所有同学看到的是同一个留言板</li>
+          </ol>
+          <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+            <a href="https://github.com/signup" target="_blank" rel="noopener" style="background:#2563eb;color:#fff;padding:8px 16px;border-radius:9px;font-weight:700;text-decoration:none;font-size:13px">📝 免费注册 GitHub 账号</a>
+            <a href="https://github.com/login" target="_blank" rel="noopener" style="background:#fff;color:#2563eb;padding:8px 16px;border-radius:9px;font-weight:700;text-decoration:none;font-size:13px;border:1px solid #2563eb">已有账号？直接登录</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="giscusMount" style="margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px">
+        <div style="text-align:center;color:var(--ink-2);padding:30px 0">留言区加载中…（首次打开需联网拉取 Giscus，请稍候）</div>
+      </div>
+
+      <div class="notice-card small" style="margin-top:12px">
+        <div class="notice-icon">💡</div>
+        <div><b>常见问题</b>
+          <p style="margin:6px 0 0;color:var(--ink-2);line-height:1.7">
+            · 留言区空白/一直加载中？→ 用 Chrome/Edge 浏览器打开本网页，不要在微信/QQ 内置浏览器打开<br>
+            · 登录后提示"未授权"？→ 去 <a href="https://github.com/apps/giscus" target="_blank" rel="noopener" style="color:#2563eb">github.com/apps/giscus</a> 点 Install，把权限授权给"chem"仓库<br>
+            · 想删自己的留言？→ 联系站长（仓库所有者 ocxuniu）在 GitHub Discussions 里删
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 右侧进度栏 ============ -->
+  <aside class="rightbar">
+    <div class="progress-card">
+      <div class="pc-title">学习进度</div>
+      <div class="progress-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/></svg><div class="ring-label"><b id="progressPct">0%</b><small>已完成</small></div></div>
+      <div class="pc-detail" id="progressDetail">0 / 11 个小节打卡</div>
+      <button class="pc-reset" id="resetProgress">重置进度</button>
+    </div>
+    <div class="tip-card"><div class="tip-head">今日题眼</div><div class="tip-body" id="dailyTip">看到"血红色"想到 Fe<sup>3+</sup> + KSCN。</div><button class="tip-next" id="tipNext">换一条 →</button></div>
+    <div class="right-note">🍀 记不住不是笨，是还没串成网。先画转化关系图，再记细节。</div>
+  </aside>
+</div>
+
+<!-- 测验弹层 -->
+<div class="modal" id="quizModal"><div class="modal-inner" id="modalInner"></div></div>
+
+<script>
+/* ================= 扩充题库（70题）=================
+   由 script.js 优先加载本文件；知识依据新人教版必修第一册。 */
+window.CHEM_QUESTIONS = {
+  '1-1': [
+    {q:'下列分散系中，能产生丁达尔效应的是（　）',opts:['A. 生理盐水','B. 蔗糖水','C. Fe(OH)₃ 胶体','D. 泥水'],ans:2,exp:'丁达尔效应是胶体特有的现象，因为胶粒直径 1~100 nm 能散射光形成光路。溶液粒子太小、浊液粒子太大，都不明显。',tag:'概念错',src:'1.1 物质的分类及转化'},
+    {q:'关于物质分类，下列说法正确的是（　）',opts:['A. 树状分类中各类别可以互相交叉','B. Na₂CO₃ 既是钠盐又是碳酸盐，属于交叉分类','C. 胶体是纯净物','D. 过滤可以分离胶粒与溶液'],ans:1,exp:'树状分类层层包含、不交叉；交叉分类才允许一物多属。胶体是混合物；胶粒能透过滤纸，过滤无效（要用渗析）。',tag:'概念错',src:'1.1 物质的分类及转化'},
+    {q:'下列物质属于纯净物的是（　）',opts:['A. 液态氧','B. 洁净的空气','C. 食盐水','D. 漂白粉'],ans:0,exp:'液态氧只是氧气的液态，成分单一，是纯净物。空气、食盐水、漂白粉（CaCl₂ 与 Ca(ClO)₂ 的混合物）都是混合物。注意"洁净""澄清"不等于纯净。',tag:'概念错',src:'1.1 物质的分类及转化'},
+    {q:'下列变化中，属于化学变化的是（　）',opts:['A. 丁达尔效应','B. 焰色试验','C. 钢铁生锈','D. 碘的升华'],ans:2,exp:'钢铁生锈生成新物质 Fe₂O₃·xH₂O，是化学变化。丁达尔效应（光散射）、焰色试验（电子跃迁发光）、碘的升华都是物理变化。',tag:'概念错',src:'1.1 物质的分类及转化'},
+    {q:'化学反应 CaCO₃ —高温→ CaO + CO₂↑、CaO + H₂O = Ca(OH)₂、Ca(OH)₂ + CO₂ = CaCO₃↓ + H₂O 依次属于（　）',opts:['A. 分解、化合、复分解','B. 化合、分解、复分解','C. 分解、化合、化合','D. 分解、置换、复分解'],ans:0,exp:'第一反应一变多是分解；第二反应多变一是化合；第三反应是碱与酸性氧化物反应，可看作复分解类型（两种化合物相互交换成分）。记忆时要能对着方程式判断基本反应类型。',tag:'概念错',src:'1.1 物质的分类及转化'}
+  ],
+  '1-2': [
+    {q:'下列物质属于电解质的是（　）',opts:['A. 铜单质','B. 蔗糖','C. NaCl 晶体','D. CO₂ 气体'],ans:2,exp:'电解质必须是化合物，且自身在水溶液或熔融态能电离导电。铜是单质（既不是电解质也不是非电解质）；蔗糖、CO₂ 自身不电离，是非电解质。',tag:'概念错',src:'1.2 离子反应'},
+    {q:'下列离子方程式书写正确的是（　）',opts:['A. 碳酸钙与稀盐酸：CaCO₃ + 2H⁺ = Ca²⁺ + CO₂↑ + H₂O','B. 铁与稀盐酸：2Fe + 6H⁺ = 2Fe³⁺ + 3H₂↑','C. 铜与硝酸银溶液：Cu + Ag⁺ = Cu²⁺ + Ag','D. 醋酸与 NaOH 溶液：H⁺ + OH⁻ = H₂O'],ans:0,exp:'A 正确：CaCO₃ 难溶不拆，产物配平且电荷守恒。B 错：铁与稀盐酸生成 Fe²⁺。C 错：电荷不守恒，应为 Cu + 2Ag⁺ = Cu²⁺ + 2Ag。D 错：醋酸是弱酸不能拆成 H⁺。',tag:'用语错',src:'1.2 离子反应'},
+    {q:'下列各组离子在溶液中能大量共存的是（　）',opts:['A. Na⁺、CO₃²⁻、H⁺','B. Ba²⁺、SO₄²⁻、Cl⁻','C. K⁺、NO₃⁻、Na⁺','D. Fe³⁺、OH⁻、Cl⁻'],ans:2,exp:'A 中 CO₃²⁻ 与 H⁺ 生成 CO₂ 和 H₂O；B 中 Ba²⁺ 与 SO₄²⁻ 生成 BaSO₄↓；D 中 Fe³⁺ 与 OH⁻ 生成 Fe(OH)₃↓。C 组互不反应，可共存。',tag:'推断断链',src:'1.2 离子反应'},
+    {q:'检验溶液中的 SO₄²⁻，正确的操作是（　）',opts:['A. 直接加 BaCl₂ 溶液','B. 先加稀盐酸无现象，再加 BaCl₂ 溶液','C. 先加稀硝酸，再加 Ba(NO₃)₂ 溶液','D. 加 AgNO₃ 溶液'],ans:1,exp:'先加稀盐酸排除 CO₃²⁻、Ag⁺ 等干扰（BaCO₃ 溶于酸），再加 BaCl₂ 生成不溶于酸的白色 BaSO₄↓。注意不能先加硝酸（会把 SO₃²⁻ 氧化成 SO₄²⁻ 造成假阳性）。',tag:'用语错',src:'1.2 离子反应'},
+    {q:'下列电离方程式书写正确的是（　）',opts:['A. H₂CO₃ = 2H⁺ + CO₃²⁻','B. NaHCO₃ = Na⁺ + H⁺ + CO₃²⁻','C. Ba(OH)₂ = Ba²⁺ + 2OH⁻','D. CH₃COOH = CH₃COO⁻ + H⁺'],ans:2,exp:'C 正确：Ba(OH)₂ 是强碱，完全电离出 Ba²⁺ 和 2OH⁻。A 错：H₂CO₃ 是弱酸，分步电离且用可逆号。B 错：HCO₃⁻ 是弱酸根不能拆。D 错：醋酸是弱酸，应用可逆号"⇌"。',tag:'用语错',src:'1.2 离子反应'},
+    {q:'离子反应发生的条件不包括（　）',opts:['A. 生成沉淀','B. 生成气体','C. 生成弱电解质','D. 反应物都是强电解质'],ans:3,exp:'复分解型离子反应发生的条件是生成沉淀、气体或弱电解质（水、弱酸、弱碱）之一，使溶液中离子浓度减小。氧化剂与还原剂之间还能发生氧化还原型离子反应。"反应物都是强电解质"不是条件。',tag:'概念错',src:'1.2 离子反应'}
+  ],
+  '1-3': [
+    {q:'反应 2KClO₃ —△→ 2KCl + 3O₂↑ 中，被还原的元素是（　）',opts:['A. K','B. Cl','C. O','D. 没有元素被还原'],ans:1,exp:'Cl 由 +5 价降到 −1 价，得电子被还原；O 由 −2 升到 0 被氧化。记"升失氧、降得还"。',tag:'概念错',src:'1.3 氧化还原反应'},
+    {q:'关于氧化还原反应，下列说法正确的是（　）',opts:['A. 氧化剂在反应中被氧化','B. 还原剂失去电子、化合价升高','C. 氧化剂在反应中失去电子','D. 置换反应一定不是氧化还原反应'],ans:1,exp:'还原剂失电子、升价、被氧化；氧化剂得电子、降价、被还原。置换反应有单质参加必有化合价变化，一定是氧化还原反应。',tag:'概念错',src:'1.3 氧化还原反应'},
+    {q:'在反应 MnO₂ + 4HCl(浓) —△→ MnCl₂ + Cl₂↑ + 2H₂O 中，氧化剂与还原剂的物质的量之比为（　）',opts:['A. 1:1','B. 1:2','C. 2:1','D. 1:4'],ans:1,exp:'MnO₂ 是氧化剂（Mn +4→+2，得 2e⁻）；HCl 中只有部分 Cl⁻ 被氧化（−1→0，失 1e⁻×2），即 2 mol HCl 作还原剂，另 2 mol 起酸的作用。故氧化剂:还原剂 = 1:2。',tag:'计算错',src:'1.3 氧化还原反应'},
+    {q:'根据反应 2Fe³⁺ + 2I⁻ = 2Fe²⁺ + I₂ 和 Br₂ + 2Fe²⁺ = 2Br⁻ + 2Fe³⁺，判断氧化性由强到弱的顺序是（　）',opts:['A. Br₂ > Fe³⁺ > I₂','B. Fe³⁺ > Br₂ > I₂','C. I₂ > Fe³⁺ > Br₂','D. Br₂ > I₂ > Fe³⁺'],ans:0,exp:'氧化剂的氧化性强于氧化产物。第一反应中氧化剂 Fe³⁺ > 氧化产物 I₂；第二反应中氧化剂 Br₂ > 氧化产物 Fe³⁺。故 Br₂ > Fe³⁺ > I₂。',tag:'推断断链',src:'1.3 氧化还原反应'},
+    {q:'下列反应既是氧化还原反应，又是化合反应的是（　）',opts:['A. 2H₂ + O₂ —点燃→ 2H₂O','B. CaO + H₂O = Ca(OH)₂','C. 2KClO₃ —△→ 2KCl + 3O₂↑','D. Zn + 2HCl = ZnCl₂ + H₂↑'],ans:0,exp:'A 多变一（化合）且有化合价变化（氧化还原）。B 是化合但非氧化还原；C 是分解；D 是置换。四大基本反应与氧化还原是交叉关系。',tag:'概念错',src:'1.3 氧化还原反应'},
+    {q:'下列变化中，必须加入还原剂才能实现的是（　）',opts:['A. Cl⁻ → Cl₂','B. Fe³⁺ → Fe²⁺','C. CO → CO₂','D. Na → Na⁺'],ans:1,exp:'需加还原剂说明自身被还原、化合价降低。Fe³⁺→Fe²⁺ 降价，需还原剂。A、C、D 都是化合价升高的氧化过程，需加氧化剂。',tag:'推断断链',src:'1.3 氧化还原反应'}
+  ],
+  '2-1': [
+    {q:'钠与水反应的现象中，不包括（　）',opts:['A. 浮在水面上','B. 熔化成闪亮小球','C. 产生大量白烟','D. 滴有酚酞的溶液变红'],ans:2,exp:'现象口诀"浮熔游响红"：浮（密度小）、熔（熔点低、放热）、游（H₂ 推动）、响（剧烈）、红（生成 NaOH）。没有白烟。',tag:'概念错',src:'2.1 钠及其化合物'},
+    {q:'关于 Na₂O₂，下列说法正确的是（　）',opts:['A. 属于碱性氧化物','B. 与水反应只生成 NaOH','C. 淡黄色固体，具有强氧化性和漂白性','D. 与水反应不放出气体'],ans:2,exp:'Na₂O₂ 淡黄色，与水或 CO₂ 反应都放出 O₂，不属于碱性氧化物（碱性氧化物只生成盐和水）；有强氧化性可作漂白剂和供氧剂。',tag:'概念错',src:'2.1 钠及其化合物'},
+    {q:'关于 Na₂CO₃ 和 NaHCO₃ 的性质，下列说法正确的是（　）',opts:['A. NaHCO₃ 的热稳定性强于 Na₂CO₃','B. 同温度下 NaHCO₃ 的溶解度大于 Na₂CO₃','C. NaHCO₃ 受热分解可产生 CO₂','D. 两者与同浓度盐酸反应的速率相同'],ans:2,exp:'NaHCO₃ 受热易分解：2NaHCO₃ —△→ Na₂CO₃ + CO₂↑ + H₂O；Na₂CO₃ 热稳定。溶解度：Na₂CO₃ > NaHCO₃。与酸反应 NaHCO₃ 更快（直接一步放 CO₂）。',tag:'概念错',src:'2.1 钠及其化合物'},
+    {q:'实验室中少量金属钠通常保存在（　）',opts:['A. 水中','B. 煤油中','C. 酒精中','D. 四氯化碳中'],ans:1,exp:'钠化学性质活泼，易与空气中的 O₂、水蒸气反应，密度比煤油大且不与煤油反应，故保存在煤油中隔绝空气。钠与水、酒精都反应，不能用。',tag:'概念错',src:'2.1 钠及其化合物'},
+    {q:'做焰色试验时，观察钾元素的焰色需要透过蓝色钴玻璃，目的是（　）',opts:['A. 使火焰颜色更明亮','B. 滤去钠元素的黄色光','C. 增强钾的紫色','D. 防止钾被氧化'],ans:1,exp:'钾的紫色焰色容易被少量钠杂质的黄色掩盖，蓝色钴玻璃可滤去黄光，便于观察紫色。焰色试验是物理变化。',tag:'概念错',src:'2.1 钠及其化合物'}
+  ],
+  '2-2': [
+    {q:'新制氯水中不含有的微粒是（　）',opts:['A. Cl₂ 分子','B. HClO 分子','C. Cl⁻ 离子','D. 大量 OH⁻ 离子'],ans:3,exp:'Cl₂ + H₂O ⇌ HCl + HClO，溶液呈酸性，H⁺ 浓度大，OH⁻ 极少（水的电离被抑制），不会"大量"存在。',tag:'推断断链',src:'2.2 氯及其化合物'},
+    {q:'检验溶液中的 Cl⁻，正确操作是（　）',opts:['A. 直接滴加 AgNO₃ 溶液','B. 先加稀盐酸，再加 AgNO₃ 溶液','C. 先加稀硝酸酸化，再加 AgNO₃ 溶液','D. 滴加 BaCl₂ 溶液'],ans:2,exp:'先加稀硝酸排除 CO₃²⁻ 等干扰，再加 AgNO₃ 得白色沉淀且不溶于稀硝酸，即可确认 Cl⁻。B 会引入 Cl⁻ 造成假阳性。',tag:'用语错',src:'2.2 氯及其化合物'},
+    {q:'新制氯水能使有色布条褪色，起主要作用的微粒是（　）',opts:['A. Cl₂','B. H⁺','C. HClO','D. Cl⁻'],ans:2,exp:'HClO 具有强氧化性，能破坏有色物质的结构而漂白。干燥的 Cl₂ 没有漂白性，氯水的漂白作用来自 HClO。',tag:'概念错',src:'2.2 氯及其化合物'},
+    {q:'氯气与下列金属反应，能生成高价态金属氯化物的是（　）',opts:['A. 与铁反应生成 FeCl₂','B. 与铜反应生成 CuCl','C. 与钠反应生成 NaCl','D. 与铁反应生成 FeCl₃'],ans:3,exp:'Cl₂ 氧化性强，与变价金属反应生成高价氯化物：与铁生成 FeCl₃（与铁过量无关），与铜生成 CuCl₂。与钠只能生成 NaCl。',tag:'概念错',src:'2.2 氯及其化合物'},
+    {q:'关于漂白粉，下列说法错误的是（　）',opts:['A. 有效成分是 Ca(ClO)₂','B. 主要成分是 CaCl₂ 和 Ca(ClO)₂','C. 长期暴露在空气中会失效','D. 漂白原理与 HClO 无关'],ans:3,exp:'漂白粉有效成分 Ca(ClO)₂，与空气中 CO₂、H₂O 反应生成 HClO 而漂白：Ca(ClO)₂ + CO₂ + H₂O = CaCO₃↓ + 2HClO。长期暴露 HClO 分解失效。其漂白原理正是依靠 HClO。',tag:'推断断链',src:'2.2 氯及其化合物'}
+  ],
+  '2-3': [
+    {q:'下列说法正确的是（　）',opts:['A. 标准状况下 22.4 L 水含有 1 mol 水分子','B. 1 mol/L 的 NaCl 溶液中含 1 mol NaCl','C. 标准状况下 22.4 L O₂ 含 Nₐ 个 O₂ 分子','D. 阿伏加德罗常数就是 6.02×10²³'],ans:2,exp:'22.4 L/mol 只适用于标况下的气体，标况水不是气体；B 缺体积无法求 n；D 中 Nₐ 有单位 mol⁻¹，6.02×10²³ 只是近似值。',tag:'计算错',src:'2.3 物质的量'},
+    {q:'配制一定物质的量浓度的溶液，定容时俯视刻度线，会导致结果（　）',opts:['A. 浓度偏高','B. 浓度偏低','C. 无影响','D. 无法确定'],ans:0,exp:'俯视时视线偏高，实际液面低于刻度线，溶液体积 V 偏小，c = n/V 偏大 → 浓度偏高。仰视则相反。',tag:'计算错',src:'2.3 物质的量'},
+    {q:'标准状况下，8.96 L CO₂ 的物质的量是（　）',opts:['A. 0.4 mol','B. 0.5 mol','C. 0.2 mol','D. 4 mol'],ans:0,exp:'n = V / Vₘ = 8.96 L ÷ 22.4 L·mol⁻¹ = 0.4 mol。注意单位与适用条件（标况、气体）。',tag:'计算错',src:'2.3 物质的量'},
+    {q:'设 Nₐ 为阿伏加德罗常数的值，下列说法正确的是（　）',opts:['A. 1 mol H₂ 含有的氢原子数为 Nₐ','B. 标准状况下 22.4 L H₂O 含分子数为 Nₐ','C. 1 mol Na⁺ 含有的电子数为 10Nₐ','D. 常温常压下 22.4 L O₂ 含分子数为 Nₐ'],ans:2,exp:'Na⁺ 核外有 10 个电子，1 mol Na⁺ 含 10Nₐ 个电子。A 错：1 mol H₂ 含 2Nₐ 个 H 原子。B 错：标况水非气体。D 错：常温常压气体摩尔体积不是 22.4 L/mol。',tag:'计算错',src:'2.3 物质的量'},
+    {q:'配制 100 mL 1.00 mol/L NaCl 溶液，不需要的仪器是（　）',opts:['A. 100 mL 容量瓶','B. 烧杯','C. 胶头滴管','D. 分液漏斗'],ans:3,exp:'配制步骤：计算→称量（托盘天平）→溶解（烧杯、玻璃棒）→转移（100 mL 容量瓶）→洗涤→定容（胶头滴管）→摇匀。不需要分液漏斗（用于萃取分液）。',tag:'用语错',src:'2.3 物质的量'},
+    {q:'将 1 mol/L 的 NaNO₃ 溶液 100 mL 加水稀释到 500 mL，稀释后浓度为（　）',opts:['A. 0.2 mol/L','B. 0.5 mol/L','C. 1 mol/L','D. 5 mol/L'],ans:0,exp:'稀释前后溶质的物质的量不变：c₁V₁ = c₂V₂，1×0.1 = c₂×0.5，得 c₂ = 0.2 mol/L。',tag:'计算错',src:'2.3 物质的量'}
+  ],
+  '3-1': [
+    {q:'检验 Fe³⁺ 常用的试剂及现象是（　）',opts:['A. 滴加 KSCN 溶液，显血红色','B. 滴加酚酞，显红色','C. 滴加石蕊，显蓝色','D. 滴加 BaCl₂，有白色沉淀'],ans:0,exp:'Fe³⁺ + 3SCN⁻ ⇌ Fe(SCN)₃（血红色），这是 Fe³⁺ 的特征题眼。检验 Fe²⁺：先加 KSCN 无现象，再加氯水变血红。',tag:'推断断链',src:'3.1 铁及其化合物'},
+    {q:'铁与下列物质反应，能生成 Fe³⁺ 的是（　）',opts:['A. 稀盐酸','B. CuSO₄ 溶液','C. Cl₂','D. 稀硫酸'],ans:2,exp:'Cl₂ 氧化性强，把铁直接氧化到 +3 价生成 FeCl₃（与铁是否过量无关）；H⁺、Cu²⁺ 氧化性弱，只能生成 Fe²⁺。',tag:'概念错',src:'3.1 铁及其化合物'},
+    {q:'实现 Fe³⁺ → Fe²⁺ 的转化，需要加入（　）',opts:['A. 氧化剂','B. 还原剂','C. 酸','D. 碱'],ans:1,exp:'Fe³⁺ → Fe²⁺ 化合价降低，需被还原，应加入还原剂（如铁粉、Cu）：2Fe³⁺ + Fe = 3Fe²⁺。',tag:'概念错',src:'3.1 铁及其化合物'},
+    {q:'实验室制备 Fe(OH)₂ 时，观察到的颜色变化是（　）',opts:['A. 白色 → 灰绿色 → 红褐色','B. 红褐色 → 灰绿色 → 白色','C. 一直是白色','D. 浅绿色 → 棕黄色'],ans:0,exp:'Fe(OH)₂ 是白色沉淀，极易被空气中 O₂ 氧化：4Fe(OH)₂ + O₂ + 2H₂O = 4Fe(OH)₃，颜色由白色迅速变灰绿，最终变红褐色。制备时需隔绝空气。',tag:'推断断链',src:'3.1 铁及其化合物'},
+    {q:'向 FeCl₂ 溶液中加入氯水，发生反应的离子方程式是（　）',opts:['A. Fe²⁺ + Cl₂ = Fe³⁺ + 2Cl⁻','B. 2Fe²⁺ + Cl₂ = 2Fe³⁺ + 2Cl⁻','C. Fe²⁺ + 2Cl⁻ = FeCl₃','D. Fe³⁺ + Cl⁻ = Fe²⁺ + Cl₂'],ans:1,exp:'必须满足电子守恒：2Fe²⁺ 失 2e⁻，Cl₂ 得 2e⁻。A 电荷不守恒（左边 +2，右边 +1）。正确为 2Fe²⁺ + Cl₂ = 2Fe³⁺ + 2Cl⁻。',tag:'用语错',src:'3.1 铁及其化合物'},
+    {q:'印刷电路板常用 FeCl₃ 溶液腐蚀铜箔，反应的离子方程式为（　）',opts:['A. Fe³⁺ + Cu = Fe²⁺ + Cu²⁺','B. 2Fe³⁺ + Cu = 2Fe²⁺ + Cu²⁺','C. Fe³⁺ + 2Cu = Fe + 2Cu²⁺','D. Fe²⁺ + Cu = Fe + Cu²⁺'],ans:1,exp:'2Fe³⁺ + Cu = 2Fe²⁺ + Cu²⁺，电子守恒且电荷守恒（两边均 +6）。这体现了 Fe³⁺ 的强氧化性。',tag:'用语错',src:'3.1 铁及其化合物'}
+  ],
+  '3-2': [
+    {q:'关于合金的说法，错误的是（　）',opts:['A. 合金是混合物','B. 合金熔点一般低于各成分金属','C. 合金硬度一般大于各成分金属','D. 合金中一定不含非金属元素'],ans:3,exp:'合金是金属与金属（或非金属）熔合而成的混合物，如钢含碳，所以 D 错。合金一般熔点更低、硬度更大。',tag:'概念错',src:'3.2 金属材料'},
+    {q:'铝制品在空气中耐腐蚀的原因是（　）',opts:['A. 铝不活泼','B. 表面生成致密的 Al₂O₃ 保护膜','C. 铝不与氧气反应','D. 铝不与酸反应'],ans:1,exp:'铝很活泼，但表面迅速生成致密氧化膜（钝化），阻止内部继续被氧化。铝既能与酸也能与强碱反应。',tag:'概念错',src:'3.2 金属材料'},
+    {q:'关于生铁和钢，下列说法正确的是（　）',opts:['A. 生铁含碳量低于钢','B. 钢的含碳量约为 2%~4.3%','C. 生铁含碳量高于钢，质地硬而脆','D. 钢和生铁都是纯净物'],ans:2,exp:'生铁含碳 2%~4.3%，硬而脆；钢含碳 0.03%~2%，韧性好、可锻轧。二者都是铁碳合金（混合物）。',tag:'概念错',src:'3.2 金属材料'},
+    {q:'下列物质中，不属于合金的是（　）',opts:['A. 黄铜','B. 硬铝','C. 不锈钢','D. 水银'],ans:3,exp:'水银是金属汞单质，不是合金。黄铜（铜锌）、硬铝（铝的合金）、不锈钢（铁铬镍）都是常见合金。',tag:'概念错',src:'3.2 金属材料'}
+  ],
+  '4-1': [
+    {q:'元素的种类由下列哪个量决定（　）',opts:['A. 质子数','B. 中子数','C. 核外电子数','D. 质量数'],ans:0,exp:'元素是具有相同核电荷数（质子数）的一类原子的总称。质子数相同、中子数不同的原子互为同位素，仍属同种元素。',tag:'概念错',src:'4.1 原子结构与元素周期表'},
+    {q:'元素在周期表中的周期序数等于该元素原子的（　）',opts:['A. 最外层电子数','B. 电子层数','C. 质子数','D. 中子数'],ans:1,exp:'周期序数 = 电子层数；主族序数 = 最外层电子数。位置由"层数 + 最外层电子数"唯一确定。',tag:'概念错',src:'4.1 原子结构与元素周期表'},
+    {q:'关于同位素，下列说法正确的是（　）',opts:['A. ¹H、²H、³H 互为同位素','B. 同位素的中子数相同','C. 金刚石与石墨互为同位素','D. 同位素的化学性质差异很大'],ans:0,exp:'¹H（氕）、²H（氘）、³H（氚）质子数都是 1、中子数不同，互为同位素。金刚石与石墨是同素异形体（单质）。同位素因最外层电子相同，化学性质几乎相同。',tag:'概念错',src:'4.1 原子结构与元素周期表'},
+    {q:'某原子表示为 ¹⁷₃₅Cl，其中子数为（　）',opts:['A. 17','B. 35','C. 18','D. 52'],ans:2,exp:'质量数 A = 质子数 Z + 中子数 N，故 N = A − Z = 35 − 17 = 18。注意元素符号左下角是质子数，左上角是质量数。',tag:'计算错',src:'4.1 原子结构与元素周期表'},
+    {q:'核外电子排布规律中，最外层电子数最多不超过（　）',opts:['A. 2','B. 8','C. 18','D. 32'],ans:1,exp:'核外电子排布：每层最多容纳 2n² 个电子，最外层最多不超过 8 个（K 层为最外层时不超过 2 个），次外层不超过 18 个。',tag:'概念错',src:'4.1 原子结构与元素周期表'}
+  ],
+  '4-2': [
+    {q:'下列粒子半径比较正确的是（　）',opts:['A. Na > Mg > Al','B. Na⁺ > Na','C. Cl > S','D. Li > Na'],ans:0,exp:'同周期从左到右，电子层数相同、核电荷增大，半径减小：Na>Mg>Al。阳离子半径小于对应原子（Na⁺<Na）；同主族从上到下半径增大（Cl<S，Li<Na）。',tag:'概念错',src:'4.2 元素周期律'},
+    {q:'同一周期元素从左到右，性质递变正确的是（　）',opts:['A. 金属性逐渐增强','B. 非金属性逐渐增强','C. 原子半径逐渐增大','D. 最高价氧化物水化物的碱性逐渐增强'],ans:1,exp:'同周期从左到右：核电荷增大、半径减小，失电子变难 → 金属性减弱、非金属性增强；最高价氧化物水化物的酸性增强、碱性减弱。',tag:'概念错',src:'4.2 元素周期律'},
+    {q:'下列事实能说明金属性 Na > Mg 的是（　）',opts:['A. Na 最外层电子数比 Mg 少','B. Na 与水反应比 Mg 剧烈','C. Na 的原子半径比 Mg 小','D. Na 的相对原子质量比 Mg 小'],ans:1,exp:'判断金属性强弱的依据：单质与水（或酸）反应剧烈程度、最高价氧化物水化物碱性强弱、置换反应等。Na 与冷水剧烈反应，Mg 与冷水缓慢，说明 Na 金属性更强。最外层电子数少不是判断依据。',tag:'概念错',src:'4.2 元素周期律'},
+    {q:'元素 X 的原子最外层电子数是电子层数的 2 倍，且位于第三周期，则 X 是（　）',opts:['A. Mg','B. Si','C. S','D. Cl'],ans:2,exp:'第三周期元素电子层数为 3，最外层电子数 = 3×2 = 6，为 S（硫，第三周期第ⅥA族）。这是典型的位构性推断题。',tag:'推断断链',src:'4.2 元素周期律'},
+    {q:'下列最高价氧化物对应水化物中，酸性最强的是（　）',opts:['A. H₃PO₄','B. H₂SO₄','C. HClO₄','D. H₂SiO₃'],ans:2,exp:'同周期从左到右非金属性增强，最高价氧化物水化物的酸性增强：Si<P<S<Cl，故 HClO₄（高氯酸）酸性最强。注意要用"最高价"对应的水化物比较。',tag:'推断断链',src:'4.2 元素周期律'}
+  ],
+  '4-3': [
+    {q:'下列物质中，既含离子键又含共价键的是（　）',opts:['A. NaCl','B. H₂O','C. NaOH','D. Cl₂'],ans:2,exp:'NaOH 中 Na⁺ 与 OH⁻ 之间是离子键，OH⁻ 内部 O—H 是共价键。NaCl 只有离子键，H₂O、Cl₂ 只有共价键。',tag:'概念错',src:'4.3 化学键'},
+    {q:'关于化学键与化学反应，下列说法正确的是（　）',opts:['A. 化学反应中旧键断裂需要吸收能量','B. 共价化合物中可能含有离子键','C. AlCl₃ 是典型的离子化合物','D. 离子键的实质是共用电子对'],ans:0,exp:'断键吸热、成键放热。共价化合物只含共价键；AlCl₃ 是共价化合物；离子键的实质是阴阳离子间的静电作用。',tag:'概念错',src:'4.3 化学键'},
+    {q:'下列物质的电子式书写正确的是（　）',opts:['A. NaCl：Na∶Cl','B. Cl₂：∶Cl∶Cl∶（中间无共用电子对）','C. Na⁺[∶Cl∶]⁻','D. H₂O：H∶O∶H（O 上无孤对电子）'],ans:2,exp:'离子化合物的电子式：阳离子简单离子直接写离子符号，阴离子加方括号并标电荷，如 Na⁺[∶Cl∶]⁻。Cl₂ 分子两 Cl 之间有一对共用电子；H₂O 中 O 上有两对孤对电子。',tag:'用语错',src:'4.3 化学键'},
+    {q:'下列物质属于离子化合物的是（　）',opts:['A. HCl','B. CO₂','C. NH₄Cl','D. H₂SO₄'],ans:2,exp:'NH₄Cl 由 NH₄⁺ 和 Cl⁻ 构成，是离子化合物（虽全由非金属元素组成）。HCl、CO₂、H₂SO₄ 都是共价化合物。可见含不含金属元素不是判断标准。',tag:'概念错',src:'4.3 化学键'},
+    {q:'下列过程中，化学键被破坏的是（　）',opts:['A. 冰融化成水','B. 蔗糖溶于水','C. NaCl 溶于水','D. 酒精挥发'],ans:2,exp:'NaCl 溶于水电离成 Na⁺ 和 Cl⁻，破坏了离子键。冰融化、酒精挥发破坏的是分子间作用力（氢键/范德华力）；蔗糖以分子形式溶解，化学键不变。',tag:'概念错',src:'4.3 化学键'}
+  ],
+  't-1': [
+    {q:'下列无色溶液中，离子能大量共存的是（　）',opts:['A. Cu²⁺、Cl⁻、NO₃⁻','B. Fe³⁺、SCN⁻、K⁺','C. Na⁺、Cl⁻、SO₄²⁻','D. H⁺、CO₃²⁻、Na⁺'],ans:2,exp:'题眼"无色"排除 Cu²⁺（蓝）、Fe³⁺（棕黄）、Fe²⁺（浅绿）、MnO₄⁻（紫红）；Fe³⁺ 与 SCN⁻ 络合显血红；H⁺ 与 CO₃²⁻ 生成 CO₂ 气体。C 组互不反应且无色。',tag:'推断断链',src:'专题一 离子共存'},
+    {q:'在强酸性溶液中，不能大量共存的离子组是（　）',opts:['A. Na⁺、Cl⁻、K⁺','B. K⁺、NO₃⁻、SO₄²⁻','C. HCO₃⁻、Cl⁻、Na⁺','D. Mg²⁺、SO₄²⁻、Cl⁻'],ans:2,exp:'酸性溶液含大量 H⁺，HCO₃⁻ + H⁺ = CO₂↑ + H₂O，不能共存。其余各组与 H⁺ 不反应。注意酸性条件下 NO₃⁻ 还具有强氧化性。',tag:'推断断链',src:'专题一 离子共存'},
+    {q:'某无色溶液中加入 KSCN 溶液变血红色，说明原溶液中一定含有（　）',opts:['A. Fe²⁺','B. Fe³⁺','C. Cu²⁺','D. Na⁺'],ans:1,exp:'Fe³⁺ 遇 SCN⁻ 生成血红色络合物，这是 Fe³⁺ 的特征题眼。若加 KSCN 无现象再加氯水变血红，则说明原溶液含 Fe²⁺。',tag:'推断断链',src:'专题一 离子共存'},
+    {q:'检验某溶液是否含 SO₄²⁻ 时，先加稀盐酸的主要目的是（　）',opts:['A. 增大 SO₄²⁻ 浓度','B. 排除 CO₃²⁻、Ag⁺ 等离子干扰','C. 使溶液呈碱性','D. 加快沉淀生成'],ans:1,exp:'先加稀盐酸：若有 CO₃²⁻ 会产生气体、若有 Ag⁺ 会生成 AgCl 沉淀，可提前排除；若无明显现象再加 BaCl₂，生成的白色沉淀即可确认是 BaSO₄。',tag:'推断断链',src:'专题一 离子共存'}
+  ],
+  't-2': [
+    {q:'1 mol Fe 与足量 Cl₂ 完全反应，转移电子的数目为（　）',opts:['A. Nₐ','B. 2Nₐ','C. 3Nₐ','D. 4Nₐ'],ans:2,exp:'2Fe + 3Cl₂ —点燃→ 2FeCl₃，Fe 由 0 升到 +3，1 mol Fe 失 3 mol 电子，转移 3Nₐ 个电子。',tag:'计算错',src:'专题二 电子守恒'},
+    {q:'标准状况下，11.2 L H₂ 的物质的量是（　）',opts:['A. 0.5 mol','B. 1 mol','C. 2 mol','D. 0.25 mol'],ans:0,exp:'n = V / Vₘ = 11.2 L ÷ 22.4 L·mol⁻¹ = 0.5 mol。注意必须在标准状况且为气体。',tag:'计算错',src:'专题二 电子守恒'},
+    {q:'完全还原 0.1 mol Fe₂O₃（用 CO 作还原剂生成 CO₂），需要 CO 的物质的量是（　）',opts:['A. 0.1 mol','B. 0.2 mol','C. 0.3 mol','D. 0.6 mol'],ans:2,exp:'Fe₂O₃ + 3CO —高温→ 2Fe + 3CO₂。0.1 mol Fe₂O₃ 需 0.3 mol CO。也可电子守恒：0.1×2×3 = n(CO)×2，得 n = 0.3 mol。',tag:'计算错',src:'专题二 电子守恒'},
+    {q:'将 40 g NaOH 溶于水配成 500 mL 溶液，所得溶液的物质的量浓度为（　）',opts:['A. 1 mol/L','B. 2 mol/L','C. 0.5 mol/L','D. 4 mol/L'],ans:1,exp:'n(NaOH) = 40 g ÷ 40 g·mol⁻¹ = 1 mol，c = n/V = 1 mol ÷ 0.5 L = 2 mol/L。注意体积要换算成升。',tag:'计算错',src:'专题二 电子守恒'}
+  ],
+  't-3': [
+    {q:'工艺流程中"粉碎矿石"的主要目的是（　）',opts:['A. 增大接触面积，加快反应速率','B. 除去所有杂质','C. 降低反应温度','D. 减少药品用量'],ans:0,exp:'粉碎（或研磨）增大固体表面积，使反应物接触更充分，加快浸取/反应速率，是"原料预处理"的常见操作。',tag:'推断断链',src:'专题三 实验流程'},
+    {q:'从溶液中获得晶体的一般操作顺序是（　）',opts:['A. 蒸发浓缩 → 冷却结晶 → 过滤','B. 过滤 → 蒸发 → 灼烧','C. 冷却 → 加热 → 过滤','D. 直接蒸干溶液'],ans:0,exp:'先蒸发浓缩至接近饱和，再冷却结晶让晶体析出，最后过滤分离。直接蒸干易使晶体分解或失去结晶水。',tag:'推断断链',src:'专题三 实验流程'},
+    {q:'过滤后对沉淀进行洗涤，正确的操作是（　）',opts:['A. 向漏斗中加大量水搅拌','B. 沿玻璃棒加蒸馏水至浸没沉淀，待流尽后重复 2~3 次','C. 用热水一次性冲洗','D. 把沉淀取出在水中浸泡'],ans:1,exp:'洗涤沉淀：沿玻璃棒向漏斗中加蒸馏水至刚好浸没沉淀，待水自然流尽后重复 2~3 次。不能搅拌（会弄破滤纸），少量多次效果更好。',tag:'用语错',src:'专题三 实验流程'},
+    {q:'流程题中"灼烧"固体样品的主要目的通常是（　）',opts:['A. 除去有机物或使物质分解转化','B. 增加固体质量','C. 使固体溶解','D. 降低物质纯度'],ans:0,exp:'灼烧常用于除去可燃性杂质、使难溶物分解转化为目标产物（如 CaCO₃ 灼烧成 CaO）。要在坩埚中进行，注意高温安全。',tag:'推断断链',src:'专题三 实验流程'}
+  ]
+};
+
+</script>
+<script>
+/* ================= 知识深挖内容 =================
+   动态注入到每个小节，让知识点更详细、更成体系。 */
+window.DEEP_CONTENT = {
+  '1-1': `
+    <div class="deep-block">
+      <h5>📌 辨析：三种分散系怎么记牢</h5>
+      <table class="mini-table"><tr><th>分散系</th><th>粒子直径</th><th>外观</th><th>能否透过滤纸</th><th>实例</th></tr>
+      <tr><td>溶液</td><td>&lt;1 nm</td><td>均一、透明、稳定</td><td>能</td><td>食盐水、蔗糖水</td></tr>
+      <tr><td>胶体</td><td>1~100 nm</td><td>较均一、较稳定</td><td>能</td><td>Fe(OH)₃胶体、豆浆</td></tr>
+      <tr><td>浊液</td><td>&gt;100 nm</td><td>不均一、不透明、不稳定</td><td>不能</td><td>泥水、石灰乳</td></tr></table>
+      <p><b>关键：</b>三者的<b>本质区别只有粒子直径</b>。丁达尔效应只是胶体粒子散射光造成的现象，是"鉴别方法"而非"本质"。胶粒能透过滤纸但不能透过半透膜，所以用<b>渗析</b>提纯胶体。</p>
+    </div>
+    <div class="deep-block">
+      <h5>📌 四大基本反应与氧化还原的关系</h5>
+      <p>把所有反应看成两个圈：<b>基本反应类型</b>（化合、分解、置换、复分解）和<b>氧化还原反应</b>。它们的关系是"交叉"：</p>
+      <ul class="deep-list">
+        <li><b>置换反应一定是氧化还原反应</b>（有单质参加和生成，必有化合价变化）。</li>
+        <li><b>复分解反应一定不是氧化还原反应</b>（只是交换成分，价态不变）。</li>
+        <li>化合、分解反应<b>有的是、有的不是</b>——凡有单质参加的化合、有单质生成的分解，就是氧化还原。</li>
+      </ul>
+    </div>`,
+
+  '1-2': `
+    <div class="deep-block">
+      <h5>📌 离子方程式"拆与不拆"速查表</h5>
+      <table class="mini-table"><tr><th>类别</th><th>是否拆成离子</th><th>举例</th></tr>
+      <tr><td>强酸（HCl、HNO₃、H₂SO₄）</td><td>拆</td><td>H⁺、Cl⁻</td></tr>
+      <tr><td>强碱（NaOH、KOH、Ba(OH)₂）</td><td>拆</td><td>Na⁺、OH⁻</td></tr>
+      <tr><td>易溶盐</td><td>拆</td><td>NaCl → Na⁺ + Cl⁻</td></tr>
+      <tr><td>弱酸、弱碱、水</td><td>不拆</td><td>CH₃COOH、NH₃·H₂O、H₂O</td></tr>
+      <tr><td>难溶物、气体、氧化物</td><td>不拆</td><td>BaSO₄、CO₂、CuO</td></tr></table>
+      <p><b>微溶物特例：</b>Ca(OH)₂ 作为反应物且是澄清溶液时拆，作为生成物或石灰乳时不拆并标 ↓。</p>
+    </div>
+    <div class="deep-block">
+      <h5>📌 判断离子方程式正误："四看"</h5>
+      <ol class="deep-list">
+        <li><b>看符号</b>：可逆反应用 ⇌，沉淀 ↓、气体 ↑ 是否标对。</li>
+        <li><b>看拆分</b>：该拆的拆了不该拆的是否误拆。</li>
+        <li><b>看守恒</b>：原子个数守恒 + <b>电荷守恒</b>（最容易被忽略）。</li>
+        <li><b>看客观事实</b>：产物是否符合实际，如 Fe 与盐酸只能生成 Fe²⁺。</li>
+      </ol>
+    </div>
+    <div class="deep-block">
+      <h5>📌 常见离子的特征检验</h5>
+      <ul class="deep-list">
+        <li><b>Cl⁻</b>：稀硝酸酸化 + AgNO₃ → 白色 AgCl↓</li>
+        <li><b>SO₄²⁻</b>：稀盐酸酸化 + BaCl₂ → 白色 BaSO₄↓</li>
+        <li><b>CO₃²⁻</b>：加稀盐酸产生能使澄清石灰水变浑的气体</li>
+        <li><b>Fe³⁺</b>：KSCN 溶液 → 血红色</li>
+        <li><b>NH₄⁺</b>：加浓 NaOH 加热，产生使湿润红色石蕊试纸变蓝的气体</li>
+      </ul>
+    </div>`,
+
+  '1-3': `
+    <div class="deep-block">
+      <h5>📌 常见氧化剂与还原剂</h5>
+      <table class="mini-table"><tr><th>类别</th><th>常见代表</th></tr>
+      <tr><td>常见氧化剂</td><td>Cl₂、O₂、H₂O₂、KMnO₄、HNO₃、浓硫酸、Fe³⁺</td></tr>
+      <tr><td>常见还原剂</td><td>金属单质（Na、Fe、Zn）、C、H₂、CO、Fe²⁺、I⁻、SO₂</td></tr></table>
+      <p><b>记法：</b>处于高价态的物质倾向于得电子（作氧化剂），处于低价态的倾向于失电子（作还原剂），处于中间价态的两者皆可（如 SO₂ 中 S 为 +4）。</p>
+    </div>
+    <div class="deep-block">
+      <h5>📌 氧化性/还原性强弱比较："强制弱"</h5>
+      <p>在自发的氧化还原反应中，总是<b>氧化性强的物质制取氧化性弱的物质</b>：</p>
+      <p class="formula-line">氧化剂(强) + 还原剂(强) → 还原产物(弱) + 氧化产物(弱)</p>
+      <p>所以比较强弱只需看"谁氧化谁"：氧化剂氧化性 &gt; 氧化产物氧化性；还原剂还原性 &gt; 还原产物还原性。</p>
+    </div>
+    <div class="deep-block">
+      <h5>📌 电子守恒配平四步</h5>
+      <ol class="deep-list"><li>标价态，找化合价升降的元素。</li><li>算升降总数，求最小公倍数使升降相等。</li><li>定系数，先定氧化剂还原剂，再推其他。</li><li>查原子守恒，补水或 H⁺/OH⁻ 配平。</li></ol>
+    </div>`,
+
+  '2-1': `
+    <div class="deep-block">
+      <h5>📌 钠的化学性质全景</h5>
+      <ul class="deep-list">
+        <li>与 O₂：常温 4Na + O₂ = 2Na₂O（白色）；点燃 2Na + O₂ —点燃→ Na₂O₂（淡黄色）</li>
+        <li>与水：2Na + 2H₂O = 2NaOH + H₂↑（浮熔游响红）</li>
+        <li>与酸：2Na + 2HCl = 2NaCl + H₂↑（先与 H⁺ 反应，比与水更剧烈）</li>
+        <li>与盐溶液：<b>先与水反应生成 NaOH 和 H₂</b>，再看 NaOH 与盐是否沉淀。如投入 CuSO₄ 溶液得蓝色 Cu(OH)₂ 沉淀，<b>不能置换出铜</b>。</li>
+      </ul>
+    </div>
+    <div class="deep-block">
+      <h5>📌 Na₂O₂ 的两个重要反应</h5>
+      <p class="formula-line">2Na₂O₂ + 2H₂O = 4NaOH + O₂↑</p>
+      <p class="formula-line">2Na₂O₂ + 2CO₂ = 2Na₂CO₃ + O₂</p>
+      <p>两个反应都放 O₂，所以 Na₂O₂ 可用作<b>供氧剂</b>（潜水艇、呼吸面具）和<b>漂白剂</b>。注意 Na₂O₂ <b>不是碱性氧化物</b>（碱性氧化物与水只生成碱、与酸只生成盐和水）。</p>
+    </div>
+    <div class="deep-block">
+      <h5>📌 苏打与小苏打鉴别三法</h5>
+      <ol class="deep-list"><li><b>加热法</b>：产生使石灰水变浑气体的是 NaHCO₃。</li><li><b>加酸法</b>：同浓度盐酸，反应更快更剧烈的是 NaHCO₃。</li><li><b>加 CaCl₂ 法</b>：产生白色沉淀的是 Na₂CO₃，NaHCO₃ 无明显现象。</li></ol>
+    </div>`,
+
+  '2-2': `
+    <div class="deep-block">
+      <h5>📌 氯水的"三分子四离子"与性质对应</h5>
+      <table class="mini-table"><tr><th>微粒</th><th>表现的性质</th></tr>
+      <tr><td>Cl₂</td><td>黄绿色、强氧化性</td></tr>
+      <tr><td>HClO</td><td>漂白性、强氧化性、见光易分解</td></tr>
+      <tr><td>H⁺</td><td>酸性（使石蕊变红）</td></tr>
+      <tr><td>Cl⁻</td><td>与 Ag⁺ 生成 AgCl↓</td></tr></table>
+      <p><b>新制氯水</b>含三分子（Cl₂、H₂O、HClO）四离子（H⁺、Cl⁻、ClO⁻、OH⁻）；<b>久置氯水</b>因 HClO 分解（2HClO —光→ 2HCl + O₂↑）变成稀盐酸，漂白性消失。</p>
+    </div>
+    <div class="deep-block">
+      <h5>📌 氯气实验室制法</h5>
+      <p class="formula-line">MnO₂ + 4HCl(浓) —△→ MnCl₂ + Cl₂↑ + 2H₂O</p>
+      <p>要点：必须用<b>浓盐酸</b>（稀盐酸不反应）；加热；用饱和食盐水除 HCl、浓硫酸干燥；向上排空气法收集；尾气用 NaOH 溶液吸收。⚠ 氯气有毒，必须在通风橱由老师指导操作。</p>
+    </div>
+    <div class="deep-block">
+      <h5>📌 漂白原理对比</h5>
+      <ul class="deep-list">
+        <li><b>HClO / 氯水 / 漂白粉</b>：氧化型漂白，<b>不可逆</b>。</li>
+        <li><b>SO₂</b>：化合型漂白，生成不稳定无色物质，<b>加热复色</b>。</li>
+        <li><b>活性炭</b>：吸附型，物理变化。</li>
+      </ul>
+    </div>`,
+
+  '2-3': `
+    <div class="deep-block">
+      <h5>📌 以 n 为中心的换算公式大全</h5>
+      <table class="mini-table"><tr><th>物理量</th><th>公式</th><th>注意</th></tr>
+      <tr><td>微粒数 N</td><td>N = n · Nₐ</td><td>Nₐ ≈ 6.02×10²³ mol⁻¹</td></tr>
+      <tr><td>质量 m</td><td>m = n · M</td><td>M 单位 g/mol，数值=相对分子质量</td></tr>
+      <tr><td>气体体积 V</td><td>V = n · Vₘ</td><td>标况 Vₘ = 22.4 L/mol</td></tr>
+      <tr><td>物质的量浓度 c</td><td>c = n / V</td><td>V 是溶液体积，单位 L</td></tr></table>
+    </div>
+    <div class="deep-block">
+      <h5>📌 阿伏加德罗定律（了解）</h5>
+      <p>同温同压下，相同体积的任何气体含有相同数目的分子。<b>推论</b>：同温同压下，气体体积比 = 物质的量之比 = 分子数之比。这是气体计算的重要依据。</p>
+      <p class="formula-line">V₁/V₂ = n₁/n₂ = N₁/N₂</p>
+    </div>
+    <div class="deep-block">
+      <h5>📌 配制溶液误差分析（俯仰口诀）</h5>
+      <ul class="deep-list">
+        <li><b>仰视定容</b>：液面超过刻度，V 偏大 → c <b>偏低</b>。</li>
+        <li><b>俯视定容</b>：液面低于刻度，V 偏小 → c <b>偏高</b>。</li>
+        <li>未洗涤烧杯玻璃棒 → 溶质损失 → c 偏低。</li>
+        <li>转移时洒出 → c 偏低；容量瓶未干燥（有少量水）→ <b>无影响</b>。</li>
+      </ul>
+    </div>`,
+
+  '3-1': `
+    <div class="deep-block">
+      <h5>📌 铁三角转化方程式全</h5>
+      <ul class="deep-list">
+        <li>Fe → Fe²⁺：Fe + 2H⁺ = Fe²⁺ + H₂↑；Fe + Cu²⁺ = Fe²⁺ + Cu</li>
+        <li>Fe → Fe³⁺：2Fe + 3Cl₂ —点燃→ 2FeCl₃（强氧化剂，直接到 +3）</li>
+        <li>Fe²⁺ → Fe³⁺：2Fe²⁺ + Cl₂ = 2Fe³⁺ + 2Cl⁻</li>
+        <li>Fe³⁺ → Fe²⁺：2Fe³⁺ + Fe = 3Fe²⁺；2Fe³⁺ + Cu = 2Fe²⁺ + Cu²⁺</li>
+      </ul>
+    </div>
+    <div class="deep-block">
+      <h5>📌 Fe²⁺ 与 Fe³⁺ 的检验（高频）</h5>
+      <table class="mini-table"><tr><th>方法</th><th>Fe³⁺</th><th>Fe²⁺</th></tr>
+      <tr><td>观察颜色</td><td>棕黄色</td><td>浅绿色</td></tr>
+      <tr><td>KSCN 溶液</td><td>血红色</td><td>无现象</td></tr>
+      <tr><td>KSCN + 氯水</td><td>直接血红</td><td>先无色，加氯水后血红</td></tr>
+      <tr><td>NaOH 溶液</td><td>红褐沉淀</td><td>白色→灰绿→红褐</td></tr></table>
+    </div>
+    <div class="deep-block">
+      <h5>📌 Fe(OH)₂ 制备为何要"隔绝空气"</h5>
+      <p>因 Fe(OH)₂ 极易被氧化：4Fe(OH)₂ + O₂ + 2H₂O = 4Fe(OH)₃。<b>四招</b>：①用煮沸过的蒸馏水（除溶氧）；②滴管伸入液面以下；③液面覆盖植物油或苯液封；④现配现用。这样才能看到珍贵的白色沉淀。</p>
+    </div>`,
+
+  '3-2': `
+    <div class="deep-block">
+      <h5>📌 合金与纯金属性能对比</h5>
+      <p>合金由于加入了不同原子，改变了金属的规则层状结构，使原子层之间更难滑动，因此一般具有：<b>硬度更大、熔点更低、抗腐蚀性更强</b>的特点，性能往往优于纯金属。</p>
+      <table class="mini-table"><tr><th>合金</th><th>主要成分</th><th>用途</th></tr>
+      <tr><td>生铁 / 钢</td><td>Fe、C</td><td>机械、建筑</td></tr>
+      <tr><td>不锈钢</td><td>Fe、Cr、Ni</td><td>餐具、医疗器械</td></tr>
+      <tr><td>硬铝</td><td>Al、Cu、Mg</td><td>飞机、轮船</td></tr>
+      <tr><td>黄铜</td><td>Cu、Zn</td><td>乐器、零件</td></tr></table>
+    </div>
+    <div class="deep-block">
+      <h5>📌 铝的两性（拓展了解）</h5>
+      <p>铝既能与酸又能与强碱反应放出 H₂，属于两性金属：</p>
+      <p class="formula-line">2Al + 6HCl = 2AlCl₃ + 3H₂↑</p>
+      <p class="formula-line">2Al + 2NaOH + 2H₂O = 2NaAlO₂ + 3H₂↑</p>
+    </div>`,
+
+  '4-1': `
+    <div class="deep-block">
+      <h5>📌 原子结构中的数量关系</h5>
+      <p class="formula-line">质量数 A = 质子数 Z + 中子数 N</p>
+      <p>在原子中：<b>原子序数 = 核电荷数 = 质子数 = 核外电子数</b>。</p>
+      <p>在阳离子中：核外电子数 = 质子数 − 所带电荷数；阴离子中：核外电子数 = 质子数 + 所带电荷数。例如 Na⁺ 核外 10 个电子，Cl⁻ 核外 18 个电子。</p>
+    </div>
+    <div class="deep-block">
+      <h5>📌 元素周期表的结构</h5>
+      <ul class="deep-list">
+        <li><b>7 个周期</b>（横行）：周期序数 = 电子层数。1~3 为短周期，4~5 长周期，6~7 不完全周期。</li>
+        <li><b>18 个纵列、16 个族</b>：7 个主族（ⅠA~ⅦA）、7 个副族、1 个第Ⅷ族、1 个 0 族。</li>
+        <li><b>主族序数 = 最外层电子数</b>。位置 = 周期数 + 主族序数，由此唯一确定。</li>
+      </ul>
+    </div>
+    <div class="deep-block">
+      <h5>📌 概念辨析：四组"兄弟"</h5>
+      <ul class="deep-list">
+        <li><b>同位素</b>：质子数同、中子数不同的原子（¹H、²H、³H）。</li>
+        <li><b>同素异形体</b>：同种元素组成的不同单质（金刚石/石墨、O₂/O₃）。</li>
+        <li><b>同分异构体</b>：分子式同、结构不同的化合物（有机物中常见）。</li>
+        <li><b>同系物</b>：结构相似、相差若干 CH₂ 的有机物。</li>
+      </ul>
+    </div>`,
+
+  '4-2': `
+    <div class="deep-block">
+      <h5>📌 粒子半径比较"三看"</h5>
+      <ol class="deep-list">
+        <li><b>看电子层数</b>：层数越多半径越大（最主要）。</li>
+        <li><b>层数相同看核电荷</b>：核电荷越大，吸引越强，半径越小。</li>
+        <li><b>核电荷、层数都同看电子数</b>：电子越多半径越大（如 Fe &gt; Fe²⁺ &gt; Fe³⁺）。</li>
+      </ol>
+      <p><b>常考：</b>阳离子半径 &lt; 对应原子半径；阴离子半径 &gt; 对应原子半径。如 r(Na⁺) &lt; r(Na)，r(Cl⁻) &gt; r(Cl)。</p>
+    </div>
+    <div class="deep-block">
+      <h5>📌 金属性/非金属性强弱的判断依据</h5>
+      <table class="mini-table"><tr><th>比较金属性</th><th>比较非金属性</th></tr>
+      <tr><td>单质与水/酸反应剧烈程度</td><td>单质与 H₂ 化合难易、氢化物稳定性</td></tr>
+      <tr><td>最高价氧化物水化物碱性强弱</td><td>最高价氧化物水化物酸性强弱</td></tr>
+      <tr><td>单质间的置换反应</td><td>单质间的置换反应</td></tr></table>
+      <p>⚠ 不可用"最外层电子数多少"判断：Na 最外层 1 个电子，金属性却强于最外层 3 个的 Al。</p>
+    </div>
+    <div class="deep-block">
+      <h5>📌 递变规律总口诀</h5>
+      <p class="formula-line">同周期（左→右）：半径减小、金属性减弱、非金属性增强</p>
+      <p class="formula-line">同主族（上→下）：半径增大、金属性增强、非金属性减弱</p>
+      <p>右上角的非金属性最强（F），左下角的金属性最强（Cs，放射性元素除外）。</p>
+    </div>`,
+
+  '4-3': `
+    <div class="deep-block">
+      <h5>📌 离子键 vs 共价键</h5>
+      <table class="mini-table"><tr><th>比较</th><th>离子键</th><th>共价键</th></tr>
+      <tr><td>成键微粒</td><td>阴、阳离子</td><td>原子</td></tr>
+      <tr><td>实质</td><td>静电作用</td><td>共用电子对</td></tr>
+      <tr><td>形成元素</td><td>活泼金属 + 活泼非金属</td><td>非金属 + 非金属</td></tr>
+      <tr><td>代表物</td><td>NaCl、MgO</td><td>H₂O、CO₂、HCl</td></tr></table>
+    </div>
+    <div class="deep-block">
+      <h5>📌 离子化合物与共价化合物判断</h5>
+      <ul class="deep-list">
+        <li><b>含离子键的化合物一定是离子化合物</b>；离子化合物中还可以含共价键（NaOH 的 OH⁻ 内、Na₂O₂ 的 O—O）。</li>
+        <li><b>共价化合物中只含共价键</b>，绝不含离子键。</li>
+        <li>⚠ 两个反直觉例子：<b>AlCl₃ 是共价化合物</b>（虽含金属）；<b>NH₄Cl 是离子化合物</b>（虽全是非金属）。</li>
+      </ul>
+    </div>
+    <div class="deep-block">
+      <h5>📌 电子式书写要点</h5>
+      <ol class="deep-list"><li>原子的最外层电子用"·"或"×"标在元素符号四周。</li><li>离子化合物：简单阳离子直接写离子符号（Na⁺）；阴离子加方括号并标电荷 [∶Cl∶]⁻。</li><li>共价化合物：共用电子对写在两原子之间，孤对电子不能漏，如 H∶O∶H（O 上下各一对孤对）。</li></ol>
+    </div>`
+};
+
+/* 把深挖内容注入到每个小节的测验卡片之前
+   脚本位于 body 末尾，DOM 已就绪，直接执行；若非则等待 DOMContentLoaded */
+function injectDeepContent(){
+  Object.keys(window.DEEP_CONTENT).forEach(id=>{
+    const sec = document.getElementById('sec-' + id);
+    if(!sec || sec.dataset.deepInjected) return;
+    const slot = sec.querySelector('.quiz-slot');
+    if(!slot) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'deep-wrap';
+    wrap.innerHTML = window.DEEP_CONTENT[id];
+    slot.parentNode.insertBefore(wrap, slot);
+    sec.dataset.deepInjected = '1';
+  });
+}
+// 立即尝试注入（脚本在 body 末尾时 DOM 已完整）
+injectDeepContent();
+//  doubly ensure：DOMContentLoaded 再兜底一次（幂等）
+document.addEventListener('DOMContentLoaded', injectDeepContent);
+
+</script>
+<script>
+/* ================= 题库 =================
+   优先使用 questions.js 中的扩充题库（70题），若未加载则用内置精简题库 */
+/* ============ 配套网课视频表 ============
+   数据源：B站 UP主「一化儿」《【高一化学】必修一+必修二 大合集》
+   合集 BV 号：BV1fDTu6yE9m（709万播放，2026年6月更新）
+   每节选了 1 个最贴合的分 P，t 填分 P 序号（B站从第1集开始数）。
+   想替换成自己的视频：直接改 bv / t 两个字段即可。
+   规则：
+   - bv: B站 BV 号（必填），t: 分P序号（可选，默认1）
+   - linkUrl: 如果想改成"跳转按钮"而不是内嵌，把 bv/t 删掉只留 linkUrl */
+const VIDEO_LINKS = {
+  '1-1': { title: '物质的分类及转化',        bv: 'BV1fDTu6yE9m', t: 3,  linkUrl: '' },
+  '1-2': { title: '离子反应',                bv: 'BV1fDTu6yE9m', t: 7,  linkUrl: '' },
+  '1-3': { title: '氧化还原反应',            bv: 'BV1fDTu6yE9m', t: 12, linkUrl: '' },
+  '2-1': { title: '钠及其化合物',            bv: 'BV1fDTu6yE9m', t: 19, linkUrl: '' },
+  '2-2': { title: '氯及其化合物',            bv: 'BV1fDTu6yE9m', t: 21, linkUrl: '' },
+  '2-3': { title: '物质的量',                bv: 'BV1fDTu6yE9m', t: 24, linkUrl: '' },
+  '3-1': { title: '铁及其化合物',            bv: 'BV1fDTu6yE9m', t: 28, linkUrl: '' },
+  '3-2': { title: '金属材料',                bv: 'BV1fDTu6yE9m', t: 32, linkUrl: '' },
+  '4-1': { title: '原子结构与元素周期表',     bv: 'BV1fDTu6yE9m', t: 34, linkUrl: '' },
+  '4-2': { title: '元素周期律',              bv: 'BV1fDTu6yE9m', t: 40, linkUrl: '' },
+  '4-3': { title: '化学键（暂用原子结构替代）', bv: 'BV1fDTu6yE9m', t: 34, linkUrl: '' }
+};
+
+/* 把视频区挂载到每一节 sec-block 的开头 */
+function renderVideoSlots(){
+  Object.entries(VIDEO_LINKS).forEach(([key, v]) => {
+    const host = document.getElementById('sec-' + key);
+    if(!host || host.querySelector('.video-slot')) return;
+    const slot = document.createElement('div');
+    slot.className = 'video-slot';
+    slot.dataset.videoKey = key;
+
+    const head = document.createElement('div');
+    head.className = 'video-slot-head';
+    head.innerHTML = `<span class="vs-tag">📺 配套网课</span><span>${v.title}</span><span class="vs-status"></span>`;
+
+    const body = document.createElement('div');
+    body.className = 'video-body';
+
+    let statusEl = head.querySelector('.vs-status');
+
+    if(v.bv){
+      // 初始不直接加载 iframe，让 IntersectionObserver 在进入视野时再加载
+      body.innerHTML = `<div class="video-placeholder"><b>点击播放 ${v.title}</b><span>内嵌 B站播放器 · 仅在可视区域加载</span></div>`;
+      statusEl.textContent = '内嵌可播';
+    } else if(v.embedUrl){
+      body.innerHTML = `<iframe src="${v.embedUrl}" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>`;
+      statusEl.textContent = '内嵌可播';
+    } else if(v.linkUrl){
+      body.innerHTML = `<div class="video-placeholder"><b>该平台不支持网页内嵌</b><span>点击下方按钮跳转到视频页面观看</span><a class="vp-btn" href="${v.linkUrl}" target="_blank" rel="noopener">▶ 打开网课（新标签页）</a></div>`;
+      statusEl.textContent = '点击跳转观看';
+    } else {
+      body.innerHTML = `<div class="video-placeholder"><b>该节网课待补充</b><span>老师/我会后续把视频链接配进来</span></div>`;
+      statusEl.textContent = '待补充';
+    }
+
+    slot.appendChild(head);
+    slot.appendChild(body);
+    host.insertBefore(slot, host.firstChild);
+  });
+  // 挂载完所有 slot 后，启动 observer
+  setupVideoObserver();
+}
+document.addEventListener('DOMContentLoaded', renderVideoSlots);
+
+const QUESTIONS = window.CHEM_QUESTIONS || {
+  '1-1': [
+    {q:'下列分散系中，能产生丁达尔效应的是（　）',opts:['A. 生理盐水','B. 蔗糖水','C. Fe(OH)₃ 胶体','D. 泥水'],ans:2,exp:'丁达尔效应是胶体特有的现象，因为胶粒直径 1~100 nm 能散射光。溶液粒子太小、浊液粒子太大，都不明显。',tag:'概念错',src:'1.1 物质的分类及转化'},
+    {q:'关于物质分类，下列说法正确的是（　）',opts:['A. 树状分类中各类别可以互相交叉','B. Na₂CO₃ 既是钠盐又是碳酸盐，属于交叉分类','C. 胶体是纯净物','D. 过滤可以分离胶粒与溶液'],ans:1,exp:'树状分类层层包含、不交叉；交叉分类才允许一物多属。胶体是混合物，胶粒能透过滤纸，过滤无效（要用渗析）。',tag:'概念错',src:'1.1 物质的分类及转化'},
+    {q:'下列物质属于纯净物的是（　）',opts:['A. 盐酸','B. 冰水混合物','C. 碘酒','D. 空气'],ans:1,exp:'冰和水是同一种物质 H₂O 的不同状态，冰水混合物仍是纯净物。盐酸是 HCl 水溶液、碘酒是碘溶于酒精、空气是多种气体混合，均为混合物。',tag:'概念错',src:'1.1 物质的分类及转化'},
+    {q:'根据物质的组成与性质分类，Na₂O 属于（　）',opts:['A. 酸性氧化物','B. 碱性氧化物','C. 两性氧化物','D. 不成盐氧化物'],ans:1,exp:'Na₂O 与酸反应只生成盐和水：Na₂O + 2HCl = 2NaCl + H₂O，属于碱性氧化物。酸性氧化物如 CO₂，两性氧化物如 Al₂O₃。',tag:'概念错',src:'1.1 物质的分类及转化'},
+    {q:'胶体区别于溶液的本质特征是（　）',opts:['A. 胶粒带电','B. 胶粒直径在 1~100 nm 之间','C. 产生丁达尔效应','D. 可以透过滤纸'],ans:1,exp:'本质特征是分散质粒子直径。1~100 nm 为胶体，小于 1 nm 为溶液，大于 100 nm 为浊液。丁达尔效应只是外在表现，不是本质。',tag:'概念错',src:'1.1 物质的分类及转化'},
+    {q:'下列转化不能一步实现的是（　）',opts:['A. Na → Na₂O₂','B. CuO → Cu(OH)₂','C. CaO → Ca(OH)₂','D. CO₂ → Na₂CO₃'],ans:1,exp:'CuO 难溶于水、不与水直接反应，需先溶于酸再与碱反应，两步才能得 Cu(OH)₂。A 钠燃烧、C 氧化钙与水、D CO₂ 与 NaOH 均可一步实现。',tag:'推断断链',src:'1.1 物质的分类及转化'},
+    {q:'清晨树林里看到阳光透过树叶缝隙形成的"光柱"，其原理是（　）',opts:['A. 光的折射','B. 胶体的丁达尔效应','C. 光的反射','D. 树叶的颜色'],ans:1,exp:'空气中的水雾形成气溶胶，胶粒散射光线形成光柱，是胶体丁达尔效应的生活实例。',tag:'概念错',src:'1.1 物质的分类及转化'},
+    {q:'将饱和 FeCl₃ 溶液滴入沸水中制得 Fe(OH)₃ 胶体，下列说法正确的是（　）',opts:['A. 用滤纸过滤可以分离出胶粒','B. 该胶体带正电','C. 该胶体属于混合物','D. 久置不分层不聚沉'],ans:2,exp:'胶体是混合物；胶粒能透过滤纸，A 错；胶体本身不带电，是胶粒吸附阳离子带正电，B 错；胶体久置或加电解质会聚沉，D 错。',tag:'概念错',src:'1.1 物质的分类及转化'}
+  ],
+  '1-2': [
+    {q:'下列物质属于电解质的是（　）',opts:['A. 铜单质','B. 蔗糖','C. NaCl 晶体','D. CO₂ 气体'],ans:2,exp:'电解质必须是化合物，且自身在水溶液或熔融态能电离导电。铜是单质；蔗糖、CO₂ 自身不电离，是非电解质。',tag:'概念错',src:'1.2 离子反应'},
+    {q:'下列离子方程式书写正确的是（　）',opts:['A. 碳酸钙与稀盐酸：CaCO₃ + 2H⁺ = Ca²⁺ + CO₂↑ + H₂O','B. 铁与稀盐酸：2Fe + 6H⁺ = 2Fe³⁺ + 3H₂↑','C. 铜与硝酸银溶液：Cu + Ag⁺ = Cu²⁺ + Ag','D. 醋酸与 NaOH 溶液：H⁺ + OH⁻ = H₂O'],ans:0,exp:'A 正确：CaCO₃ 难溶不拆，产物配平且电荷守恒。B 错：铁与稀盐酸生成 Fe²⁺，应为 Fe + 2H⁺ = Fe²⁺ + H₂↑。C 错：电荷不守恒，应为 Cu + 2Ag⁺ = Cu²⁺ + 2Ag。D 错：醋酸是弱酸不能拆成 H⁺，应为 CH₃COOH + OH⁻ = CH₃COO⁻ + H₂O。',tag:'用语错',src:'1.2 离子反应'},
+    {q:'下列物质中，属于非电解质的是（　）',opts:['A. 熔融 NaCl','B. KOH 固体','C. 蔗糖','D. 稀硫酸'],ans:2,exp:'蔗糖自身不电离、不导电，属于非电解质。稀硫酸是混合物不是电解质（也不是非电解质）；熔融 NaCl、KOH 是电解质。',tag:'概念错',src:'1.2 离子反应'},
+    {q:'NaCl 晶体不导电，其水溶液能导电，原因是（　）',opts:['A. NaCl 是液体','B. NaCl 晶体中没有离子，溶于水后电离出自由移动的离子','C. NaCl 晶体中离子不能自由移动，溶于水后电离出自由移动的离子','D. 水导电'],ans:2,exp:'NaCl 晶体由 Na⁺、Cl⁻ 构成，但离子被晶格束缚不能自由移动，故不导电；溶于水后电离出自由移动的水合离子，故能导电。',tag:'概念错',src:'1.2 离子反应'},
+    {q:'下列反应可用 H⁺ + OH⁻ = H₂O 表示的是（　）',opts:['A. 醋酸与氨水反应','B. 盐酸与氢氧化钠反应','C. 硫酸与氢氧化钡反应','D. 盐酸与氢氧化铜反应'],ans:1,exp:'H⁺ + OH⁻ = H₂O 表示"强酸 + 强碱 → 可溶性盐 + 水"。A 弱酸碱不能拆；C 还有 BaSO₄ 沉淀；D Cu(OH)₂ 难溶不能拆。',tag:'用语错',src:'1.2 离子反应'},
+    {q:'下列离子组在溶液中能大量共存的是（　）',opts:['A. H⁺、SO₄²⁻、OH⁻','B. Na⁺、K⁺、NO₃⁻','C. Ag⁺、Cl⁻、Na⁺','D. Ba²⁺、CO₃²⁻、K⁺'],ans:1,exp:'B 组三种离子互不反应。A H⁺ + OH⁻ = H₂O；C Ag⁺ + Cl⁻ = AgCl↓；D Ba²⁺ + CO₃²⁻ = BaCO₃↓，均不能共存。',tag:'推断断链',src:'1.2 离子反应'},
+    {q:'向含有酚酞的 NaOH 溶液中滴加盐酸，溶液红色褪去，该反应的离子方程式为（　）',opts:['A. HCl + NaOH = NaCl + H₂O','B. H⁺ + OH⁻ = H₂O','C. H⁺ + NaOH = Na⁺ + H₂O','D. Cl⁻ + Na⁺ = NaCl'],ans:1,exp:'强酸强碱中和的本质是 H⁺ + OH⁻ = H₂O，NaOH、HCl、NaCl 都要拆成离子。A 是化学方程式不是离子方程式。',tag:'用语错',src:'1.2 离子反应'},
+    {q:'检验某溶液中是否含有 SO₄²⁻，正确的操作是（　）',opts:['A. 滴加 BaCl₂ 溶液，有白色沉淀即含 SO₄²⁻','B. 先加稀硝酸酸化，再加 BaCl₂ 溶液','C. 先加稀盐酸酸化，无沉淀后再加 BaCl₂ 溶液','D. 滴加 AgNO₃ 溶液'],ans:2,exp:'先加稀盐酸排除 Ag⁺、CO₃²⁻、SO₃²⁻ 干扰（它们也与 Ba²⁺ 生成白色沉淀但溶于酸或本身与 HCl 生成沉淀），无沉淀再加 BaCl₂ 仍有白色沉淀，才能确认 SO₄²⁻。',tag:'用语错',src:'1.2 离子反应'}
+  ],
+  '1-3': [
+    {q:'反应 2KClO₃ —△→ 2KCl + 3O₂↑ 中，被还原的元素是（　）',opts:['A. K','B. Cl','C. O','D. 没有元素被还原'],ans:1,exp:'Cl 由 +5 价降到 −1 价，得电子被还原；O 由 −2 升到 0 被氧化。记"升失氧、降得还"。',tag:'概念错',src:'1.3 氧化还原反应'},
+    {q:'关于氧化还原反应，下列说法正确的是（　）',opts:['A. 氧化剂在反应中被氧化','B. 还原剂失去电子、化合价升高','C. 氧化剂在反应中失去电子','D. 置换反应一定不是氧化还原反应'],ans:1,exp:'还原剂失电子、升价、被氧化；氧化剂得电子、降价、被还原。置换反应有单质参加，必有化合价变化，一定是氧化还原反应。',tag:'概念错',src:'1.3 氧化还原反应'},
+    {q:'下列反应不属于氧化还原反应的是（　）',opts:['A. 2Na + Cl₂ = 2NaCl','B. NaOH + HCl = NaCl + H₂O','C. Fe + CuSO₄ = FeSO₄ + Cu','D. 2H₂O —电解→ 2H₂↑ + O₂↑'],ans:1,exp:'复分解反应（酸碱中和）没有化合价变化，不是氧化还原。其余反应均有单质参与或生成，必有化合价变化。',tag:'概念错',src:'1.3 氧化还原反应'},
+    {q:'在反应 MnO₂ + 4HCl(浓) = MnCl₂ + Cl₂↑ + 2H₂O 中，氧化剂是（　）',opts:['A. MnO₂','B. HCl','C. MnCl₂','D. Cl₂'],ans:0,exp:'Mn 由 +4 降到 +2，MnO₂ 得电子是氧化剂；HCl 中 Cl 由 −1 升到 0，HCl 是还原剂。4 mol HCl 中只有 2 mol 被氧化，另 2 mol 起酸的作用。',tag:'概念错',src:'1.3 氧化还原反应'},
+    {q:'下列微粒中，只具有氧化性的是（　）',opts:['A. Fe²⁺','B. S','C. Na⁺','D. Cl⁻'],ans:2,exp:'Na⁺ 是钠元素的最高价态（+1），化合价只能降低，只有氧化性。Fe²⁺ 中间价态、S 中间价态既可升又可降，Cl⁻ 最低价态只有还原性。',tag:'概念错',src:'1.3 氧化还原反应'},
+    {q:'已知反应：2Fe³⁺ + Cu = 2Fe²⁺ + Cu²⁺，下列说法正确的是（　）',opts:['A. Fe³⁺ 是还原剂','B. Cu 被还原','C. 氧化性：Fe³⁺ > Cu²⁺','D. Cu 发生还原反应'],ans:2,exp:'氧化剂的氧化性大于氧化产物：Fe³⁺（氧化剂）> Cu²⁺（氧化产物）。Fe³⁺ 被还原是氧化剂；Cu 被氧化、发生氧化反应。',tag:'推断断链',src:'1.3 氧化还原反应'},
+    {q:'一定条件下，氨气 (NH₃) 与 NO 反应：4NH₃ + 6NO = 5N₂ + 6H₂O，被氧化与被还原的氮原子数之比为（　）',opts:['A. 1:1','B. 2:3','C. 3:2','D. 4:6'],ans:1,exp:'NH₃ 中 N 由 −3 升到 0（被氧化），4 个 N 全被氧化；NO 中 N 由 +2 降到 0（被还原），6 个 N 全被还原。比为 4:6 = 2:3。',tag:'计算错',src:'1.3 氧化还原反应'},
+    {q:'配平反应：Cu + HNO₃(稀) → Cu(NO₃)₂ + NO↑ + H₂O，被还原的 HNO₃ 与参加反应的 HNO₃ 物质的量之比为（　）',opts:['A. 1:4','B. 1:3','C. 3:8','D. 1:2'],ans:0,exp:'配平后：3Cu + 8HNO₃(稀) = 3Cu(NO₃)₂ + 2NO↑ + 4H₂O。8 mol HNO₃ 中 2 mol 被还原（生成 NO），6 mol 起酸的作用。被还原:参加反应 = 2:8 = 1:4。',tag:'计算错',src:'1.3 氧化还原反应'}
+  ],
+  '2-1': [
+    {q:'钠与水反应的现象中，不包括（　）',opts:['A. 浮在水面上','B. 熔化成闪亮小球','C. 产生大量白烟','D. 滴有酚酞的溶液变红'],ans:2,exp:'现象口诀"浮熔游响红"：浮（密度小）、熔（熔点低、放热）、游（H₂ 推动）、响（剧烈）、红（生成 NaOH）。没有白烟。',tag:'概念错',src:'2.1 钠及其化合物'},
+    {q:'关于 Na₂O₂，下列说法正确的是（　）',opts:['A. 属于碱性氧化物','B. 与水反应只生成 NaOH','C. 淡黄色固体，具有强氧化性和漂白性','D. 钠在空气中燃烧的主要产物'],ans:2,exp:'Na₂O₂ 淡黄色，与水或 CO₂ 反应都放出 O₂，不属于碱性氧化物；钠燃烧生成 Na₂O₂，但"只生成 NaOH"错误。',tag:'概念错',src:'2.1 钠及其化合物'},
+    {q:'金属钠保存在煤油中，原因是（　）',opts:['A. 钠的密度比煤油小','B. 钠易与空气中的 O₂、H₂O 反应','C. 钠与煤油反应','D. 煤油便宜'],ans:1,exp:'钠密度比煤油大（沉底），隔绝空气和水防止反应。钠不与煤油反应，钠密度大于煤油。',tag:'概念错',src:'2.1 钠及其化合物'},
+    {q:'Na₂O₂ 与水反应的化学方程式正确的是（　）',opts:['A. Na₂O₂ + H₂O = 2NaOH + O₂↑','B. 2Na₂O₂ + 2H₂O = 4NaOH + O₂↑','C. Na₂O₂ + H₂O = Na₂O + H₂O₂','D. 2Na₂O₂ + 2H₂O = 2Na₂O + 4H⁺ + O₂↑'],ans:1,exp:'2Na₂O₂ + 2H₂O = 4NaOH + O₂↑，Na₂O₂ 既是氧化剂又是还原剂（−1 价氧歧化为 −2 和 0）。A 未配平。',tag:'用语错',src:'2.1 钠及其化合物'},
+    {q:'关于 Na₂CO₃ 与 NaHCO₃，下列说法正确的是（　）',opts:['A. 热稳定性：NaHCO₃ > Na₂CO₃','B. 相同条件下溶解度：Na₂CO₃ > NaHCO₃','C. 与盐酸反应剧烈程度：Na₂CO₃ > NaHCO₃','D. NaHCO₃ 不能与 NaOH 反应'],ans:1,exp:'碳酸钠比碳酸氢钠稳定（NaHCO₃ 受热易分解）；碳酸钠溶解度大于碳酸氢钠；NaHCO₃ 与盐酸反应更剧烈；HCO₃⁻ + OH⁻ = CO₃²⁻ + H₂O。',tag:'概念错',src:'2.1 钠及其化合物'},
+    {q:'除去 Na₂CO₃ 固体中少量 NaHCO₃，最佳方法是（　）',opts:['A. 加热灼烧','B. 加盐酸','C. 加 NaOH 溶液','D. 加水过滤'],ans:0,exp:'2NaHCO₃ —△→ Na₂CO₃ + CO₂↑ + H₂O，加热可使杂质转化为 Na₂CO₃。加盐酸、NaOH 都会引入新杂质或同时消耗主体。',tag:'推断断链',src:'2.1 钠及其化合物'},
+    {q:'焰色试验中，钠元素的火焰颜色是（　）',opts:['A. 紫色','B. 黄色','C. 砖红色','D. 黄绿色'],ans:1,exp:'钠元素焰色为黄色（透过蓝色钴玻璃滤光观察钾元素为紫色）。焰色试验是物理变化，是元素的性质。',tag:'概念错',src:'2.1 钠及其化合物'},
+    {q:'将 4.6 g 金属钠投入足量水中，完全反应后生成 H₂ 的体积（标准状况）为（　）',opts:['A. 1.12 L','B. 2.24 L','C. 4.48 L','D. 0.56 L'],ans:1,exp:'n(Na) = 4.6 ÷ 23 = 0.2 mol。2Na + 2H₂O = 2NaOH + H₂↑，n(H₂) = 0.1 mol，V = 0.1 × 22.4 = 2.24 L。',tag:'计算错',src:'2.1 钠及其化合物'},
+    {q:'Na₂O₂ 可用于呼吸面具或潜水艇中的供氧剂，主要原因是它能与下列哪种气体反应放出 O₂（　）',opts:['A. N₂ 和 O₂','B. CO₂ 和 H₂O(g)','C. 稀有气体','D. 仅 O₂'],ans:1,exp:'2Na₂O₂ + 2CO₂ = 2Na₂CO₃ + O₂；2Na₂O₂ + 2H₂O = 4NaOH + O₂↑。人呼出的 CO₂ 和水蒸气都能与之反应放出 O₂，实现"变废为宝"。',tag:'概念错',src:'2.1 钠及其化合物'}
+  ],
+  '2-2': [
+    {q:'新制氯水中不含有的微粒是（　）',opts:['A. Cl₂ 分子','B. HClO 分子','C. Cl⁻ 离子','D. 大量 OH⁻ 离子'],ans:3,exp:'Cl₂ + H₂O ⇌ HCl + HClO，溶液呈酸性，H⁺ 浓度大，OH⁻ 极少（水的电离被抑制），不会"大量"存在。',tag:'推断断链',src:'2.2 氯及其化合物'},
+    {q:'检验溶液中的 Cl⁻，正确操作是（　）',opts:['A. 直接滴加 AgNO₃ 溶液','B. 先加稀盐酸，再加 AgNO₃ 溶液','C. 先加稀硝酸酸化，再加 AgNO₃ 溶液','D. 滴加 BaCl₂ 溶液'],ans:2,exp:'先加稀硝酸排除 CO₃²⁻ 等干扰（它们也与 Ag⁺ 生成沉淀，但溶于酸），再加 AgNO₃ 得白色沉淀且不溶于稀硝酸，即可确认 Cl⁻。B 会引入 Cl⁻，造成假阳性。',tag:'用语错',src:'2.2 氯及其化合物'},
+    {q:'氯气用于自来水消毒，是因为 Cl₂ 与水反应生成了具有强氧化性的（　）',opts:['A. HCl','B. HClO','C. O₂','D. H₂'],ans:1,exp:'Cl₂ + H₂O ⇌ HCl + HClO，HClO 有强氧化性，能杀菌消毒。HCl 无漂白性，久置氯水因 HClO 分解而失去消毒作用。',tag:'概念错',src:'2.2 氯及其化合物'},
+    {q:'下列关于氯气性质的描述，错误的是（　）',opts:['A. 黄绿色气体','B. 有刺激性气味','C. 密度比空气小','D. 能溶于水'],ans:2,exp:'氯气摩尔质量 71 g/mol > 空气平均 29 g/mol，密度比空气大。其余均为氯气的正确性质。',tag:'概念错',src:'2.2 氯及其化合物'},
+    {q:'实验室制取氯气的化学方程式正确的是（　）',opts:['A. MnO₂ + 4HCl(浓) —△→ MnCl₂ + Cl₂↑ + 2H₂O','B. MnO₂ + 4HCl(稀) —△→ MnCl₂ + Cl₂↑ + 2H₂O','C. 2NaCl —电解→ 2Na + Cl₂↑','D. 2HCl —电解→ H₂↑ + Cl₂↑'],ans:0,exp:'实验室用 MnO₂ 与浓盐酸共热制 Cl₂，稀盐酸反应极慢不实用。电解饱和食盐水是工业制法（氯碱工业）。',tag:'概念错',src:'2.2 氯及其化合物'},
+    {q:'氯气泄漏时，下列处理方法错误的是（　）',opts:['A. 逆风跑离现场','B. 用蘸有 NaOH 溶液的毛巾捂住口鼻','C. 顺风跑离现场','D. 向高处撤离'],ans:2,exp:'氯气密度比空气大，会沿地面扩散，应逆风、向高处撤离。NaOH 能吸收 Cl₂ 但腐蚀性强，一般用蘸肥皂水/小苏打水的毛巾。',tag:'推断断链',src:'2.2 氯及其化合物'},
+    {q:'下列物质中，能使干燥的有色布条褪色的是（　）',opts:['A. 干燥的 Cl₂','B. 液氯','C. 新制氯水','D. 久置氯水'],ans:2,exp:'起漂白作用的是 HClO。新制氯水中含 HClO，能漂白；干燥 Cl₂、液氯中无 HClO，不能漂白；久置氯水 HClO 分解，也失去漂白性。',tag:'概念错',src:'2.2 氯及其化合物'},
+    {q:'漂白粉的有效成分是（　）',opts:['A. Ca(ClO)₂','B. CaCl₂','C. Ca(OH)₂','D. NaClO'],ans:0,exp:'漂白粉由 Cl₂ 与石灰乳制得：2Cl₂ + 2Ca(OH)₂ = Ca(ClO)₂ + CaCl₂ + 2H₂O，有效成分是 Ca(ClO)₂，在空气中与 CO₂、H₂O 反应生成 HClO 起漂白作用。',tag:'概念错',src:'2.2 氯及其化合物'},
+    {q:'将 Cl₂ 通入 NaOH 溶液中，反应生成 NaCl、NaClO 和 H₂O，该反应中氧化剂与还原剂的物质的量之比为（　）',opts:['A. 1:1','B. 1:2','C. 2:1','D. 3:1'],ans:0,exp:'Cl₂ + 2NaOH = NaCl + NaClO + H₂O，Cl 从 0 价歧化为 −1 和 +1。一半 Cl 被还原（氧化剂），一半被氧化（还原剂），比为 1:1。',tag:'计算错',src:'2.2 氯及其化合物'}
+  ],
+  '2-3': [
+    {q:'下列说法正确的是（　）',opts:['A. 标准状况下 22.4 L 水含有 1 mol 水分子','B. 1 mol/L 的 NaCl 溶液中含 1 mol NaCl','C. 标准状况下 22.4 L O₂ 含 Nₐ 个 O₂ 分子','D. 阿伏加德罗常数就是 6.02×10²³'],ans:2,exp:'22.4 L/mol 只适用于标况下的气体，标况水不是气体；B 缺体积无法求 n；D 中 Nₐ 有单位 mol⁻¹，6.02×10²³ 只是近似值。',tag:'计算错',src:'2.3 物质的量'},
+    {q:'配制一定物质的量浓度的溶液，定容时俯视刻度线，会导致结果（　）',opts:['A. 浓度偏高','B. 浓度偏低','C. 无影响','D. 无法确定'],ans:0,exp:'俯视时视线偏高，实际液面低于刻度线，溶液体积 V 偏小，c = n/V 偏大 → 浓度偏高。仰视则相反。',tag:'计算错',src:'2.3 物质的量'},
+    {q:'下列对于"物质的量"的理解，正确的是（　）',opts:['A. 物质的量就是物质的质量','B. 物质的量是描述宏观物体多少的物理量','C. 物质的量是国际单位制基本物理量，单位为摩尔','D. 1 mol 任何物质都含有 6.02×10²³ 个原子'],ans:2,exp:'物质的量是国际单位制七大基本物理量之一，单位摩尔 (mol)。它描述微观粒子集合体，不描述宏观物体；1 mol 含 Nₐ 个微粒，但微粒种类不一定是原子（如 O₂ 是分子）。',tag:'概念错',src:'2.3 物质的量'},
+    {q:'1 mol H₂O 中含有（　）',opts:['A. 2 mol 氢元素','B. 约 6.02×10²³ 个水分子','C. 1 mol 氢分子','D. 1 mol 氧原子'],ans:1,exp:'1 mol H₂O 含 Nₐ 个水分子，约 6.02×10²³ 个。含 2 mol H 原子、1 mol O 原子；A 错在"氢元素"不能用 mol 描述；C 错在水分子中不含氢分子。',tag:'概念错',src:'2.3 物质的量'},
+    {q:'标准状况下，11.2 L CO₂ 的质量为（　）',opts:['A. 11 g','B. 22 g','C. 44 g','D. 5.6 g'],ans:1,exp:'n(CO₂) = 11.2 ÷ 22.4 = 0.5 mol，m = n × M = 0.5 × 44 = 22 g。',tag:'计算错',src:'2.3 物质的量'},
+    {q:'将 5.85 g NaCl 溶于水配成 500 mL 溶液，该溶液的物质的量浓度为（　）',opts:['A. 0.1 mol/L','B. 0.2 mol/L','C. 1 mol/L','D. 2 mol/L'],ans:1,exp:'n(NaCl) = 5.85 ÷ 58.5 = 0.1 mol，c = 0.1 ÷ 0.5 = 0.2 mol/L。',tag:'计算错',src:'2.3 物质的量'},
+    {q:'配制 100 mL 1.00 mol/L NaCl 溶液，不需要使用的仪器是（　）',opts:['A. 托盘天平','B. 烧杯','C. 100 mL 容量瓶','D. 分液漏斗'],ans:3,exp:'配制一定物质的量浓度溶液需要：托盘天平（称量）、烧杯（溶解）、玻璃棒（引流）、100 mL 容量瓶（定容）、胶头滴管。分液漏斗用于分液，不需要。',tag:'概念错',src:'2.3 物质的量'},
+    {q:'下列溶液中，Cl⁻ 物质的量浓度最大的是（　）',opts:['A. 100 mL 1 mol/L NaCl','B. 50 mL 2 mol/L MgCl₂','C. 200 mL 1 mol/L AlCl₃','D. 50 mL 1 mol/L KClO₃'],ans:2,exp:'浓度与体积无关：A 1 mol/L；B 2×2 = 4 mol/L；C 1×3 = 3 mol/L；D KClO₃ 电离出 K⁺ 和 ClO₃⁻，不含 Cl⁻，为 0。最大是 B。',tag:'计算错',src:'2.3 物质的量'},
+    {q:'将 100 mL 0.5 mol/L 盐酸加水稀释到 500 mL，稀释后溶液中 HCl 的物质的量浓度为（　）',opts:['A. 0.1 mol/L','B. 0.05 mol/L','C. 1 mol/L','D. 0.25 mol/L'],ans:0,exp:'稀释定律：c₁V₁ = c₂V₂，0.5 × 0.1 = c₂ × 0.5，c₂ = 0.1 mol/L。稀释前后溶质物质的量不变。',tag:'计算错',src:'2.3 物质的量'}
+  ],
+  '3-1': [
+    {q:'检验 Fe³⁺ 常用的试剂及现象是（　）',opts:['A. 滴加 KSCN 溶液，显血红色','B. 滴加酚酞，显红色','C. 滴加石蕊，显蓝色','D. 滴加 BaCl₂，有白色沉淀'],ans:0,exp:'Fe³⁺ + 3SCN⁻ ⇌ Fe(SCN)₃（血红色），这是 Fe³⁺ 的特征题眼。检验 Fe²⁺：先加 KSCN 无现象，再加氯水变血红。',tag:'推断断链',src:'3.1 铁及其化合物'},
+    {q:'铁与下列物质反应，能生成 Fe³⁺ 的是（　）',opts:['A. 稀盐酸','B. CuSO₄ 溶液','C. Cl₂','D. 稀硫酸'],ans:2,exp:'Cl₂ 氧化性强，把铁直接氧化到 +3 价生成 FeCl₃（与铁是否过量无关）；H⁺、Cu²⁺ 氧化性弱，只能生成 Fe²⁺。',tag:'概念错',src:'3.1 铁及其化合物'},
+    {q:'下列物质中，不能将 Fe²⁺ 氧化为 Fe³⁺ 的是（　）',opts:['A. 氯水','B. 稀硝酸','C. KSCN 溶液','D. H₂O₂ 溶液'],ans:2,exp:'KSCN 用于检验 Fe³⁺（显色），没有氧化性，不能氧化 Fe²⁺。氯水、稀硝酸、H₂O₂ 都是强氧化剂，可将 Fe²⁺ 氧化为 Fe³⁺。',tag:'推断断链',src:'3.1 铁及其化合物'},
+    {q:'制备 Fe(OH)₂ 时，常观察到白色沉淀迅速变灰绿、最终变红褐色，原因是（　）',opts:['A. Fe(OH)₂ 不稳定被 O₂ 氧化','B. Fe(OH)₂ 自然分解','C. 溶液酸性太强','D. 沉淀吸附了色素'],ans:0,exp:'4Fe(OH)₂ + O₂ + 2H₂O = 4Fe(OH)₃（红褐色）。Fe(OH)₂ 还原性强，被空气中 O₂ 迅速氧化。制备时要除 O₂、油封隔绝空气。',tag:'概念错',src:'3.1 铁及其化合物'},
+    {q:'下列铁的化合物中，呈红棕色的是（　）',opts:['A. FeO','B. Fe₂O₃','C. Fe₃O₄','D. Fe(OH)₂'],ans:1,exp:'Fe₂O₃（氧化铁）红棕色，用于制造红色颜料。FeO 黑色，Fe₃O₄ 黑色晶体（磁性氧化铁），Fe(OH)₂ 白色。',tag:'概念错',src:'3.1 铁及其化合物'},
+    {q:'向 FeCl₃ 溶液中加入铁粉，溶液颜色由黄色逐渐变为浅绿色，该反应的离子方程式为（　）',opts:['A. Fe + Fe³⁺ = 2Fe²⁺','B. Fe + 2Fe³⁺ = 3Fe²⁺','C. Fe + Fe³⁺ = Fe²⁺','D. 2Fe + 3Fe³⁺ = 5Fe²⁺'],ans:1,exp:'电子守恒：Fe 0→+2 失 2e⁻，Fe³⁺ +3→+2 得 1e⁻，故 1 mol Fe 还原 2 mol Fe³⁺：Fe + 2Fe³⁺ = 3Fe²⁺。',tag:'用语错',src:'3.1 铁及其化合物'},
+    {q:'要除去 FeCl₃ 溶液中混有的少量 FeCl₂，可加入（　）',opts:['A. 铁粉','B. 氯水','C. 铜粉','D. NaOH 溶液'],ans:1,exp:'氯水把 Fe²⁺ 氧化为 Fe³⁺：2FeCl₂ + Cl₂ = 2FeCl₃，不引入新杂质。加铁粉会把 Fe³⁺ 还原为 Fe²⁺（反了）；加铜粉引入 Cu²⁺；NaOH 同时沉淀两种离子。',tag:'推断断链',src:'3.1 铁及其化合物'},
+    {q:'将过量铁粉投入一定量稀硝酸中，充分反应后，溶液中主要存在的金属离子是（　）',opts:['A. Fe³⁺','B. Fe²⁺','C. Fe³⁺ 和 Fe²⁺','D. Cu²⁺'],ans:1,exp:'铁过量时，首先生成的 Fe³⁺ 会被过量 Fe 还原：2Fe³⁺ + Fe = 3Fe²⁺。所以最终溶液主要是 Fe²⁺。若铁不足则生成 Fe³⁺。',tag:'推断断链',src:'3.1 铁及其化合物'}
+  ],
+  '3-2': [
+    {q:'关于合金的说法，错误的是（　）',opts:['A. 合金是混合物','B. 合金熔点一般低于各成分金属','C. 合金硬度一般大于各成分金属','D. 合金中一定不含非金属元素'],ans:3,exp:'合金是金属与金属（或非金属）熔合而成的混合物，如钢含碳，所以 D 错。合金一般熔点更低、硬度更大。',tag:'概念错',src:'3.2 金属材料'},
+    {q:'铝制品在空气中耐腐蚀的原因是（　）',opts:['A. 铝不活泼','B. 表面生成致密的 Al₂O₃ 保护膜','C. 铝不与氧气反应','D. 铝不与酸反应'],ans:1,exp:'铝很活泼，但表面迅速生成致密氧化膜（钝化），阻止内部继续被氧化。铝既能与酸也能与强碱反应。',tag:'概念错',src:'3.2 金属材料'},
+    {q:'下列物质中，属于合金的是（　）',opts:['A. 水银','B. 不锈钢','C. 氧化铝','D. 金刚石'],ans:1,exp:'不锈钢是铁、铬、镍等组成的合金。水银是金属汞单质；Al₂O₃ 是氧化物；金刚石是碳单质。',tag:'概念错',src:'3.2 金属材料'},
+    {q:'除去镁粉中混有的少量铝粉，可选用的试剂是（　）',opts:['A. 稀盐酸','B. NaOH 溶液','C. 水','D. NaCl 溶液'],ans:1,exp:'铝能与 NaOH 溶液反应（2Al + 2NaOH + 2H₂O = 2NaAlO₂ + 3H₂↑），而镁不与 NaOH 反应。稀盐酸会把两者都溶解；水、NaCl 溶液都不反应。',tag:'推断断链',src:'3.2 金属材料'},
+    {q:'下列关于氧化铝的说法，错误的是（　）',opts:['A. 熔点高，可作耐火材料','B. 两性氧化物，既能与酸反应又能与强碱反应','C. 能溶于水生成 Al(OH)₃','D. 是铝在空气中形成氧化膜的主要成分'],ans:2,exp:'Al₂O₃ 难溶于水，不能与水反应生成 Al(OH)₃。Al₂O₃ 是两性氧化物（与酸、强碱都反应）、高熔点耐火材料、铝表面钝化膜的主要成分。',tag:'概念错',src:'3.2 金属材料'},
+    {q:'我国研制的"奋斗者"号潜水器使用了钛合金，主要是因为钛合金（　）',opts:['A. 密度大、硬度小','B. 熔点低','C. 强度高、耐腐蚀、密度小','D. 导电性好'],ans:2,exp:'钛合金具有高强度、耐腐蚀、低密度、耐高温的特点，是航空航天、深海探测的关键材料。',tag:'概念错',src:'3.2 金属材料'}
+  ],
+  '4-1': [
+    {q:'元素的种类由下列哪个量决定（　）',opts:['A. 质子数','B. 中子数','C. 核外电子数','D. 质量数'],ans:0,exp:'元素是具有相同核电荷数（质子数）的一类原子的总称。质子数相同、中子数不同的原子互为同位素，仍属同种元素。',tag:'概念错',src:'4.1 原子结构与元素周期表'},
+    {q:'元素在周期表中的周期序数等于该元素原子的（　）',opts:['A. 最外层电子数','B. 电子层数','C. 质子数','D. 中子数'],ans:1,exp:'周期序数 = 电子层数；主族序数 = 最外层电子数。位置由"层数 + 最外层电子数"唯一确定。',tag:'概念错',src:'4.1 原子结构与元素周期表'},
+    {q:'¹⁶O 与 ¹⁸O 互为同位素，二者相同的是（　）',opts:['A. 中子数','B. 质量数','C. 质子数','D. 相对原子质量'],ans:2,exp:'同位素是质子数相同、中子数不同的同一元素的不同原子。¹⁶O 与 ¹⁸O 质子数都是 8，中子数分别为 8、10，质量数不同。',tag:'概念错',src:'4.1 原子结构与元素周期表'},
+    {q:'某元素原子的最外层电子数为次外层电子数的 3 倍，该元素是（　）',opts:['A. Li','B. O','C. S','D. Ar'],ans:1,exp:'次外层电子数只能是 2 或 8。若为 2，则最外层 6 → 电子排布 2,6，共 8 个电子，是 O；若为 8，最外层 24 > 8 不可能。',tag:'推断断链',src:'4.1 原子结构与元素周期表'},
+    {q:'短周期元素中，最外层电子数等于电子层数的元素共有（　）',opts:['A. 1 种','B. 2 种','C. 3 种','D. 4 种'],ans:2,exp:'H（1层1e⁻）、Be（2层2e⁻）、Al（3层3e⁻），共 3 种。He 电子层数 1 但最外层 2，不相等。',tag:'推断断链',src:'4.1 原子结构与元素周期表'},
+    {q:'关于 ²³Na⁺，下列说法正确的是（　）',opts:['A. 质子数为 23','B. 中子数为 12','C. 电子数为 12','D. 质量数为 23'],ans:3,exp:'Na 元素质子数 11，²³Na 表示质量数 23，中子数 = 23 − 11 = 12；Na⁺ 是失 1 个电子，电子数 = 10。',tag:'概念错',src:'4.1 原子结构与元素周期表'},
+    {q:'下列关于元素周期表的说法，正确的是（　）',opts:['A. 主族元素的族序数等于最外层电子数','B. 短周期是指第一、二周期','C. 同一主族从上到下，电子层数相同','D. 过渡元素都是非金属元素'],ans:0,exp:'主族序数 = 最外层电子数；短周期是第 1、2、3 周期；同主族从上到下电子层数递增；过渡元素都是金属元素。',tag:'概念错',src:'4.1 原子结构与元素周期表'},
+    {q:'X²⁻ 核外有 18 个电子，其质量数为 32，则中子数为（　）',opts:['A. 14','B. 16','C. 18','D. 20'],ans:1,exp:'X²⁻ 带 2 个负电荷说明得 2 个电子，原子 X 的电子数 = 18 − 2 = 16，即质子数 = 16。中子数 = 32 − 16 = 16。',tag:'计算错',src:'4.1 原子结构与元素周期表'}
+  ],
+  '4-2': [
+    {q:'下列粒子半径比较正确的是（　）',opts:['A. Na > Mg > Al','B. Na⁺ > Na','C. Cl > S','D. Li > Na'],ans:0,exp:'同周期从左到右，电子层数相同、核电荷增大，半径减小：Na>Mg>Al。阳离子半径小于对应原子（Na⁺<Na）；同主族从上到下半径增大（Cl<S，Li<Na）。',tag:'概念错',src:'4.2 元素周期律'},
+    {q:'同一周期元素从左到右，性质递变正确的是（　）',opts:['A. 金属性逐渐增强','B. 非金属性逐渐增强','C. 原子半径逐渐增大','D. 最高价氧化物水化物的碱性逐渐增强'],ans:1,exp:'同周期从左到右：核电荷增大、半径减小，失电子变难 → 金属性减弱、非金属性增强；最高价氧化物水化物的酸性增强、碱性减弱。',tag:'概念错',src:'4.2 元素周期律'},
+    {q:'下列元素中，金属性最强的是（　）',opts:['A. Na','B. Mg','C. Al','D. K'],ans:3,exp:'同周期从左到右金属性减弱（Na > Mg > Al）；同主族从上到下金属性增强（K > Na）。故最强为 K。',tag:'概念错',src:'4.2 元素周期律'},
+    {q:'下列元素中，非金属性最强的是（　）',opts:['A. C','B. N','C. O','D. F'],ans:3,exp:'同周期从左到右非金属性增强，第二周期 C<N<O<F；F 是已知非金属性最强的元素。',tag:'概念错',src:'4.2 元素周期律'},
+    {q:'能证明钾的金属性比钠强的事实是（　）',opts:['A. 钾的密度比钠小','B. 钾与水反应比钠更剧烈','C. 钾的熔点比钠低','D. 钾的原子半径比钠小'],ans:1,exp:'金属性强弱看失电子能力，单质与水（或酸）反应置换出 H₂ 越剧烈，金属性越强。钾与水反应轻微爆炸，比钠剧烈得多。',tag:'推断断链',src:'4.2 元素周期律'},
+    {q:'下列最高价氧化物对应的水化物中，酸性最强的是（　）',opts:['A. H₂CO₃','B. HNO₃','C. H₃PO₄','D. H₂SO₄'],ans:3,exp:'非金属性越强，最高价氧化物水化物酸性越强。非金属性：S > P、S > C；同周期 S > P；H₂SO₄ 是强酸，HNO₃ 也是强酸但 S 在周期表中非金属性强于 C、P。',tag:'推断断链',src:'4.2 元素周期律'},
+    {q:'X、Y 是短周期元素，X 的最高正价与最低负价代数和为 4，则 X 位于（　）',opts:['A. 第ⅣA 族','B. 第ⅤA 族','C. 第ⅥA 族','D. 第ⅦA 族'],ans:2,exp:'设族数为 a，则最高正价 +a，最低负价 −(8−a)。代数和 a − (8−a) = 2a − 8 = 4，a = 6，第ⅥA 族（S、Se）。',tag:'计算错',src:'4.2 元素周期律'}
+  ],
+  '4-3': [
+    {q:'下列物质中，既含离子键又含共价键的是（　）',opts:['A. NaCl','B. H₂O','C. NaOH','D. Cl₂'],ans:2,exp:'NaOH 中 Na⁺ 与 OH⁻ 之间是离子键，OH⁻ 内部 O—H 是共价键。NaCl 只有离子键，H₂O、Cl₂ 只有共价键。',tag:'概念错',src:'4.3 化学键'},
+    {q:'关于化学键与化学反应，下列说法正确的是（　）',opts:['A. 化学反应中旧键断裂需要吸收能量','B. 共价化合物中可能含有离子键','C. AlCl₃ 是典型的离子化合物','D. 离子键的实质是共用电子对'],ans:0,exp:'断键吸热、成键放热。共价化合物只含共价键；AlCl₃ 是共价化合物；离子键的实质是阴阳离子间的静电作用。',tag:'概念错',src:'4.3 化学键'},
+    {q:'下列物质中，属于离子化合物的是（　）',opts:['A. HCl','B. CO₂','C. MgCl₂','D. N₂'],ans:2,exp:'MgCl₂ 由 Mg²⁺ 和 Cl⁻ 通过离子键构成。HCl、CO₂、N₂ 都只含共价键，是共价化合物。',tag:'概念错',src:'4.3 化学键'},
+    {q:'下列物质中，不含共价键的是（　）',opts:['A. H₂SO₄','B. Na₂O₂','C. MgCl₂','D. NaOH'],ans:2,exp:'MgCl₂ 只含 Mg²⁺ 与 Cl⁻ 之间的离子键。H₂SO₄ 全是共价键；Na₂O₂ 中 O—O 是共价键；NaOH 中 O—H 是共价键。',tag:'概念错',src:'4.3 化学键'},
+    {q:'下列变化中，不需要破坏化学键的是（　）',opts:['A. 加热使氯化钠熔化','B. 干冰升华','C. 氯化氢溶于水','D. 电解水'],ans:1,exp:'干冰升华只是 CO₂ 分子间距离改变，破坏的是分子间作用力，不是化学键。NaCl 熔化破坏离子键；HCl 溶于水电离破坏共价键；电解水破坏 H—O 键。',tag:'概念错',src:'4.3 化学键'},
+    {q:'下列电子式书写正确的是（　）',opts:['A. NaCl：Na⁺[:Cl:]⁻（Cl 周围 8 个电子）','B. HCl：H⁺[:Cl:]⁻','C. N₂：:N:::N:','D. H₂O：H⁺[:O:]²⁻H⁺'],ans:0,exp:'NaCl 是离子化合物，电子式为 Na⁺[:Cl̈:]⁻。HCl、H₂O 是共价化合物，不能标电荷；N₂ 应为 :N⋮⋮N:（3 对共用电子对）。',tag:'用语错',src:'4.3 化学键'},
+    {q:'已知反应 A₂ + B₂ = 2AB，断开 1 mol A—A、1 mol B—B、形成 2 mol A—B 键吸收/放出的能量分别为 Q₁、Q₂、Q₃。若反应放热，则三者关系为（　）',opts:['A. Q₁ + Q₂ > 2Q₃','B. Q₁ + Q₂ < 2Q₃','C. Q₁ + Q₂ = 2Q₃','D. 无法判断'],ans:1,exp:'反应热 = 反应物断键吸热 − 生成物成键放热。放热意味着成键放出的能量 > 断键吸收的能量：Q₁ + Q₂ < 2Q₃。',tag:'计算错',src:'4.3 化学键'}
+  ],
+  't-1': [
+    {q:'下列无色溶液中，离子能大量共存的是（　）',opts:['A. Cu²⁺、Cl⁻、NO₃⁻','B. Fe³⁺、SCN⁻、K⁺','C. Na⁺、Cl⁻、SO₄²⁻','D. H⁺、CO₃²⁻、Na⁺'],ans:2,exp:'题眼"无色"排除 Cu²⁺（蓝）、Fe³⁺（棕黄）；Fe³⁺ 与 SCN⁻ 络合显血红；H⁺ 与 CO₃²⁻ 生成 CO₂ 气体。C 组互不反应且无色。',tag:'推断断链',src:'专题一 离子共存'},
+    {q:'在强酸性溶液中，不能大量共存的离子组是（　）',opts:['A. Na⁺、Cl⁻、K⁺','B. K⁺、NO₃⁻、SO₄²⁻','C. HCO₃⁻、Cl⁻、Na⁺','D. Mg²⁺、SO₄²⁻、Cl⁻'],ans:2,exp:'酸性溶液含大量 H⁺，HCO₃⁻ + H⁺ = CO₂↑ + H₂O，不能共存。其余各组与 H⁺ 不反应。',tag:'推断断链',src:'专题一 离子共存'},
+    {q:'下列离子组在溶液中因发生氧化还原反应而不能大量共存的是（　）',opts:['A. H⁺、NO₃⁻、Fe²⁺、Na⁺','B. Ca²⁺、CO₃²⁻、Na⁺','C. Ag⁺、Cl⁻、K⁺','D. Ba²⁺、SO₄²⁻、Na⁺'],ans:0,exp:'酸性条件下 NO₃⁻ 表现强氧化性，把 Fe²⁺ 氧化为 Fe³⁺，属于氧化还原型不共存。其余三组都是复分解生成沉淀。',tag:'推断断链',src:'专题一 离子共存'},
+    {q:'某溶液遇酚酞变红，下列离子组可能大量共存的是（　）',opts:['A. H⁺、SO₄²⁻、Na⁺','B. Na⁺、K⁺、CO₃²⁻','C. Cu²⁺、Cl⁻、NO₃⁻','D. Mg²⁺、SO₄²⁻、Cl⁻'],ans:1,exp:'遇酚酞变红说明溶液呈碱性（含大量 OH⁻）。A H⁺ 与 OH⁻ 反应；C Cu²⁺ 与 OH⁻ 生成沉淀且有颜色；D Mg²⁺ 与 OH⁻ 生成沉淀。B 组为强碱弱酸盐溶液，可共存。',tag:'推断断链',src:'专题一 离子共存'},
+    {q:'向某无色溶液中滴加 BaCl₂ 溶液产生白色沉淀，再加稀盐酸沉淀不消失，该溶液中一定含有（　）',opts:['A. Ag⁺','B. SO₄²⁻','C. CO₃²⁻','D. SO₄²⁻ 或 Ag⁺'],ans:3,exp:'BaSO₄ 和 AgCl 都是不溶于稀盐酸的白色沉淀。滴加 BaCl₂ 引入了 Ba²⁺ 和 Cl⁻，所以原溶液可能含 SO₄²⁻（与 Ba²⁺ 沉淀）或 Ag⁺（与 Cl⁻ 沉淀）。要排除歧义应用稀硝酸酸化的 Ba(NO₃)₂。',tag:'推断断链',src:'专题一 离子共存'},
+    {q:'下列各组离子，能在强碱性溶液中大量共存的是（　）',opts:['A. NH₄⁺、Cl⁻、Na⁺','B. Na⁺、K⁺、NO₃⁻','C. Cu²⁺、SO₄²⁻、Cl⁻','D. HCO₃⁻、K⁺、Cl⁻'],ans:1,exp:'强碱性含大量 OH⁻。A NH₄⁺ 与 OH⁻ 生成 NH₃·H₂O；C Cu²⁺ 与 OH⁻ 生成 Cu(OH)₂ 沉淀；D HCO₃⁻ + OH⁻ = CO₃²⁻ + H₂O。B 组可共存。',tag:'推断断链',src:'专题一 离子共存'}
+  ],
+  't-2': [
+    {q:'1 mol Fe 与足量 Cl₂ 完全反应，转移电子的数目为（　）',opts:['A. Nₐ','B. 2Nₐ','C. 3Nₐ','D. 4Nₐ'],ans:2,exp:'2Fe + 3Cl₂ —点燃→ 2FeCl₃，Fe 由 0 升到 +3，1 mol Fe 失 3 mol 电子，转移 3Nₐ 个电子。',tag:'计算错',src:'专题二 电子守恒'},
+    {q:'标准状况下，11.2 L H₂ 的物质的量是（　）',opts:['A. 0.5 mol','B. 1 mol','C. 2 mol','D. 0.25 mol'],ans:0,exp:'n = V / Vₘ = 11.2 L ÷ 22.4 L·mol⁻¹ = 0.5 mol。注意必须在标准状况且为气体。',tag:'计算错',src:'专题二 电子守恒'},
+    {q:'设 Nₐ 为阿伏加德罗常数的值，下列说法正确的是（　）',opts:['A. 常温常压下，22.4 L O₂ 含 Nₐ 个 O₂ 分子','B. 1 mol/L NaOH 溶液中含 Na⁺ 数目为 Nₐ','C. 标准状况下，22.4 L H₂O 含 Nₐ 个水分子','D. 常温常压下，16 g O₂ 含 O 原子数为 Nₐ'],ans:3,exp:'A 错在"常温常压"不是标况；B 缺体积无法求 n；C 标况水不是气体；D 16 g O₂ = 0.5 mol O₂ = 1 mol O 原子 = Nₐ 个 O 原子，正确。',tag:'计算错',src:'专题二 电子守恒'},
+    {q:'将 5.3 g Na₂CO₃ 溶于水配成 250 mL 溶液，该溶液中 Na⁺ 的物质的量浓度为（　）',opts:['A. 0.2 mol/L','B. 0.4 mol/L','C. 0.1 mol/L','D. 2 mol/L'],ans:1,exp:'n(Na₂CO₃) = 5.3 ÷ 106 = 0.05 mol，c(Na₂CO₃) = 0.05 ÷ 0.25 = 0.2 mol/L，c(Na⁺) = 2 × 0.2 = 0.4 mol/L。',tag:'计算错',src:'专题二 电子守恒'},
+    {q:'某金属 R 与稀盐酸反应生成 RCl₂ 和 H₂。若 0.5 mol R 与足量盐酸反应，在标准状况下生成 H₂ 11.2 L，则 R 的摩尔质量为（　）',opts:['A. 24 g/mol','B. 40 g/mol','C. 56 g/mol','D. 65 g/mol'],ans:0,exp:'n(H₂) = 11.2 ÷ 22.4 = 0.5 mol。R + 2HCl = RCl₂ + H₂↑，n(R) = n(H₂) = 0.5 mol，M(R) = 12 g ÷ 0.5 mol = 24 g/mol，R 为 Mg。',tag:'计算错',src:'专题二 电子守恒'},
+    {q:'在反应 3Cu + 8HNO₃(稀) = 3Cu(NO₃)₂ + 2NO↑ + 4H₂O 中，若有 6 mol 电子转移，则被还原的 HNO₃ 的物质的量为（　）',opts:['A. 2 mol','B. 4 mol','C. 6 mol','D. 8 mol'],ans:0,exp:'每个 HNO₃ 被还原为 NO 时 N 由 +5 降到 +2，得 3 mol 电子。转移 6 mol 电子时，被还原的 HNO₃ = 6 ÷ 3 = 2 mol。方程式中 2 mol NO 对应 2 mol 被还原的 HNO₃，其余 6 mol 起酸的作用。',tag:'计算错',src:'专题二 电子守恒'}
+  ],
+  't-3': [
+    {q:'工艺流程中"粉碎矿石"的主要目的是（　）',opts:['A. 增大接触面积，加快反应速率','B. 除去所有杂质','C. 降低反应温度','D. 减少药品用量'],ans:0,exp:'粉碎（或研磨）增大固体表面积，使反应物接触更充分，加快浸取/反应速率，是"原料预处理"的常见操作。',tag:'推断断链',src:'专题三 实验流程'},
+    {q:'从溶液中获得晶体的一般操作顺序是（　）',opts:['A. 蒸发浓缩 → 冷却结晶 → 过滤','B. 过滤 → 蒸发 → 灼烧','C. 冷却 → 加热 → 过滤','D. 直接蒸干溶液'],ans:0,exp:'先蒸发浓缩至接近饱和，再冷却结晶让晶体析出，最后过滤分离。直接蒸干易使晶体分解或失去结晶水。',tag:'推断断链',src:'专题三 实验流程'},
+    {q:'实验中洗涤沉淀的目的是（　）',opts:['A. 洗去沉淀表面附着的杂质离子','B. 增加沉淀质量','C. 使沉淀溶解','D. 降低沉淀温度'],ans:0,exp:'过滤后的沉淀表面会吸附母液中的杂质离子，用蒸馏水（或合适洗涤剂）洗涤可除去这些杂质，提高产物纯度。',tag:'推断断链',src:'专题三 实验流程'},
+    {q:'检验沉淀是否洗涤干净，可通过检验最后一次洗涤液中是否含有（　）',opts:['A. 沉淀本身的离子','B. 母液中的特征离子','C. 水分子','D. 氧气'],ans:1,exp:'若洗涤液中已检测不到母液特征离子（如 Cl⁻、SO₄²⁻），说明沉淀已洗净。检验沉淀本身的离子无意义。',tag:'推断断链',src:'专题三 实验流程'},
+    {q:'配制一定物质的量浓度溶液时，转移溶液后未洗涤烧杯和玻璃棒，会使所配溶液浓度（　）',opts:['A. 偏高','B. 偏低','C. 无影响','D. 无法判断'],ans:1,exp:'烧杯和玻璃棒内壁残留溶质，未洗涤导致溶质损失，n 偏小，c = n/V 偏低。',tag:'计算错',src:'专题三 实验流程'},
+    {q:'用四氯化碳萃取碘水中的碘，下列说法错误的是（　）',opts:['A. 四氯化碳与水不互溶','B. 碘在四氯化碳中溶解度比在水中大','C. 萃取后上层呈紫红色','D. 分液时下层从下口放出、上层从上口倒出'],ans:2,exp:'四氯化碳密度比水大，萃取后处于下层，碘的四氯化碳溶液呈紫红色在下层。上层是水层（无色）。',tag:'推断断链',src:'专题三 实验流程'}
+  ]
+};
+
+const SECTION_TOTAL = 11;
+const LS_PROGRESS = 'chem_progress_v1';
+const LS_MISTAKES = 'chem_mistakes_v1';
+const LS_THEME = 'chem_theme_v1';
+
+let progress = new Set(JSON.parse(localStorage.getItem(LS_PROGRESS) || '[]'));
+let mistakes = JSON.parse(localStorage.getItem(LS_MISTAKES) || '[]');
+
+const $ = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
+
+function save(){ localStorage.setItem(LS_PROGRESS, JSON.stringify([...progress])); }
+function saveMistakes(){ localStorage.setItem(LS_MISTAKES, JSON.stringify(mistakes)); }
+function toast(msg){
+  const t=document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(),2000);
+}
+
+/* ================= 导航切换 ================= */
+/* ============ Giscus 留言板：首次进入时才加载 ============ */
+let giscusLoaded = false;
+function loadGiscus(){
+  if(giscusLoaded) return;
+  const mount = document.getElementById('giscusMount');
+  if(!mount) return;
+  mount.innerHTML = '';
+  const s = document.createElement('script');
+  s.src = 'https://giscus.app/client.js';
+  s.setAttribute('data-repo', 'ocxuniu/chem');
+  s.setAttribute('data-repo-id', 'R_kgDOWaWh_A');
+  s.setAttribute('data-category', 'Announcements');
+  s.setAttribute('data-category-id', 'DIC_kwDOWaWh_M4DN5xG');
+  s.setAttribute('data-mapping', 'pathname');
+  s.setAttribute('data-strict', '0');
+  s.setAttribute('data-reactions-enabled', '1');
+  s.setAttribute('data-emit-metadata', '0');
+  s.setAttribute('data-input-position', 'bottom');
+  s.setAttribute('data-theme', 'preferred_color_scheme');
+  s.setAttribute('data-lang', 'zh-CN');
+  s.setAttribute('crossorigin', 'anonymous');
+  s.async = true;
+  s.onerror = () => { mount.innerHTML = '<div style="text-align:center;color:var(--red);padding:24px 0">留言区加载失败，请检查网络后刷新页面重试</div>'; };
+  mount.appendChild(s);
+  giscusLoaded = true;
+}
+
+/* 切离章节页时，暂停所有视频并清空 iframe，避免声音在后台继续播放 */
+function pauseAllVideos(){
+  document.querySelectorAll('.video-body iframe').forEach(f=>{
+    // 用 about:blank 替换 src，立即断流停止声音
+    try { f.src = 'about:blank'; } catch(e){}
+  });
+}
+
+/* 滚动追踪：只有视频出现在可视区域才加载，滚出视野自动暂停 */
+let videoObserver = null;
+function setupVideoObserver(){
+  if(videoObserver) videoObserver.disconnect();
+  if(!('IntersectionObserver' in window)) return;
+  videoObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      const slot = entry.target;
+      const body = slot.querySelector('.video-body');
+      if(!body) return;
+      const vkey = slot.dataset.videoKey;
+      if(!vkey) return;
+      const v = VIDEO_LINKS[vkey];
+      if(!v || !v.bv) return;
+
+      if(entry.isIntersecting){
+        // 进入视野：如果 iframe 被清空了，重新加载
+        const existing = body.querySelector('iframe');
+        if(!existing || existing.src === 'about:blank' || existing.src === ''){
+          const page = v.t ? `&page=${encodeURIComponent(v.t)}` : '';
+          body.innerHTML = `<iframe src="https://player.bilibili.com/player.html?bvid=${encodeURIComponent(v.bv)}&autoplay=0&danmaku=0${page}" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>`;
+        }
+      } else {
+        // 滚出视野：立即暂停
+        const f = body.querySelector('iframe');
+        if(f) { try { f.src = 'about:blank'; } catch(e){} }
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.video-slot').forEach(slot=>videoObserver.observe(slot));
+}
+
+/* 浏览器标签页切到后台时，自动暂停所有视频 */
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden) pauseAllVideos();
+});
+
+function goPage(page){
+  // 只要不是章节页，就停掉所有视频
+  if(page !== 'chapters') pauseAllVideos();
+
+  $$('.page').forEach(p=>p.classList.toggle('active', p.id==='page-'+page));
+  $$('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  $$('.tree-home').forEach(b=>b.classList.toggle('active', page==='home'));
+  if(page==='chapters') {
+    // 切回章节页时，重新挂载被清空的视频
+    if(document.querySelector('.video-body iframe[src="about:blank"]') || !document.querySelector('.video-slot')){
+      document.querySelectorAll('.video-slot').forEach(slot=>slot.remove());
+      renderVideoSlots();
+    }
+  }
+  if(page==='quiz') renderQuizBank();
+  if(page==='mistakes') renderMistakes();
+  if(page==='board') loadGiscus();
+  window.scrollTo({top:0,behavior:'smooth'});
+  closeMenus();
+}
+function closeMenus(){ $('#mainNav').classList.remove('open'); $('#sidebar').classList.remove('open'); $('#sidebarMask').classList.remove('show'); $('#searchResult').classList.remove('show'); }
+
+$$('.nav-btn').forEach(b=>b.addEventListener('click',()=>goPage(b.dataset.page)));
+$$('[data-page]').forEach(b=>{ if(!b.classList.contains('nav-btn')) b.addEventListener('click',()=>goPage(b.dataset.page)); });
+$('#menuToggle').addEventListener('click',()=>{ $('#mainNav').classList.toggle('open'); $('#sidebar').classList.remove('open'); $('#sidebarMask').classList.remove('show'); });
+/* 手机端章节目录：开/关与遮罩 */
+$('#sidebarToggle').addEventListener('click',()=>{
+  const open = $('#sidebar').classList.toggle('open');
+  $('#sidebarMask').classList.toggle('show', open);
+  $('#mainNav').classList.remove('open');
+});
+$('#sidebarMask').addEventListener('click',closeMenus);
+
+/* 左侧目录：跳章节并定位小节 */
+$$('.tree-item[data-chapter]').forEach(b=>b.addEventListener('click',()=>{
+  const ch=b.dataset.chapter, sec=b.dataset.sec;
+  goPage('chapters');
+  $$('.cs-btn').forEach(x=>x.classList.toggle('active', x.dataset.chapter===ch));
+  $$('.chapter-body').forEach(x=>x.classList.toggle('active', x.dataset.chapterBody===ch));
+  $$('.tree-item[data-chapter]').forEach(x=>x.classList.toggle('active',x===b));
+  setTimeout(()=>{ const el=$('#sec-'+ch+'-'+sec); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },120);
+}));
+
+/* 章节卡片：进入对应章节 */
+$$('.chapter-card').forEach(c=>c.addEventListener('click',()=>{
+  const ch=c.dataset.chapter, sec=c.dataset.sec;
+  goPage('chapters');
+  $$('.cs-btn').forEach(x=>x.classList.toggle('active', x.dataset.chapter===ch));
+  $$('.chapter-body').forEach(x=>x.classList.toggle('active', x.dataset.chapterBody===ch));
+  setTimeout(()=>{ const el=$('#sec-'+ch+'-'+sec); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },120);
+}));
+
+/* 章节切换 tab */
+$$('.cs-btn').forEach(b=>b.addEventListener('click',()=>{
+  const ch=b.dataset.chapter;
+  // 切换章节时，暂停上一章的所有视频
+  pauseAllVideos();
+  $$('.cs-btn').forEach(x=>x.classList.toggle('active',x===b));
+  $$('.chapter-body').forEach(x=>x.classList.toggle('active',x.dataset.chapterBody===ch));
+  $$('.tree-item[data-chapter]').forEach(x=>x.classList.toggle('active',x.dataset.chapter===ch));
+  // 重新挂载当前章节的视频
+  document.querySelectorAll('.video-slot').forEach(slot=>slot.remove());
+  renderVideoSlots();
+}));
+
+/* 图像视图切换 */
+$$('.vt-btn').forEach(b=>b.addEventListener('click',()=>{
+  const group=b.closest('[data-visual-group]') || b.parentElement.parentElement;
+  $$('.vt-btn',group).forEach(x=>x.classList.toggle('active',x===b));
+  $$('.visual-panel',group).forEach(p=>p.classList.toggle('active',p.dataset.vp===b.dataset.vt));
+}));
+
+/* ================= 进度打卡 ================= */
+$$('.sec-block').forEach(sec=>{
+  const title=$('.sec-title',sec);
+  const btn=document.createElement('button');
+  btn.className='check-btn'; btn.dataset.sec=sec.id;
+  btn.innerHTML='<span class="cb-box"></span> 学完了';
+  title.appendChild(btn);
+  btn.addEventListener('click',()=>{
+    if(progress.has(sec.id)){ progress.delete(sec.id); btn.classList.remove('done'); }
+    else { progress.add(sec.id); btn.classList.add('done'); toast('打卡成功，网又结实了一点 ✓'); }
+    save(); updateProgress();
+  });
+  if(progress.has(sec.id)) btn.classList.add('done');
+});
+function updateProgress(){
+  const n=progress.size, pct=Math.round(n/SECTION_TOTAL*100);
+  $('#progressPct').textContent=pct+'%';
+  $('#ringFg').style.strokeDashoffset = 326.7*(1-n/SECTION_TOTAL);
+  $('#progressDetail').textContent=n+' / '+SECTION_TOTAL+' 个小节打卡';
+  $$('.chapter-card').forEach(card=>{
+    const ch=card.dataset.chapter;
+    const secs=$$('.sec-block', $('[data-chapter-body="'+ch+'"]'));
+    const done=secs.filter(s=>progress.has(s.id)).length;
+    const p=secs.length?Math.round(done/secs.length*100):0;
+    $('.cc-bar i',card).style.width=p+'%';
+    $('.cc-prog',card).textContent='进度 '+p+'%';
+  });
+}
+$('#resetProgress').addEventListener('click',()=>{
+  if(!confirm('确定重置全部学习进度吗？')) return;
+  progress.clear(); save(); $$('.check-btn').forEach(b=>b.classList.remove('done')); updateProgress(); toast('进度已重置');
+});
+updateProgress();
+
+/* ================= 测验渲染 ================= */
+function questionHTML(item, idx, key){
+  return `<div class="qc-qrow" data-row="${key}-${idx}">
+    <div class="quiz-q"><span class="qnum">${idx+1}.</span>${item.q}</div>
+    <div class="opts">${item.opts.map((o,i)=>`<label class="opt" data-opt="${i}">${o}</label>`).join('')}</div>
+    <div class="qc-actions"><button class="btn-sm btn-submit">提交答案</button><button class="btn-sm btn-reset">重选</button></div>
+    <div class="qc-feedback"></div>
+  </div>`;
+}
+function bindQuizRow(row, item, key){
+  let chosen=null;
+  $$('.opt',row).forEach(o=>o.addEventListener('click',()=>{
+    chosen=+o.dataset.opt; $$('.opt',row).forEach(x=>x.classList.remove('selected')); o.classList.add('selected');
+  }));
+  $('.btn-reset',row).addEventListener('click',()=>{ chosen=null; $$('.opt',row).forEach(x=>x.classList.remove('selected','correct','wrong')); $('.qc-feedback',row).className='qc-feedback'; });
+  $('.btn-submit',row).addEventListener('click',()=>{
+    const fb=$('.qc-feedback',row);
+    if(chosen===null){ fb.className='qc-feedback show no'; fb.innerHTML='<b>先选一个答案再提交哦</b>'; return; }
+    const ok=chosen===item.ans;
+    $$('.opt',row).forEach((x,i)=>{ if(i===item.ans) x.classList.add('correct'); else if(i===chosen) x.classList.add('wrong'); });
+    fb.className='qc-feedback show '+(ok?'ok':'no');
+    fb.innerHTML=`<b>${ok?'✓ 答对了！':'✗ 再想想——错因：'+item.tag}</b>${item.exp}`;
+    if(!ok){
+      if(!mistakes.some(m=>m.key===key && m.q===item.q)){
+        mistakes.unshift({key,src:item.src,q:item.q,opts:item.opts,ans:item.ans,exp:item.exp,tag:item.tag,time:Date.now()});
+        saveMistakes(); updateMistakeCount();
+      }
+    }
+  });
+}
+function mountQuiz(container, key){
+  const list=QUESTIONS[key]||[];
+  container.innerHTML=`<div class="quiz-card"><div class="qc-head"><span class="qc-title">配套习题 · ${list.length} 题</span><span class="qc-tag">即时判分</span></div>${list.map((it,i)=>questionHTML(it,i,key)).join('')}</div>`;
+  $$('.qc-qrow',container).forEach((row,i)=>bindQuizRow(row,list[i],key));
+}
+$$('.quiz-slot').forEach(slot=>mountQuiz(slot,slot.dataset.quiz));
+
+/* ================= 习题测评页 ================= */
+let currentFilter='all';
+function renderQuizBank(){
+  const bank=$('#quizBank'); bank.innerHTML='';
+  Object.keys(QUESTIONS).filter(k=>currentFilter==='all'||k.startsWith(currentFilter)).forEach(key=>{
+    const wrap=document.createElement('div'); wrap.className='quiz-slot';
+    const label=document.createElement('div'); label.className='section-head';
+    label.innerHTML='<h2 style="font-size:15px">'+(QUESTIONS[key][0].src)+'</h2>';
+    bank.appendChild(label); bank.appendChild(wrap); mountQuiz(wrap,key);
+  });
+}
+$$('.qf-btn').forEach(b=>b.addEventListener('click',()=>{
+  currentFilter=b.dataset.qfilter;
+  $$('.qf-btn').forEach(x=>x.classList.toggle('active',x===b));
+  renderQuizBank();
+}));
+
+/* ================= 错题本 ================= */
+function updateMistakeCount(){ $('#mistakeCount').textContent=mistakes.length; }
+function renderMistakes(){
+  updateMistakeCount();
+  const box=$('#mistakeList'), stats=$('#mistakeStats');
+  if(!mistakes.length){
+    stats.innerHTML=''; box.innerHTML='<div class="empty-state"><div class="es-ico">🌱</div><b>错题本还是空的</b>去做几道题吧，做错的题会自动收进这里，可按错因分类攻克。</div>'; return;
+  }
+  const byTag={}; mistakes.forEach(m=>byTag[m.tag]=(byTag[m.tag]||0)+1);
+  stats.innerHTML=`<div class="ms-item"><b>${mistakes.length}</b><small>累计错题</small></div>`+
+    Object.entries(byTag).map(([t,n])=>`<div class="ms-item"><b>${n}</b><small>${t}</small></div>`).join('');
+  box.innerHTML=mistakes.map((m,i)=>`<div class="mb-item">
+    <div class="mb-head"><span class="mb-src">${m.src}</span><button class="mb-del" data-i="${i}">删除</button></div>
+    <div class="mb-q">${m.q}</div>
+    <div class="mb-meta"><span>✗ 错因：${m.tag}</span><span>正确答案：${m.opts[m.ans]}</span></div>
+    <div class="qc-feedback show no" style="margin-top:10px">${m.exp}</div>
+  </div>`).join('');
+  $$('.mb-del',box).forEach(b=>b.addEventListener('click',()=>{ mistakes.splice(+b.dataset.i,1); saveMistakes(); renderMistakes(); toast('已移除'); }));
+}
+$('#clearMistakes').addEventListener('click',()=>{
+  if(!mistakes.length){ toast('错题本已经是空的'); return; }
+  if(!confirm('确定清空全部错题吗？此操作不可恢复。')) return;
+  mistakes=[]; saveMistakes(); renderMistakes(); toast('错题已清空');
+});
+updateMistakeCount();
+
+/* ================= 全文搜索 ================= */
+const SEARCH_INDEX=[
+  {t:'物质的分类及转化',k:'分类 树状 交叉 分散系 胶体 丁达尔 过滤 渗析',p:'chapters',s:'1-1'},
+  {t:'离子反应',k:'电解质 非电解质 电离 离子方程式 写拆删查 离子共存 沉淀 检验',p:'chapters',s:'1-2'},
+  {t:'氧化还原反应',k:'化合价 电子转移 氧化剂 还原剂 双线桥 电子守恒 歧化',p:'chapters',s:'1-3'},
+  {t:'钠及其化合物',k:'钠 水反应 浮熔游响红 过氧化钠 碳酸钠 碳酸氢钠 焰色',p:'chapters',s:'2-1'},
+  {t:'氯及其化合物',k:'氯气 氯水 次氯酸 漂白 液氯 氯离子检验 硝酸银',p:'chapters',s:'2-2'},
+  {t:'物质的量',k:'摩尔 阿伏加德罗 摩尔质量 气体摩尔体积 浓度 容量瓶 定容 换算',p:'chapters',s:'2-3'},
+  {t:'铁及其化合物',k:'铁三角 亚铁 铁离子 硫氰化钾 血红色 氢氧化亚铁 蚀刻',p:'chapters',s:'3-1'},
+  {t:'金属材料',k:'合金 钢 生铁 铝合金 钝化 熔点 硬度',p:'chapters',s:'3-2'},
+  {t:'原子结构与元素周期表',k:'原子 质子 中子 同位素 周期 主族 原子序数 电子层',p:'chapters',s:'4-1'},
+  {t:'元素周期律',k:'半径 金属性 非金属性 递变 位构性 最高价氧化物 酸性',p:'chapters',s:'4-2'},
+  {t:'化学键',k:'离子键 共价键 电子式 氯化钠 氢氧化钠 断键 成键',p:'chapters',s:'4-3'},
+  {t:'离子共存与推断题眼',k:'颜色 无色 酸性 碱性 共存 专题',p:'topics',s:''},
+  {t:'电子守恒与物质的量计算',k:'守恒 计算 设列解检 专题',p:'topics',s:''},
+  {t:'实验流程题四步法',k:'实验 流程 预处理 结晶 过滤 产率 专题',p:'topics',s:''},
+  {t:'实验与安全',k:'实验活动 容量瓶 铁三角 递变 安全 防护',p:'lab',s:''}
+];
+$('#searchInput').addEventListener('input',e=>{
+  const v=e.target.value.trim().toLowerCase(); const box=$('#searchResult');
+  if(!v){ box.classList.remove('show'); return; }
+  const hits=SEARCH_INDEX.filter(x=>(x.t+x.k).toLowerCase().includes(v));
+  box.innerHTML=hits.length?hits.map((h,i)=>`<div class="sr-item" data-i="${i}">${h.t}<small>${h.p==='chapters'?'章节学习':h.p==='topics'?'专题突破':'实验与安全'}</small></div>`).join(''):'<div class="sr-empty">没有找到相关知识点</div>';
+  box.classList.add('show');
+  $$('.sr-item',box).forEach(el=>el.addEventListener('click',()=>{
+    const h=hits[+el.dataset.i]; goPage(h.p);
+    if(h.p==='chapters'&&h.s){
+      const [ch,sec]=h.s.split('-');
+      $$('.cs-btn').forEach(x=>x.classList.toggle('active',x.dataset.chapter===ch));
+      $$('.chapter-body').forEach(x=>x.classList.toggle('active',x.dataset.chapterBody===ch));
+      setTimeout(()=>{const t=$('#'+h.s); if(t)t.scrollIntoView({behavior:'smooth',block:'start'});},120);
+    }
+    $('#searchInput').value=''; box.classList.remove('show');
+  }));
+});
+document.addEventListener('click',e=>{ if(!e.target.closest('.search-wrap')) $('#searchResult').classList.remove('show'); });
+
+/* ================= 主题 / 每日题眼 ================= */
+$('#themeBtn').addEventListener('click',()=>{
+  const dark=document.body.classList.toggle('dark');
+  localStorage.setItem(LS_THEME,dark?'dark':'light'); $('#themeBtn').textContent=dark?'☀':'◐';
+});
+if(localStorage.getItem(LS_THEME)==='dark'){ document.body.classList.add('dark'); $('#themeBtn').textContent='☀'; }
+
+const TIPS=[
+  '看到"血红色"想到 Fe³⁺ + KSCN。',
+  '看到"淡黄色固体 + 漂白"想到 Na₂O₂。',
+  '看到"无色溶液"先排除 Cu²⁺、Fe³⁺、Fe²⁺、MnO₄⁻。',
+  '半径比较：先数电子层，再看核电荷。',
+  '22.4 L/mol 只在标况 + 气体时成立。',
+  '氧化剂被还原，还原剂被氧化——方向别弄反。',
+  '离子方程式检查两件事：原子守恒 + 电荷守恒。',
+  '铁与 Cl₂ 只生成 FeCl₃，与盐酸只生成 FeCl₂。',
+  '胶体能透过滤纸，不能透过半透膜（渗析）。',
+  '含金属元素不一定是离子化合物（AlCl₃ 是共价化合物）。'
+];
+let tipIdx=0;
+$('#dailyTip').innerHTML=TIPS[0];
+$('#tipNext').addEventListener('click',()=>{ tipIdx=(tipIdx+1)%TIPS.length; $('#dailyTip').textContent=TIPS[tipIdx]; });
+
+/* 弹层占位（供扩展） */
+window.closeModal=()=>$('#quizModal').classList.remove('show');
+$('#quizModal').addEventListener('click',e=>{ if(e.target.id==='quizModal') window.closeModal(); });
+
+</script>
+</body>
+</html>

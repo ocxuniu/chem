@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="高一化学">
-<title>高一化学 · 课后巩固学习网（人教必修一）</title>
+<title>高中化学 · 人教版全套教材学习网（必修+选择性必修+高考复习）</title>
 <style>
 /* ===== 基础变量 ===== */
 :root{
@@ -75,6 +75,9 @@ body.dark .dia-fill{opacity:.9}
 
 /* ===== 左侧目录 ===== */
 .sidebar,.rightbar{position:sticky;top:76px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.sidebar{max-height:calc(100vh - 92px);overflow-y:auto;overscroll-behavior:contain}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
 .sidebar-title{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:1px;margin-bottom:12px;text-transform:uppercase}
 .tree-home,.tree-item{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink-2);padding:8px 10px;border-radius:8px;font-size:13px;margin-bottom:2px;transition:.15s;position:relative}
 .tree-item:hover,.tree-home:hover{background:var(--blue-soft);color:var(--blue-deep)}
@@ -385,7 +388,61 @@ body.dark .mini-table th{color:var(--ink)}
 .video-placeholder .vp-btn{margin-top:6px;display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;padding:7px 16px;border-radius:9px;font-weight:700;font-size:13px;text-decoration:none}
 .video-placeholder .vp-btn:hover{filter:brightness(1.1)}
 .video-placeholder b{color:#fff;font-size:14px}
+.video-placeholder[data-bv]{position:relative;background:#000;border-radius:12px;padding:12px;margin:10px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80px;cursor:pointer;border:2px dashed #333}
+.video-placeholder[data-bv]:hover{border-color:#ffd700}
+.vp-play{width:0;height:0;border-left:30px solid #ffd700;border-top:18px solid transparent;border-bottom:18px solid transparent;margin-bottom:8px}
 
+/* ========== RPG 冒险样式 ========== */
+.rpg-topbar{display:flex;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#2c3e70,#1a2440);color:#fff;padding:10px 16px;border-radius:10px;margin:10px 0 14px;font-size:13px}
+.rpg-topbar b{color:#ffd700;margin-left:3px}
+.rpg-menu{background:linear-gradient(135deg,#1a2440,#3a4f8a);border-radius:16px;padding:36px 20px;text-align:center;color:#fff}
+.rpg-title{font-size:30px;font-weight:800;margin-bottom:6px}
+.rpg-sub{opacity:0.8;font-size:13px;margin-bottom:20px}
+.rpg-btns{display:flex;flex-direction:column;gap:10px;max-width:260px;margin:0 auto}
+.rpg-btn{padding:11px 18px;border:none;border-radius:10px;background:#fff;color:#1a2440;font-weight:700;cursor:pointer;font-size:14px;transition:all .15s}
+.rpg-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,0.2)}
+.rpg-btn.primary{background:linear-gradient(135deg,#ffd700,#ff8c00);color:#1a2440}
+.rpg-screen{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:14px}
+.rpg-screen.hidden{display:none}
+.rpg-screen h3{margin:0 0 14px;color:#1a2440}
+.rpg-map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.rpg-region{padding:14px;background:#f5f7ff;border-radius:10px;cursor:pointer;text-align:center;border:2px solid transparent;transition:all .15s}
+.rpg-region:hover{border-color:var(--accent)}
+.rpg-region.locked{opacity:0.4;cursor:not-allowed}
+.rpg-region.cleared{background:#d4edda;border-color:#28a745}
+.rpg-region .icon{font-size:36px}
+.rpg-region b{display:block;margin:6px 0 2px;color:#1a2440}
+.rpg-region small{color:#666}
+.rpg-region-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.rpg-log{background:#f5f7ff;padding:12px;border-radius:8px;min-height:50px;color:#333;font-size:13px;line-height:1.6}
+.rpg-shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.rpg-shop-item{background:#f5f7ff;padding:14px;border-radius:10px;text-align:center}
+.rpg-shop-item .icon{font-size:30px}
+.rpg-shop-item b{display:block;margin:4px 0;color:#1a2440}
+.rpg-shop-item .price{color:#ff8c00;font-weight:700}
+.rpg-shop-item button{margin-top:6px;padding:6px 14px;background:var(--accent);color:#fff;border:none;border-radius:6px;cursor:pointer}
+.rpg-shop-item button:disabled{background:#ccc;cursor:not-allowed}
+.rpg-status-box{background:#f5f7ff;padding:16px;border-radius:10px;line-height:2;color:#333}
+.rpg-arena{display:flex;align-items:center;justify-content:space-around;background:linear-gradient(180deg,#0b1220,#1a2440);border-radius:14px;padding:24px;margin-bottom:14px}
+.rpg-enemy,.rpg-hero{text-align:center;color:#fff}
+.rpg-enemy-sprite{font-size:64px;margin-bottom:6px}
+.rpg-enemy-name{font-size:14px;margin-bottom:6px}
+.rpg-hpbar{width:140px;height:10px;background:#333;border-radius:5px;overflow:hidden;margin:4px auto}
+.rpg-hpbar-fill{height:100%;transition:width .3s}
+.rpg-hpbar-fill.enemy{background:linear-gradient(90deg,#ff4444,#ff8888)}
+.rpg-hpbar-fill.hero{background:linear-gradient(90deg,#28a745,#7bed9f)}
+.rpg-enemy-hp{font-size:12px;opacity:0.8}
+.rpg-vs{font-size:32px;color:#ffd700}
+.rpg-battle-log{background:#f5f7ff;padding:10px;border-radius:8px;min-height:36px;color:#333;font-size:13px;margin-bottom:12px}
+.rpg-battle-actions{display:flex;gap:10px;justify-content:center}
+.rpg-back{margin-top:14px;padding:8px 16px;background:#eee;border:none;border-radius:8px;cursor:pointer}
+.rpg-modal{position:fixed;inset:0;background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;z-index:100}
+.rpg-modal.hidden{display:none}
+.rpg-modal-box{background:#fff;border-radius:14px;padding:24px;max-width:520px;width:90%}
+.rpg-modal-box h3{margin:0 0 12px;color:#1a2440}
+.rpg-q-options{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.rpg-q-options button{padding:10px 14px;background:#f5f7ff;border:1px solid #d8def0;border-radius:8px;text-align:left;cursor:pointer;font-size:14px}
+.rpg-q-options button:hover{background:#e6ecff;border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -395,7 +452,7 @@ body.dark .mini-table th{color:var(--ink)}
   <div class="topbar-inner">
     <div class="logo" data-page="home">
       <span class="logo-mark">化</span>
-      <div class="logo-text"><strong>高一化学</strong><small>课后巩固学习网</small></div>
+      <div class="logo-text"><strong>高中化学</strong><small>人教版全套 · 必修+选必+高考</small></div>
     </div>
     <nav class="main-nav" id="mainNav">
       <button class="nav-btn active" data-page="home">首页导览</button>
@@ -427,30 +484,83 @@ body.dark .mini-table th{color:var(--ink)}
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-title">章节目录</div>
     <button class="tree-item tree-home active" data-page="home">◈ 学习路线图</button>
+
     <div class="tree-group">
-      <div class="tree-group-head">第一章 物质及其变化 <span class="tree-tag">基础</span></div>
-      <button class="tree-item" data-chapter="1" data-sec="1">1.1 物质的分类及转化</button>
-      <button class="tree-item" data-chapter="1" data-sec="2">1.2 离子反应 <span class="dot-key"></span></button>
-      <button class="tree-item" data-chapter="1" data-sec="3">1.3 氧化还原反应 <span class="dot-key"></span></button>
+      <div class="tree-group-head">必修一 · 高一上 <span class="tree-tag">基础</span></div>
+      <button class="tree-item" data-chapter="bx1" data-sec="1-1">1.1 物质的分类及转化</button>
+      <button class="tree-item" data-chapter="bx1" data-sec="1-2">1.2 离子反应 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="bx1" data-sec="1-3">1.3 氧化还原反应 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="bx1" data-sec="2-1">2.1 钠及其化合物</button>
+      <button class="tree-item" data-chapter="bx1" data-sec="2-2">2.2 氯及其化合物</button>
+      <button class="tree-item" data-chapter="bx1" data-sec="2-3">2.3 物质的量 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="bx1" data-sec="3-1">3.1 铁及其化合物 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="bx1" data-sec="3-2">3.2 金属材料</button>
+      <button class="tree-item" data-chapter="bx1" data-sec="4-1">4.1 原子结构与周期表</button>
+      <button class="tree-item" data-chapter="bx1" data-sec="4-2">4.2 元素周期律 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="bx1" data-sec="4-3">4.3 化学键 <span class="dot-key"></span></button>
     </div>
+
     <div class="tree-group">
-      <div class="tree-group-head">第二章 钠和氯 <span class="tree-tag">含计算</span></div>
-      <button class="tree-item" data-chapter="2" data-sec="1">2.1 钠及其化合物</button>
-      <button class="tree-item" data-chapter="2" data-sec="2">2.2 氯及其化合物</button>
-      <button class="tree-item" data-chapter="2" data-sec="3">2.3 物质的量 <span class="dot-key"></span></button>
+      <div class="tree-group-head">必修二 · 高一下 <span class="tree-tag">元素+有机</span></div>
+      <button class="tree-item" data-chapter="bx2" data-sec="5-1">5.1 硫及其化合物 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="bx2" data-sec="5-2">5.2 氮及其化合物 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="bx2" data-sec="5-3">5.3 硅及其化合物</button>
+      <button class="tree-item" data-chapter="bx2" data-sec="6-1">6.1 化学反应与能量 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="bx2" data-sec="6-2">6.2 速率与限度深化</button>
+      <button class="tree-item" data-chapter="bx2" data-sec="7-1">7.1 甲烷与乙烯 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="bx2" data-sec="7-2">7.2 乙醇与乙酸</button>
+      <button class="tree-item" data-chapter="bx2" data-sec="7-3">7.3 基本营养物质</button>
     </div>
+
     <div class="tree-group">
-      <div class="tree-group-head">第三章 铁 金属材料 <span class="tree-tag">重点</span></div>
-      <button class="tree-item" data-chapter="3" data-sec="1">3.1 铁及其化合物 <span class="dot-key"></span></button>
-      <button class="tree-item" data-chapter="3" data-sec="2">3.2 金属材料</button>
+      <div class="tree-group-head">选必1 · 化学反应原理 <span class="tree-tag">高考重点</span></div>
+      <button class="tree-item" data-chapter="xb1" data-sec="1-1">1.1 反应热与焓变 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="xb1" data-sec="1-2">1.2 盖斯定律</button>
+      <button class="tree-item" data-chapter="xb1" data-sec="2-1">2.1 化学反应速率</button>
+      <button class="tree-item" data-chapter="xb1" data-sec="2-2">2.2 化学平衡与常数 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="xb1" data-sec="2-3">2.3 电离平衡 · pH <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="xb1" data-sec="3-1">3.1 盐类水解 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="xb1" data-sec="3-2">3.2 沉淀溶解平衡</button>
+      <button class="tree-item" data-chapter="xb1" data-sec="4-1">4.1 原电池 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="xb1" data-sec="4-2">4.2 电解池 <span class="dot-key"></span></button>
     </div>
+
     <div class="tree-group">
-      <div class="tree-group-head">第四章 物质结构 元素周期律 <span class="tree-tag">重点</span></div>
-      <button class="tree-item" data-chapter="4" data-sec="1">4.1 原子结构与元素周期表</button>
-      <button class="tree-item" data-chapter="4" data-sec="2">4.2 元素周期律 <span class="dot-key"></span></button>
-      <button class="tree-item" data-chapter="4" data-sec="3">4.3 化学键 <span class="dot-key"></span></button>
+      <div class="tree-group-head">选必2 · 物质结构 <span class="tree-tag">选做大题</span></div>
+      <button class="tree-item" data-chapter="xb2" data-sec="1-1">1.1 原子结构与排布</button>
+      <button class="tree-item" data-chapter="xb2" data-sec="1-2">1.2 元素性质递变</button>
+      <button class="tree-item" data-chapter="xb2" data-sec="2-1">2.1 共价键与杂化 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="xb2" data-sec="2-2">2.2 分子间作用力</button>
+      <button class="tree-item" data-chapter="xb2" data-sec="3-1">3.1 晶胞计算 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="xb2" data-sec="3-2">3.2 分子/原子晶体</button>
+      <button class="tree-item" data-chapter="xb2" data-sec="3-3">3.3 离子/金属晶体</button>
     </div>
-    <div class="sidebar-foot">★ 标记为期末高频考点</div>
+
+    <div class="tree-group">
+      <div class="tree-group-head">选必3 · 有机化学 <span class="tree-tag">选做大题</span></div>
+      <button class="tree-item" data-chapter="xb3" data-sec="1-1">1.1 官能团</button>
+      <button class="tree-item" data-chapter="xb3" data-sec="1-2">1.2 同分异构体 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="xb3" data-sec="2-1">2.1 烷/烯/炔</button>
+      <button class="tree-item" data-chapter="xb3" data-sec="2-2">2.2 苯及其同系物</button>
+      <button class="tree-item" data-chapter="xb3" data-sec="2-3">2.3 卤代烃 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="xb3" data-sec="2-4">2.4 醇与酚 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="xb3" data-sec="2-5">2.5 醛羧酸酯 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="xb3" data-sec="3-1">3.1 有机合成 <span class="dot-key"></span></button>
+      <button class="tree-item" data-chapter="xb3" data-sec="4-1">4.1 糖类油脂蛋白质</button>
+      <button class="tree-item" data-chapter="xb3" data-sec="4-2">4.2 高分子化合物</button>
+    </div>
+
+    <div class="tree-group">
+      <div class="tree-group-head">🎯 高考复习 <span class="tree-tag">冲刺</span></div>
+      <button class="tree-item" data-chapter="gk" data-sec="stse">G1 STSE 与传统文化</button>
+      <button class="tree-item" data-chapter="gk" data-sec="exp">G2 化学实验综合</button>
+      <button class="tree-item" data-chapter="gk" data-sec="principle">G3 反应原理综合</button>
+      <button class="tree-item" data-chapter="gk" data-sec="inorganic">G4 无机化工流程</button>
+      <button class="tree-item" data-chapter="gk" data-sec="structure">G5 物质结构(选做)</button>
+      <button class="tree-item" data-chapter="gk" data-sec="organic">G6 有机化学(选做)</button>
+    </div>
+
+    <div class="sidebar-foot">★ 标记为高考高频考点 · 共 6 册 45 节</div>
   </aside>
 
   <!-- ============ 主内容区 ============ -->
@@ -459,11 +569,11 @@ body.dark .mini-table th{color:var(--ink)}
     <!-- ---------- 页面：首页 ---------- -->
     <section class="page active" id="page-home">
       <div class="hero">
-        <div class="hero-badge">人教必修一 · 高一上学期</div>
+        <div class="hero-badge">人教版 · 高中化学全套（必修+选必+高考）</div>
         <h1>把碎知识，串成一张网</h1>
-        <p>你好，我是林素。化学难在"知识点碎、推断链长、计算综合"。这里每一章都按 <b>核心知识点 → 易错点 → 小故事 → 图像化 → 生活比喻 → 配套习题</b> 排好，陪你把网一张张织起来。</p>
+        <p>你好，我是林素。化学难在"知识点碎、推断链长、计算综合"。这里按 <b>必修一 → 必修二 → 选必1/2/3 → 高考复习</b> 六册递进，每一节都按 <b>核心知识点 → 易错点 → 小故事 → 图像化 → 生活比喻 → 配套网课视频 → 配套习题</b> 排好，陪你把网一张张织起来。</p>
         <div class="hero-actions">
-          <button class="btn btn-primary" data-page="chapters">开始第一章</button>
+          <button class="btn btn-primary" data-page="chapters">开始学习</button>
           <button class="btn btn-ghost" data-page="quiz">先做诊断题</button>
         </div>
       </div>
@@ -484,30 +594,42 @@ body.dark .mini-table th{color:var(--ink)}
         <div><b>林素老师的话：</b>物质的量（2.3）是整册计算的地基，离子反应和氧化还原是推断的骨架。这四块吃透了，后面水解、电化学都顺畅。别急着刷难题，先把网搭起来。</div>
       </div>
 
-      <div class="section-head"><h2>四章速览</h2><span>点击卡片进入章节</span></div>
+      <div class="section-head"><h2>六册速览</h2><span>点击卡片进入对应教材</span></div>
       <div class="chapter-grid" id="chapterGrid">
-        <div class="chapter-card" data-chapter="1" data-sec="1">
-          <div class="cc-top"><span class="cc-num">第一章</span><span class="lvl lvl-basic">○ 基础</span></div>
-          <h3>物质及其变化</h3>
-          <p>分类与转化 · 离子反应 ★★ · 氧化还原 ★★</p>
+        <div class="chapter-card" data-chapter="bx1" data-sec="1-1">
+          <div class="cc-top"><span class="cc-num">必修第一册</span><span class="lvl lvl-basic">○ 高一上</span></div>
+          <h3>物质及其变化 · 钠氯铁 · 周期律</h3>
+          <p>4 章 · 11 节：分类转化、离子反应、氧化还原、钠氯铁、周期律、化学键</p>
           <div class="cc-bar"><i style="width:0%"></i></div><small class="cc-prog">进度 0%</small>
         </div>
-        <div class="chapter-card" data-chapter="2" data-sec="1">
-          <div class="cc-top"><span class="cc-num">第二章</span><span class="lvl lvl-key">★★ 含计算</span></div>
-          <h3>海水中的重要元素——钠和氯</h3>
-          <p>钠及其化合物 · 氯及其化合物 · 物质的量 ★★</p>
+        <div class="chapter-card" data-chapter="bx2" data-sec="5-1">
+          <div class="cc-top"><span class="cc-num">必修第二册</span><span class="lvl lvl-key">★★ 高一下</span></div>
+          <h3>硫氮硅 · 能量 · 有机入门</h3>
+          <p>3 章 · 8 节：硫氮硅化工、反应与能量、甲烷乙烯乙醇乙酸</p>
           <div class="cc-bar"><i style="width:0%"></i></div><small class="cc-prog">进度 0%</small>
         </div>
-        <div class="chapter-card" data-chapter="3" data-sec="1">
-          <div class="cc-top"><span class="cc-num">第三章</span><span class="lvl lvl-key">★★ 重点</span></div>
-          <h3>铁 金属材料</h3>
-          <p>铁三角 ★★ · 金属材料 ○ · 实验活动2</p>
+        <div class="chapter-card" data-chapter="xb1" data-sec="1-1">
+          <div class="cc-top"><span class="cc-num">选必1</span><span class="lvl lvl-key">★★ 高考重点</span></div>
+          <h3>化学反应原理</h3>
+          <p>4 章 · 9 节：反应热、速率平衡、离子平衡、沉淀溶解、电化学</p>
           <div class="cc-bar"><i style="width:0%"></i></div><small class="cc-prog">进度 0%</small>
         </div>
-        <div class="chapter-card" data-chapter="4" data-sec="1">
-          <div class="cc-top"><span class="cc-num">第四章</span><span class="lvl lvl-key">★★ 重点</span></div>
-          <h3>物质结构 元素周期律</h3>
-          <p>原子结构 · 元素周期律 ★★ · 化学键 ★★</p>
+        <div class="chapter-card" data-chapter="xb2" data-sec="1-1">
+          <div class="cc-top"><span class="cc-num">选必2</span><span class="lvl lvl-key">★ 选做大题</span></div>
+          <h3>物质结构与性质</h3>
+          <p>3 章 · 7 节：原子结构、分子构型杂化、氢键、晶胞计算</p>
+          <div class="cc-bar"><i style="width:0%"></i></div><small class="cc-prog">进度 0%</small>
+        </div>
+        <div class="chapter-card" data-chapter="xb3" data-sec="1-1">
+          <div class="cc-top"><span class="cc-num">选必3</span><span class="lvl lvl-key">★ 选做大题</span></div>
+          <h3>有机化学基础</h3>
+          <p>4 章 · 10 节：官能团、同分异构、卤代烃醇酚醛羧酸酯、合成路线</p>
+          <div class="cc-bar"><i style="width:0%"></i></div><small class="cc-prog">进度 0%</small>
+        </div>
+        <div class="chapter-card" data-chapter="gk" data-sec="stse">
+          <div class="cc-top"><span class="cc-num">🎯 高考复习</span><span class="lvl lvl-key">冲刺</span></div>
+          <h3>真题分类汇编</h3>
+          <p>6 大题型：STSE、实验、原理、无机化工、结构选做、有机选做</p>
           <div class="cc-bar"><i style="width:0%"></i></div><small class="cc-prog">进度 0%</small>
         </div>
       </div>
@@ -527,18 +649,25 @@ body.dark .mini-table th{color:var(--ink)}
           <p class="sub">每节顶部已配「📺 配套网课」视频区 · 文字精讲 + 视频双管齐下</p>
         </div>
         <div class="chapter-switch" id="chapterSwitch">
-          <button class="cs-btn active" data-chapter="1">第一章</button>
-          <button class="cs-btn" data-chapter="2">第二章</button>
-          <button class="cs-btn" data-chapter="3">第三章</button>
-          <button class="cs-btn" data-chapter="4">第四章</button>
+          <button class="cs-btn active" data-chapter="bx1">必修一</button>
+          <button class="cs-btn" data-chapter="bx2">必修二</button>
+          <button class="cs-btn" data-chapter="xb1">选必1·原理</button>
+          <button class="cs-btn" data-chapter="xb2">选必2·结构</button>
+          <button class="cs-btn" data-chapter="xb3">选必3·有机</button>
+          <button class="cs-btn" data-chapter="gk">🎯 高考复习</button>
         </div>
       </div>
 
-      <!-- ===== 第一章 ===== -->
-      <div class="chapter-body active" data-chapter-body="1">
+      <div class="notice-card" style="margin-bottom:16px;border-left-color:var(--blue)">
+        <div class="notice-icon">📺</div>
+        <div><b>视频说明：</b>所有网课视频来自 B 站 UP 主「一化儿」《高中化学基础与解法全集》。由于<b>视频的章节逻辑和网页整理逻辑不完全一致</b>，部分分P可能与本节标题存在偏差，<b>请根据视频内容自行判断是否继续观看</b>。部分节（选必3 后半部分）合集尚未更新，已标记为「📭 暂无配套视频」，请先用文字知识点 + 习题学习。</div>
+      </div>
+
+      <!-- ===== 必修第一册（原第一章~第四章） ===== -->
+      <div class="chapter-body active" data-chapter-body="bx1">
         <div class="chapter-banner">
-          <div><span class="cb-num">第一章</span><h2>物质及其变化</h2><p>先建"分类书架"，再练两条反应主线——这是全册的地基章。</p></div>
-          <div class="cb-meta"><span class="lvl lvl-basic">○ 1.1 基础</span><span class="lvl lvl-key">★★ 1.2 核心</span><span class="lvl lvl-key">★★ 1.3 核心</span></div>
+          <div><span class="cb-num">必修第一册</span><h2>物质及其变化 · 钠氯铁 · 周期律</h2><p>高一上学期用书：全书地基，含 4 章核心内容（已完成）。</p></div>
+          <div class="cb-meta"><span class="lvl lvl-basic">✅ 已完成</span><span class="lvl lvl-key">4 章 · 11 节</span></div>
         </div>
 
         <!-- 1.1 -->
@@ -698,7 +827,7 @@ body.dark .mini-table th{color:var(--ink)}
       </div>
 
       <!-- ===== 第二章 ===== -->
-      <div class="chapter-body" data-chapter-body="2">
+      <div class="chapter-body" data-chapter-body="bx1">
         <div class="chapter-banner ch2">
           <div><span class="cb-num">第二章</span><h2>海水中的重要元素——钠和氯</h2><p>元素化合物第一次登场。沿"存在→性质→制法→用途"走，物质的量是本章的计算地基。</p></div>
           <div class="cb-meta"><span class="lvl lvl-imp">★ 2.1</span><span class="lvl lvl-imp">★ 2.2</span><span class="lvl lvl-key">★★ 2.3 计算地基</span></div>
@@ -825,7 +954,7 @@ body.dark .mini-table th{color:var(--ink)}
       </div>
 
       <!-- ===== 第三章 ===== -->
-      <div class="chapter-body" data-chapter-body="3">
+      <div class="chapter-body" data-chapter-body="bx1">
         <div class="chapter-banner ch3">
           <div><span class="cb-num">第三章</span><h2>铁 金属材料</h2><p>用"位—构—性"串起铁：铁的价态变化是主线，铁三角是核心考点。</p></div>
           <div class="cb-meta"><span class="lvl lvl-key">★★ 3.1 核心</span><span class="lvl lvl-basic">○ 3.2 了解</span></div>
@@ -891,7 +1020,7 @@ body.dark .mini-table th{color:var(--ink)}
       </div>
 
       <!-- ===== 第四章 ===== -->
-      <div class="chapter-body" data-chapter-body="4">
+      <div class="chapter-body" data-chapter-body="bx1">
         <div class="chapter-banner ch4">
           <div><span class="cb-num">第四章</span><h2>物质结构 元素周期律</h2><p>本章把"位—构—性"主线讲透：位置决定结构，结构决定性质。推断题的总钥匙。</p></div>
           <div class="cb-meta"><span class="lvl lvl-imp">★ 4.1</span><span class="lvl lvl-key">★★ 4.2</span><span class="lvl lvl-key">★★ 4.3</span></div>
@@ -987,6 +1116,813 @@ body.dark .mini-table th{color:var(--ink)}
           <div class="quiz-slot" data-quiz="4-3"></div>
         </article>
       </div>
+
+      <!-- ===== 必修第二册 ===== -->
+      <div class="chapter-body" data-chapter-body="bx2">
+        <div class="chapter-banner">
+          <div><span class="cb-num">必修第二册</span><h2>高一下册 · 化工生产 · 能量转化 · 有机入门</h2><p>硫氮化工主线、化学反应与能量、有机化合物开端。承上启下，选必的引子。</p></div>
+          <div class="cb-meta"><span class="lvl lvl-key">5 章 · 12 节</span><span class="lvl lvl-basic">视频已内嵌</span></div>
+        </div>
+
+        <!-- 5.1 硫 -->
+        <article class="sec-block" id="sec-bx2-5-1">
+          <div class="sec-title"><span class="sec-id">5.1</span><h3>硫及其化合物</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>SO₂ 三大性</b><p>①酸性氧化物（与水生成 H<sub>2</sub>SO<sub>3</sub>，可逆）；②漂白性（可逆，加热恢复）；③还原性为主（催化氧化成 SO<sub>3</sub>，使溴水/酸性 KMnO<sub>4</sub> 褪色）。</p></div>
+              <div class="kp-card"><b>浓硫酸三特性</b><p>吸水性（作干燥剂）、脱水性（使蔗糖炭化）、强氧化性（与 Cu、C 加热反应生成 SO<sub>2</sub>，<b>不生成 H<sub>2</sub></b>）。</p></div>
+              <div class="kp-card"><b>硫酸工业</b><p>沸腾炉（煅烧黄铁矿/燃烧 S）→ 接触室（SO<sub>2</sub> 催化氧化成 SO<sub>3</sub>）→ 吸收塔（用 98.3% 浓硫酸吸收 SO<sub>3</sub>，不用水防酸雾）。</p></div>
+              <div class="kp-card"><b>SO<sub>4</sub><sup>2-</sup> 检验</b><p>先加<b>稀盐酸</b>酸化（排除 CO<sub>3</sub><sup>2-</sup>、SO<sub>3</sub><sup>2-</sup>、Ag<sup>+</sup> 干扰），无现象再加 BaCl<sub>2</sub>，产生不溶于酸的白色沉淀。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>SO<sub>2</sub> 漂白是<b>可逆</b>的（化合型），加热品红会复红；HClO 漂白是<b>不可逆</b>的（氧化型）。</li>
+              <li>浓硫酸不能干燥 <b>NH<sub>3</sub></b>（碱性）、<b>H<sub>2</sub>S、HI</b>（还原性气体）。</li>
+              <li>浓硫酸与铜反应<b>必须加热</b>；常温下使 Fe、Al 钝化，可铁桶储运。</li>
+              <li>不能用稀硝酸酸化检验 SO<sub>4</sub><sup>2-</sup>（会把 SO<sub>3</sub><sup>2-</sup> 氧化成 SO<sub>4</sub><sup>2-</sup> 造成假阳性）。</li>
+            </ul>
+          </div>
+          <div class="module module-story"><h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>从火山口到硫酸厂</b><p>硫是人类最早利用的元素之一。火山口喷出的硫黄，古埃及人用来漂白布料，中国人用来配制火药。18 世纪接触法发明后，硫酸成为化工之母——化肥、炸药、农药、金属冶炼都离不开它。今天全球硫酸产量，是衡量一个国家化工水平的标志。</p></div>
+          </div>
+          <div class="module"><h4><span class="m-ico">🖼</span>图像化呈现 · 硫及其化合物转化网</h4>
+            <div class="visual-panel active">
+              <svg viewBox="0 0 640 230" class="dia">
+                <rect x="30" y="90" width="90" height="40" rx="9" class="dia-root"/><text x="75" y="115" class="dia-t" text-anchor="middle">S</text>
+                <rect x="190" y="30" width="120" height="40" rx="9" class="dia-n1"/><text x="250" y="55" class="dia-t" text-anchor="middle">SO₂</text>
+                <rect x="190" y="150" width="120" height="40" rx="9" class="dia-n1"/><text x="250" y="175" class="dia-t" text-anchor="middle">H₂SO₃</text>
+                <rect x="390" y="30" width="120" height="40" rx="9" class="dia-n3"/><text x="450" y="55" class="dia-t" text-anchor="middle">SO₃</text>
+                <rect x="390" y="150" width="140" height="40" rx="9" class="dia-n3"/><text x="460" y="175" class="dia-t" text-anchor="middle">浓/稀 H₂SO₄</text>
+                <line x1="120" y1="105" x2="190" y2="50" class="dia-ln-a"/><text x="140" y="68" class="dia-cap">O₂ 点燃</text>
+                <line x1="250" y1="70" x2="250" y2="150" class="dia-ln-b"/><text x="265" y="115" class="dia-cap">+H₂O</text>
+                <line x1="310" y1="50" x2="390" y2="50" class="dia-ln-a"/><text x="320" y="42" class="dia-cap">催化氧化</text>
+                <line x1="450" y1="70" x2="460" y2="150" class="dia-ln-b"/><text x="470" y="115" class="dia-cap">+H₂O</text>
+                <line x1="460" y1="150" x2="310" y2="55" class="dia-ln"/><text x="360" y="115" class="dia-cap">还原性</text>
+              </svg>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>浓硫酸像"<b>贪婪的脱水工</b>"：看到有机物里的 H、O 就按水的比例抢走，剩下黑乎乎的碳（蔗糖炭化）。稀硫酸则温和得多，只表现酸性。SO<sub>2</sub> 像"两面派"：既能漂白（加合有色物质），又能被氧化（遇到溴水就褪色），还原性是它的主场。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="bx2-5-1"></div>
+        </article>
+
+        <!-- 5.2 氮 -->
+        <article class="sec-block" id="sec-bx2-5-2">
+          <div class="sec-title"><span class="sec-id">5.2</span><h3>氮及其化合物</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>氮气与固氮</b><p>N<sub>2</sub> 三键稳定，常温不活泼。<b>氮的固定</b>：游离态 N<sub>2</sub> → 化合态（自然固氮：闪电、根瘤菌；工业固氮：合成氨）。</p></div>
+              <div class="kp-card"><b>氨</b><p>无色刺激性气体，极易溶于水（1:700），喷泉实验。水溶液 NH<sub>3</sub>·H<sub>2</sub>O 弱碱。催化氧化：4NH<sub>3</sub> + 5O<sub>2</sub> —催化剂→ 4NO + 6H<sub>2</sub>O。</p></div>
+              <div class="kp-card"><b>铵盐</b><p>均易溶，受热易分解，与碱共热放出 NH<sub>3</sub>（NH<sub>4</sub><sup>+</sup> + OH<sup>-</sup> —△→ NH<sub>3</sub>↑ + H<sub>2</sub>O）。实验室制氨：NH<sub>4</sub>Cl 与消石灰共热。</p></div>
+              <div class="kp-card"><b>硝酸</b><p>强酸、强氧化性（与任何金属反应都<b>不生成 H<sub>2</sub></b>）。浓硝酸生成 NO<sub>2</sub>，稀硝酸生成 NO。见光分解：4HNO<sub>3</sub> —光→ 4NO<sub>2</sub>↑ + O<sub>2</sub>↑ + 2H<sub>2</sub>O，须棕色瓶。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>氨水是<b>混合物</b>，NH<sub>3</sub>·H<sub>2</sub>O 是弱碱，NH<sub>3</sub> 本身<b>是非电解质</b>。</li>
+              <li>硝酸与金属反应：<b>浓硝酸 → NO<sub>2</sub>，稀硝酸 → NO</b>；铁铝遇冷浓硝酸钝化。</li>
+              <li>NO（无色）遇空气立即变 NO<sub>2</sub>（红棕）：2NO + O<sub>2</sub> = 2NO<sub>2</sub>，是检验 NO 的题眼。</li>
+              <li>氨是<b>碱性气体</b>，不能用浓硫酸、CaCl<sub>2</sub> 干燥（用碱石灰）。</li>
+            </ul>
+          </div>
+          <div class="module module-story"><h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>哈伯的合成氨——天使还是魔鬼</b><p>1909 年德国化学家哈伯攻克了 N<sub>2</sub> + 3H<sub>2</sub> ⇌ 2NH<sub>3</sub> 的工业化难题。合成氨是化肥工业的起点，让粮食产量翻倍，养活了全球一半人口。但同样的技术，也被用来制造炸药，助纣了一战。科学本身无善恶，关键在于使用的人。</p></div>
+          </div>
+          <div class="module"><h4><span class="m-ico">🖼</span>图像化呈现 · 氨的转化关系</h4>
+            <div class="visual-panel active">
+              <svg viewBox="0 0 640 220" class="dia">
+                <rect x="30" y="85" width="100" height="40" rx="9" class="dia-root"/><text x="80" y="110" class="dia-t" text-anchor="middle">N₂</text>
+                <rect x="200" y="30" width="110" height="40" rx="9" class="dia-n1"/><text x="255" y="55" class="dia-t" text-anchor="middle">NH₃</text>
+                <rect x="200" y="155" width="110" height="40" rx="9" class="dia-n1"/><text x="255" y="180" class="dia-t" text-anchor="middle">NH₄⁺ 铵盐</text>
+                <rect x="380" y="30" width="100" height="40" rx="9" class="dia-n3"/><text x="430" y="55" class="dia-t" text-anchor="middle">NO</text>
+                <rect x="520" y="30" width="100" height="40" rx="9" class="dia-n3"/><text x="570" y="55" class="dia-t" text-anchor="middle">NO₂</text>
+                <rect x="380" y="155" width="140" height="40" rx="9" class="dia-n3"/><text x="450" y="180" class="dia-t" text-anchor="middle">HNO₃</text>
+                <line x1="130" y1="105" x2="200" y2="55" class="dia-ln-a"/><text x="135" y="70" class="dia-cap">合成氨</text>
+                <line x1="255" y1="70" x2="255" y2="155" class="dia-ln-b"/><text x="265" y="115" class="dia-cap">酸</text>
+                <line x1="310" y1="50" x2="380" y2="50" class="dia-ln-a"/><text x="320" y="42" class="dia-cap">催化氧化</text>
+                <line x1="480" y1="50" x2="520" y2="50" class="dia-ln-a"/><text x="485" y="42" class="dia-cap">+O₂</text>
+                <line x1="570" y1="70" x2="480" y2="165" class="dia-ln-b"/><text x="540" y="120" class="dia-cap">+H₂O</text>
+              </svg>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>氮气像"<b>性格内向的守财奴</b>"——靠三键把自己锁得死死的，常温下几乎不理人。但在高温高压催化剂逼迫下，它终于"开口"合成氨，从此养活了全人类。硝酸则是"暴躁的氧化剂"，不管遇到什么金属都要抢电子，绝不放出 H<sub>2</sub>。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="bx2-5-2"></div>
+        </article>
+
+        <!-- 5.3 硅 -->
+        <article class="sec-block" id="sec-bx2-5-3">
+          <div class="sec-title"><span class="sec-id">5.3</span><h3>硅及其化合物 · 无机非金属材料</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>硅</b><p>地壳含量第二（仅次于氧）。半导体材料，用于芯片、太阳能电池。常温稳定，加热可与 O<sub>2</sub>、Cl<sub>2</sub> 反应。</p></div>
+              <div class="kp-card"><b>二氧化硅</b><p>酸性氧化物（与 NaOH 反应生成 Na<sub>2</sub>SiO<sub>3</sub>），但<b>不与水反应</b>。用于光导纤维、石英坩埚、光学仪器。</p></div>
+              <div class="kp-card"><b>硅酸盐</b><p>Na<sub>2</sub>SiO<sub>3</sub>（水玻璃）：黏合剂、防火剂。水泥、玻璃、陶瓷三大传统硅酸盐工业。</p></div>
+              <div class="kp-card"><b>新型无机非金属</b><p>高温结构陶瓷（氮化硅、碳化硅）、光导纤维、生物陶瓷（人造骨）。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>SiO<sub>2</sub> 是<b>酸性氧化物</b>但不与水反应，不能直接与水生成 H<sub>2</sub>SiO<sub>3</sub>。</li>
+              <li>SiO<sub>2</sub> 能与 HF 反应（SiO<sub>2</sub> + 4HF = SiF<sub>4</sub>↑ + 2H<sub>2</sub>O），所以<b>不能用玻璃瓶塞装 HF</b>，要用塑料瓶。</li>
+              <li>盛 NaOH 溶液的玻璃瓶必须用<b>橡胶塞</b>（SiO<sub>2</sub> 与 NaOH 生成 Na<sub>2</sub>SiO<sub>3</sub> 黏住瓶塞）。</li>
+            </ul>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>硅是"<b>信息时代的骨骼</b>"——从海边的沙子（SiO<sub>2</sub>）提纯出高纯硅，再切成晶圆、刻成芯片，就有了手机、电脑、卫星。人类文明从石器时代开始，绕了一大圈又回到硅，只是这次是用它的"半导体"特性。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="bx2-5-3"></div>
+        </article>
+
+        <!-- 6.1 化学反应与能量 -->
+        <article class="sec-block" id="sec-bx2-6-1">
+          <div class="sec-title"><span class="sec-id">6.1</span><h3>化学反应与能量变化</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>放热与吸热</b><p>放热反应：燃烧、中和、活泼金属与酸、大多数化合；吸热反应：大多数分解、Ba(OH)<sub>2</sub>·8H<sub>2</sub>O 与 NH<sub>4</sub>Cl、C + CO<sub>2</sub>。</p></div>
+              <div class="kp-card"><b>反应速率</b><p>影响因素：浓度、温度、压强（气体）、催化剂、接触面积。<b>加快速率</b>：升温、增浓、加压、加正催化剂、粉碎固体。</p></div>
+              <div class="kp-card"><b>化学平衡</b><p>可逆反应达平衡时正逆反应速率相等、各组分浓度不变（<b>动态平衡</b>）。勒夏特列原理：平衡向"减弱外界改变"的方向移动。</p></div>
+              <div class="kp-card"><b>原电池</b><p>把化学能转电能。负极（较活泼）失电子被氧化，正极得电子被还原。例：铜锌稀硫酸电池——Zn 负极、Cu 正极，电子从 Zn 经外电路流向 Cu。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>化学平衡是<b>动态平衡</b>（正逆速率相等但不为零），不是反应停止。</li>
+              <li>催化剂只加快速率，<b>不影响平衡</b>、不改变产率。</li>
+              <li>原电池中电子从<b>负极流出</b>经外电路到正极；电流方向与电子流向<b>相反</b>。</li>
+              <li>原电池中阳离子向<b>正极</b>移动，阴离子向<b>负极</b>移动（电荷平衡）。</li>
+            </ul>
+          </div>
+          <div class="module module-story"><h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>伏打电堆的诞生</b><p>1780 年，意大利医生伽伐尼发现青蛙腿接触两种金属会抽动。伏打怀疑这不是"生物电"而是"金属电"，他把锌片和银片叠在盐水纸上，造出了人类第一个电池——伏打电堆。从此人类有了稳定的直流电源，电学时代拉开序幕。今天你口袋里的手机电池，本质上还是伏打电堆的升级版。</p></div>
+          </div>
+          <div class="module"><h4><span class="m-ico">🖼</span>图像化呈现 · 铜锌原电池工作原理</h4>
+            <div class="visual-panel active">
+              <svg viewBox="0 0 640 230" class="dia">
+                <rect x="60" y="60" width="180" height="140" rx="12" class="dia-n1"/><text x="150" y="85" class="dia-t" text-anchor="middle">Zn（负极）</text>
+                <text x="150" y="115" class="dia-s" text-anchor="middle">Zn − 2e⁻ = Zn²⁺</text>
+                <text x="150" y="140" class="dia-cap" text-anchor="middle">失电子·被氧化</text>
+                <rect x="400" y="60" width="180" height="140" rx="12" class="dia-n3"/><text x="490" y="85" class="dia-t" text-anchor="middle">Cu（正极）</text>
+                <text x="490" y="115" class="dia-s" text-anchor="middle">2H⁺ + 2e⁻ = H₂↑</text>
+                <text x="490" y="140" class="dia-cap" text-anchor="middle">得电子·被还原</text>
+                <line x1="240" y1="40" x2="400" y2="40" class="dia-ln-a"/><text x="320" y="32" class="dia-cap" text-anchor="middle">电子流向：Zn → 外电路 → Cu</text>
+                <text x="320" y="210" class="dia-cap" text-anchor="middle">阳离子（H⁺、Zn²⁺）向正极移动 · 阴离子（SO₄²⁻）向负极移动</text>
+              </svg>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>原电池像"<b>电子的单向传送带</b>"：负极（Zn）是"出口"，不断吐出电子；正极（Cu）是"入口"，等着接收电子。电子在外电路中跑一圈，点亮小灯泡。溶液里的离子则像"搬运工"，正负离子各跑各的方向，维持电荷平衡。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="bx2-6-1"></div>
+        </article>
+
+        <!-- 6.2 化学反应速率与限度深化 -->
+        <article class="sec-block" id="sec-bx2-6-2">
+          <div class="sec-title"><span class="sec-id">6.2</span><h3>化学反应速率与限度（深化）</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>速率计算</b><p>v = Δc / Δt，单位 mol/(L·s) 或 mol/(L·min)。同一反应中，各物质速率之比 = 化学计量数之比。</p></div>
+              <div class="kp-card"><b>平衡判断</b><p>本质标志：v<sub>正</sub> = v<sub>逆</sub>（同一物质）。等价标志：各组分浓度不变、颜色不变、压强不变（气体分子数变的反应）、密度不变（恒容）。</p></div>
+              <div class="kp-card"><b>平衡移动</b><p>增大反应物浓度 → 正向移动；升温 → 向吸热方向移动；加压 → 向气体分子数减少的方向移动。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>速率计算要换算<b>同一物质</b>再比较大小；用不同物质比速率，要除以化学计量数。</li>
+              <li>平衡时各组分浓度<b>不一定相等</b>，只是不再变化。</li>
+              <li>催化剂不影响平衡，只缩短到达平衡的时间。</li>
+            </ul>
+          </div>
+          <div class="quiz-slot" data-quiz="bx2-6-2"></div>
+        </article>
+
+        <!-- 7.1 甲烷与乙烯 -->
+        <article class="sec-block" id="sec-bx2-7-1">
+          <div class="sec-title"><span class="sec-id">7.1</span><h3>认识有机化合物 · 甲烷与乙烯</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>甲烷 CH<sub>4</sub></b><p>正四面体结构（键角 109°28′），饱和烃。光照下与 Cl<sub>2</sub> 发生<b>取代反应</b>（逐步生成 CH<sub>3</sub>Cl、CH<sub>2</sub>Cl<sub>2</sub>、CHCl<sub>3</sub>、CCl<sub>4</sub>），<b>不能</b>使溴水、KMnO<sub>4</sub> 褪色。</p></div>
+              <div class="kp-card"><b>乙烯 C<sub>2</sub>H<sub>4</sub></b><p>平面结构，含碳碳双键。<b>加成反应</b>：与溴水（褪色）、H<sub>2</sub>、HCl、H<sub>2</sub>O。<b>加聚反应</b>：生成聚乙烯。能使酸性 KMnO<sub>4</sub> 褪色（氧化）。</p></div>
+              <div class="kp-card"><b>烷烃通性</b><p>通式 C<sub>n</sub>H<sub>2n+2</sub>。随碳原子数增加：状态气→液→固，沸点升高，密度增大。均难溶于水。</p></div>
+              <div class="kp-card"><b>鉴别题眼</b><p>能使溴水褪色的：烯、炔（加成）；能使酸性 KMnO<sub>4</sub> 褪色的：烯、炔、苯的同系物（侧链氧化）；苯<b>不能</b>使两者褪色。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>甲烷与 Cl<sub>2</sub> 反应是<b>取代</b>（光照），不是加成；产物是混合物，不是纯净的 CH<sub>3</sub>Cl。</li>
+              <li>乙烯使溴水褪色是<b>加成</b>（化学变化），萃取是物理变化——题目要分清。</li>
+              <li>苯的结构中不含典型双键，<b>不能</b>使溴水、KMnO<sub>4</sub> 褪色（与乙烯区分）。</li>
+            </ul>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>甲烷像"<b>四平八稳的正四面体</b>"——四个氢原子均匀分布，谁也抢不到位置，所以不活泼。乙烯则在分子中间多了一根"双键弹簧"，这根弹簧容易被拉开，所以能加成、能聚合，是有机合成的"万金油"。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="bx2-7-1"></div>
+        </article>
+
+        <!-- 7.2 乙醇与乙酸 -->
+        <article class="sec-block" id="sec-bx2-7-2">
+          <div class="sec-title"><span class="sec-id">7.2</span><h3>乙醇与乙酸</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>乙醇 C<sub>2</sub>H<sub>5</sub>OH</b><p>官能团羟基 —OH。①与 Na 反应放 H<sub>2</sub>（2C<sub>2</sub>H<sub>5</sub>OH + 2Na → 2C<sub>2</sub>H<sub>5</sub>ONa + H<sub>2</sub>↑）；②催化氧化成乙醛（Cu/Ag 作催化剂）；③可燃。</p></div>
+              <div class="kp-card"><b>乙酸 CH<sub>3</sub>COOH</b><p>官能团羧基 —COOH。具有酸的通性（强于碳酸）：使石蕊变红、与活泼金属放 H<sub>2</sub>、与碳酸盐放 CO<sub>2</sub>。</p></div>
+              <div class="kp-card"><b>酯化反应</b><p>酸 + 醇 ⇌ 酯 + 水。<b>酸脱羟基、醇脱氢</b>。浓硫酸作催化剂+吸水剂；用饱和 Na<sub>2</sub>CO<sub>3</sub> 接收（吸收醇、中和酸、降低酯溶解度便于分层）。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>乙醇与 Na 反应比水与 Na 反应<b>平缓</b>（乙醇羟基的 H 不如水活泼）。</li>
+              <li>酯化反应是<b>可逆</b>的，浓硫酸的作用是催化剂+吸水剂（推动平衡正移）。</li>
+              <li>饱和 Na<sub>2</sub>CO<sub>3</sub> 溶液<b>不能用 NaOH</b> 代替（酯在强碱中水解）。</li>
+            </ul>
+          </div>
+          <div class="module module-story"><h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>酒为什么是"陈"的香</b><p>米酒里的乙醇，在微生物作用下慢慢氧化成乙醛，再氧化成乙酸，乙酸与乙醇反应生成乙酸乙酯——一种有果香的酯类。储存越久，酯类越多，酒香越浓。这就是"陈年老酒"的化学本质。</p></div>
+          </div>
+          <div class="quiz-slot" data-quiz="bx2-7-2"></div>
+        </article>
+
+        <!-- 7.3 基本营养物质 -->
+        <article class="sec-block" id="sec-bx2-7-3">
+          <div class="sec-title"><span class="sec-id">7.3</span><h3>基本营养物质 · 糖类 油脂 蛋白质</h3><span class="lvl lvl-basic">○ 了解</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>糖类</b><p>单糖（葡萄糖 C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>，还原性糖遇新制 Cu(OH)<sub>2</sub> 生成砖红色沉淀）；二糖（蔗糖、麦芽糖）；多糖（淀粉、纤维素，遇碘变蓝）。</p></div>
+              <div class="kp-card"><b>油脂</b><p>高级脂肪酸甘油酯。油（液态，不饱和）与脂肪（固态，饱和）。皂化反应：油脂在碱性条件下水解生成高级脂肪酸钠（肥皂）+ 甘油。</p></div>
+              <div class="kp-card"><b>蛋白质</b><p>氨基酸缩聚而成。盐析（可逆，轻金属盐）、变性（不可逆，加热、强酸强碱、重金属盐、酒精、紫外线）。颜色反应：含苯环的蛋白质遇浓硝酸变黄。</p></div>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>蛋白质像"<b>用氨基酸搭成的积木大厦</b>"——盐析是轻轻把积木拆下来（可复原），变性则是把大厦烧了（不可复原）。所以医用酒精消毒、高温煮碗，都是利用变性让病毒蛋白"解体"。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="bx2-7-3"></div>
+        </article>
+      </div>
+
+      <!-- ===== 选必1 化学反应原理 ===== -->
+      <div class="chapter-body" data-chapter-body="xb1">
+        <div class="chapter-banner">
+          <div><span class="cb-num">选择性必修1</span><h2>化学反应原理 · 高三核心模块</h2><p>热效应、速率平衡、离子平衡、电化学——高考原理大题主战场。</p></div>
+          <div class="cb-meta"><span class="lvl lvl-key">4 章 · 11 节</span><span class="lvl lvl-basic">视频已内嵌</span></div>
+        </div>
+
+        <!-- 1.1 反应热 -->
+        <article class="sec-block" id="sec-xb1-1-1">
+          <div class="sec-title"><span class="sec-id">1.1</span><h3>反应热与焓变</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>焓变 ΔH</b><p>恒压下的反应热。<b>放热 ΔH<0</b>（负），<b>吸热 ΔH>0</b>（正）。单位 kJ/mol。</p></div>
+              <div class="kp-card"><b>从键能看</b><p>ΔH = 反应物键能总和 − 生成物键能总和。断键吸热、成键放热。</p></div>
+              <div class="kp-card"><b>热化学方程式</b><p>要标状态（s/l/g/aq）、ΔH 符号数值单位、化学计量数可为分数。</p></div>
+              <div class="kp-card"><b>燃烧热 vs 中和热</b><p>燃烧热：1 mol 纯物质完全燃烧生成稳定氧化物；中和热：稀溶液中强酸强碱生成 1 mol H<sub>2</sub>O（57.3 kJ/mol）。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>比较 ΔH 大小时<b>带符号比</b>（−92 &lt; −57.3），不是比较绝对值。</li>
+              <li>可逆反应的 ΔH 是<b>完全反应</b>时的热效应，不是实际反应达到平衡时的。</li>
+              <li>中和热测定：弱酸弱碱中和放热&lt;57.3（因电离吸热）；浓硫酸稀释放热&gt;57.3。</li>
+            </ul>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>焓变像"<b>化学世界的收支账单</b>"：断键是花钱（吸热），成键是赚钱（放热）。反应结束时净赚就是放热（ΔH&lt;0），净亏就是吸热（ΔH&gt;0）。账单要写清商品状态（固液气），否则算错账。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="xb1-1-1"></div>
+        </article>
+
+        <!-- 1.2 盖斯定律 -->
+        <article class="sec-block" id="sec-xb1-1-2">
+          <div class="sec-title"><span class="sec-id">1.2</span><h3>盖斯定律及其应用</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>盖斯定律</b><p>反应热只与<b>始态和终态</b>有关，与路径无关。就像登山从山脚到山顶，不管走哪条路，高度差都一样。</p></div>
+              <div class="kp-card"><b>应用</b><p>已知几个热化学方程式，通过<b>加减、乘除、反向</b>组合出目标反应，对应 ΔH 也同样运算。</p></div>
+            </div>
+          </div>
+          <div class="module module-story"><h4><span class="m-ico">📖</span>化学小故事</h4>
+            <div class="story-box"><b>盖斯的登山实验</b><p>1840 年俄国化学家盖斯发现：不管用几步把反应物变成生成物，总热量都一样。这就像爬山——从山脚到山顶，走陡坡还是绕远路，垂直高度差不变。这条定律让化学家能"算"出无法直接测量的反应热（如 C 不完全燃烧成 CO）。</p></div>
+          </div>
+          <div class="quiz-slot" data-quiz="xb1-1-2"></div>
+        </article>
+
+        <!-- 2.1 化学反应速率 -->
+        <article class="sec-block" id="sec-xb1-2-1">
+          <div class="sec-title"><span class="sec-id">2.1</span><h3>化学反应速率</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>速率方程</b><p>v = Δc / Δt。同一反应不同物质速率比 = 化学计量数比。</p></div>
+              <div class="kp-card"><b>碰撞理论</b><p>有效碰撞 = 合适取向 + 足够能量（活化能）。升温增大活化分子百分数；加催化剂降低活化能。</p></div>
+              <div class="kp-card"><b>影响因素</b><p>浓度、温度、压强（气体）、催化剂、表面积。<b>升高温度，正逆速率都加快</b>，只是加快倍数不同。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>速率比要换算成<b>同一物质</b>再比较大小。</li>
+              <li>催化剂同等程度改变正逆速率，<b>不影响平衡</b>。</li>
+              <li>升温时不管吸热还是放热反应，速率都加快。</li>
+            </ul>
+          </div>
+          <div class="quiz-slot" data-quiz="xb1-2-1"></div>
+        </article>
+
+        <!-- 2.2 化学平衡 -->
+        <article class="sec-block" id="sec-xb1-2-2">
+          <div class="sec-title"><span class="sec-id">2.2</span><h3>化学平衡 · 平衡常数</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>平衡常数 K</b><p>只与<b>温度</b>有关。K = 生成物浓度幂之积 / 反应物浓度幂之积。K 越大正向越彻底。</p></div>
+              <div class="kp-card"><b>浓度商 Q</b><p>任意时刻用 Q 与 K 比较：Q&lt;K 正向，Q=K 平衡，Q&gt;K 逆向。</p></div>
+              <div class="kp-card"><b>勒夏特列原理</b><p>改变外界条件，平衡向<b>减弱</b>这种改变的方向移动。注意是"减弱"不是"抵消"。</p></div>
+              <div class="kp-card"><b>转化率 α</b><p>α = 已转化的某反应物 / 初始某反应物 × 100%。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>K 只随温度变，与浓度、压强、催化剂无关。</li>
+              <li>恒温恒容充入惰性气体，各组分浓度不变，<b>平衡不移动</b>；恒温恒压充入惰性气体相当于减压，平衡向气体分子数增多方向移动。</li>
+              <li>增大一种反应物浓度，自身转化率降低，其他反应物转化率升高。</li>
+            </ul>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>化学平衡像"<b>拥挤的地铁门</b>"：下车的人（逆反应）和上车的人（正反应）速率相等，门外的人数不再变。你用力挤（加压），门就向人少的方向开（向气体分子数减少方向移动）；你添人（加反应物），门就把人往里面吸（正向移动）。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="xb1-2-2"></div>
+        </article>
+
+        <!-- 2.3 电离平衡 -->
+        <article class="sec-block" id="sec-xb1-2-3">
+          <div class="sec-title"><span class="sec-id">2.3</span><h3>电离平衡 · 水的电离 · pH</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>强电解质 vs 弱电解质</b><p>强：完全电离（强酸、强碱、大部分盐）；弱：部分电离、可逆（弱酸、弱碱、水）。</p></div>
+              <div class="kp-card"><b>水的离子积 Kw</b><p>25℃ Kw = c(H<sup>+</sup>)·c(OH<sup>-</sup>) = 1×10<sup>-14</sup>。<b>升温 Kw 增大</b>（100℃ 约 1×10<sup>-12</sup>）。</p></div>
+              <div class="kp-card"><b>pH</b><p>pH = −lg c(H<sup>+</sup>)。25℃ 中性 pH=7，酸性 pH&lt;7，碱性 pH&gt;7。任何水溶液中都同时含 H<sup>+</sup> 和 OH<sup>-</sup>。</p></div>
+              <div class="kp-card"><b>弱酸稀释</b><p>弱酸稀释 10 倍，pH 增大不到 1（电离度增大，"越稀越电离"）。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>pH=7 的溶液<b>不一定</b>是中性（100℃ 中性 pH≈6）。</li>
+              <li>任何水溶液中都同时有 H<sup>+</sup> 和 OH<sup>-</sup>，只是相对多少。</li>
+              <li>pH 之和为 14 的强酸强碱等体积混合，恰好中和（c(H<sup>+</sup>)=c(OH<sup>-</sup>)）。</li>
+            </ul>
+          </div>
+          <div class="quiz-slot" data-quiz="xb1-2-3"></div>
+        </article>
+
+        <!-- 3.1 水解平衡 -->
+        <article class="sec-block" id="sec-xb1-3-1">
+          <div class="sec-title"><span class="sec-id">3.1</span><h3>盐类的水解</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>水解规律</b><p>"有弱才水解，越弱越水解，谁强显谁性"。强酸弱碱盐（NH<sub>4</sub>Cl）显酸性；强碱弱酸盐（CH<sub>3</sub>COONa）显碱性；强酸强碱盐（NaCl）不水解显中性。</p></div>
+              <div class="kp-card"><b>水解方程式</b><p>可逆、不标 ↓↑、多元弱酸根分步水解。如 CO<sub>3</sub><sup>2-</sup> + H<sub>2</sub>O ⇌ HCO<sub>3</sub><sup>-</sup> + OH<sup>-</sup>。</p></div>
+              <div class="kp-card"><b>影响因素</b><p>升温促进水解（水解吸热）；稀释促进水解；加酸抑制阳离子水解、加碱抑制阴离子水解。</p></div>
+              <div class="kp-card"><b>应用</b><p>明矾净水（Al<sup>3+</sup> 水解成 Al(OH)<sub>3</sub> 胶体）；热纯碱去油污（升温促水解碱性强）；配制 FeCl<sub>3</sub> 溶液加盐酸防水解。</p></div>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>盐类水解像"<b>抢水的游戏</b>"：弱酸根和弱碱离子都想从水里"抢"走 H<sup>+</sup> 或 OH<sup>-</sup>。弱酸根抢走 H<sup>+</sup>，剩下 OH<sup>-</sup>，溶液显碱性；弱碱离子抢走 OH<sup>-</sup>，剩下 H<sup>+</sup>，溶液显酸性。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="xb1-3-1"></div>
+        </article>
+
+        <!-- 3.2 沉淀溶解平衡 -->
+        <article class="sec-block" id="sec-xb1-3-2">
+          <div class="sec-title"><span class="sec-id">3.2</span><h3>沉淀溶解平衡 · Ksp</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>溶度积 Ksp</b><p>难溶电解质达溶解平衡时，离子浓度幂之积。只与温度有关。</p></div>
+              <div class="kp-card"><b>沉淀转化</b><p>Ksp 大的沉淀容易转化为 Ksp 小的沉淀。如 AgCl（白）→ AgI（黄）→ Ag<sub>2</sub>S（黑）。</p></div>
+              <div class="kp-card"><b>应用</b><p>除杂：调 pH 使杂质离子沉淀；水垢处理；溶洞形成（CaCO<sub>3</sub> 与 Ca(HCO<sub>3</sub>)<sub>2</sub> 转化）。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="xb1-3-2"></div>
+        </article>
+
+        <!-- 4.1 原电池 -->
+        <article class="sec-block" id="sec-xb1-4-1">
+          <div class="sec-title"><span class="sec-id">4.1</span><h3>原电池 · 化学电源</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>工作原理</b><p>化学能→电能。负极（较活泼）失电子被氧化，正极得电子被还原。<b>电子从负极经外电路流向正极</b>。</p></div>
+              <div class="kp-card"><b>离子移动</b><p>阳离子向正极移动、阴离子向负极移动（闭合回路）。</p></div>
+              <div class="kp-card"><b>常见电池</b><p>锌锰干电池、铅蓄电池（可充电）、锂电池、氢氧燃料电池（产物只有水，环保）。</p></div>
+              <div class="kp-card"><b>燃料电池</b><p>燃料在负极被氧化，O<sub>2</sub> 在正极被还原。碱性氢氧燃料电池：负极 2H<sub>2</sub> + 4OH<sup>-</sup> − 4e<sup>-</sup> = 4H<sub>2</sub>O；正极 O<sub>2</sub> + 2H<sub>2</sub>O + 4e<sup>-</sup> = 4OH<sup>-</sup>。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>电流方向与电子流向<b>相反</b>（电流从正极流出）。</li>
+              <li>负极反应不一定是金属本身——燃料电池中燃料在负极反应。</li>
+              <li>可充电电池：放电时是原电池，充电时是电解池（正接正、负接负）。</li>
+            </ul>
+          </div>
+          <div class="quiz-slot" data-quiz="xb1-4-1"></div>
+        </article>
+
+        <!-- 4.2 电解池 -->
+        <article class="sec-block" id="sec-xb1-4-2">
+          <div class="sec-title"><span class="sec-id">4.2</span><h3>电解池 · 金属腐蚀与防护</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>电解池原理</b><p>电能→化学能。<b>阳极</b>（接电源正极）失电子被氧化；<b>阴极</b>（接电源负极）得电子被还原。</p></div>
+              <div class="kp-card"><b>放电顺序</b><p>阳极（惰性电极）：S<sup>2-</sup> &gt; I<sup>-</sup> &gt; Br<sup>-</sup> &gt; Cl<sup>-</sup> &gt; OH<sup>-</sup> &gt; 含氧酸根；阴极：Ag<sup>+</sup> &gt; Fe<sup>3+</sup> &gt; Cu<sup>2+</sup> &gt; H<sup>+</sup> &gt; Fe<sup>2+</sup> &gt; Zn<sup>2+</sup>。</p></div>
+              <div class="kp-card"><b>氯碱工业</b><p>电解饱和食盐水：阳极 2Cl<sup>-</sup> − 2e<sup>-</sup> = Cl<sub>2</sub>↑；阴极 2H<sub>2</sub>O + 2e<sup>-</sup> = H<sub>2</sub>↑ + 2OH<sup>-</sup>。产物：NaOH、Cl<sub>2</sub>、H<sub>2</sub>。</p></div>
+              <div class="kp-card"><b>金属腐蚀</b><p>吸氧腐蚀（中性/弱酸性为主）：负极 Fe − 2e<sup>-</sup> = Fe<sup>2+</sup>；正极 O<sub>2</sub> + 2H<sub>2</sub>O + 4e<sup>-</sup> = 4OH<sup>-</sup>。防护：牺牲阳极法（挂锌块）、外加电流法。</p></div>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>电解池像"<b>电子的强制搬运工</b>"——电源强迫电子从阳极抽出、塞到阴极。阳极物质被迫"失电子"（被氧化），阴极物质被迫"得电子"（被还原）。这与原电池相反，是"倒着来"的。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="xb1-4-2"></div>
+        </article>
+      </div>
+
+      <!-- ===== 选必2 物质结构与性质 ===== -->
+      <div class="chapter-body" data-chapter-body="xb2">
+        <div class="chapter-banner">
+          <div><span class="cb-num">选择性必修2</span><h2>物质结构与性质 · 微观世界</h2><p>原子结构、分子空间构型、配合物、晶体结构——高考选做题（15 分大题）。</p></div>
+          <div class="cb-meta"><span class="lvl lvl-key">3 章 · 8 节</span><span class="lvl lvl-basic">视频已内嵌</span></div>
+        </div>
+
+        <!-- 1.1 原子结构 -->
+        <article class="sec-block" id="sec-xb2-1-1">
+          <div class="sec-title"><span class="sec-id">1.1</span><h3>原子结构 · 核外电子排布</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>能层与能级</b><p>能层（K/L/M/N）= 电子层；能级（s/p/d/f）。s 轨道球形（1 个），p 轨道哑铃形（3 个），d 轨道（5 个）。</p></div>
+              <div class="kp-card"><b>三个原理</b><p>能量最低原理（先排低能级）、泡利原理（每个轨道最多 2 个电子自旋相反）、洪特规则（等价轨道先分占、自旋平行）。</p></div>
+              <div class="kp-card"><b>电子排布式</b><p>如 Fe：1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>3d<sup>6</sup>4s<sup>2</sup>。注意 Cr（3d<sup>5</sup>4s<sup>1</sup>）、Cu（3d<sup>10</sup>4s<sup>1</sup>）的洪特规则特例。</p></div>
+              <div class="kp-card"><b>第一电离能</b><p>基态气态原子失去最外层一个电子的难易。同周期总体增大，但 <b>ⅡA &gt; ⅢA、ⅤA &gt; ⅥA</b> 反常（全满/半满稳定）。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>写电子排布式时，<b>先排 4s 再排 3d</b>（能量低先排），但写排布式按能层顺序写（3d 写在 4s 前）。</li>
+              <li>Cr、Cu 特例：3d<sup>5</sup>4s<sup>1</sup>、3d<sup>10</sup>4s<sup>1</sup>（半满、全满稳定）。</li>
+              <li>电负性：同周期左→右增大，同主族上→下减小；F 最大（4.0）。</li>
+            </ul>
+          </div>
+          <div class="quiz-slot" data-quiz="xb2-1-1"></div>
+        </article>
+
+        <!-- 1.2 元素性质递变 -->
+        <article class="sec-block" id="sec-xb2-1-2">
+          <div class="sec-title"><span class="sec-id">1.2</span><h3>原子结构与元素性质递变</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>电负性</b><p>原子吸引键合电子的能力。F 最大（4.0），Cs 最小。电负性差&gt;1.7 一般形成离子键，&lt;1.7 形成共价键。</p></div>
+              <div class="kp-card"><b>对角线规则</b><p>Li 与 Mg、Be 与 Al、B 与 Si 性质相似（周期表对角线位置）。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="xb2-1-2"></div>
+        </article>
+
+        <!-- 2.1 共价键 -->
+        <article class="sec-block" id="sec-xb2-2-1">
+          <div class="sec-title"><span class="sec-id">2.1</span><h3>分子结构 · 共价键与杂化</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>σ 键与 π 键</b><p>σ 键：头碰头重叠（轴对称，可旋转）；π 键：肩并肩重叠（镜面对称，不能旋转）。单键全是 σ，双键含 1σ+1π，三键含 1σ+2π。</p></div>
+              <div class="kp-card"><b>杂化轨道</b><p>sp 杂化（直线形，180°，如 CO<sub>2</sub>、C<sub>2</sub>H<sub>2</sub>）；sp<sup>2</sup>（平面三角，120°，如 BF<sub>3</sub>、乙烯）；sp<sup>3</sup>（四面体，109°28′，如 CH<sub>4</sub>、NH<sub>3</sub>、H<sub>2</sub>O）。</p></div>
+              <div class="kp-card"><b>VSEPR 模型</b><p>价层电子对 = σ 键数 + 孤电子对数。2 对直线、3 对平面三角、4 对四面体。孤对电子排斥力更大，压缩键角。</p></div>
+              <div class="kp-card"><b>分子极性</b><p>正负电荷中心重合为非极性（CO<sub>2</sub>、CH<sub>4</sub>、BF<sub>3</sub>），不重合为极性（H<sub>2</sub>O、NH<sub>3</sub>、HCl）。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>NH<sub>3</sub> 中心 N 是 sp<sup>3</sup> 杂化（含 1 对孤电子对），空间构型是<b>三角锥形</b>（不是平面三角）。</li>
+              <li>H<sub>2</sub>O 中心 O 是 sp<sup>3</sup> 杂化（含 2 对孤电子对），空间构型是<b>V 形</b>（键角 104.5°）。</li>
+              <li>含极性键的分子<b>不一定</b>是极性分子（如 CO<sub>2</sub> 含 C=O 极性键但非极性）。</li>
+            </ul>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>杂化像"<b>原子重新排座位</b>"：s 轨道和 p 轨道本来是不同形状的"椅子"，为了让成键更稳定，原子把它们混合重新分配成等价的"新椅子"（杂化轨道）。sp 是 2 把椅子排成直线，sp<sup>2</sup> 是 3 把摆成三角，sp<sup>3</sup> 是 4 把摆成四面体。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="xb2-2-1"></div>
+        </article>
+
+        <!-- 2.2 分子间作用力 -->
+        <article class="sec-block" id="sec-xb2-2-2">
+          <div class="sec-title"><span class="sec-id">2.2</span><h3>分子间作用力 · 氢键</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>范德华力</b><p>分子间普遍存在，弱（几~几十 kJ/mol）。组成结构相似时，相对分子质量越大，范德华力越大，熔沸点越高。</p></div>
+              <div class="kp-card"><b>氢键</b><p>一种特殊的分子间作用力（不是化学键）。X—H…Y（X、Y = F、O、N）。使熔沸点反常升高（H<sub>2</sub>O &gt; H<sub>2</sub>S、HF &gt; HCl、NH<sub>3</sub> &gt; PH<sub>3</sub>）。</p></div>
+              <div class="kp-card"><b>溶解性</b><p>"相似相溶"：极性分子易溶于极性溶剂（水），非极性分子易溶于非极性溶剂（CCl<sub>4</sub>）。能形成氢键溶解度大增（如 NH<sub>3</sub> 极易溶于水）。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="xb2-2-2"></div>
+        </article>
+
+        <!-- 3.1 晶体常识 -->
+        <article class="sec-block" id="sec-xb2-3-1">
+          <div class="sec-title"><span class="sec-id">3.1</span><h3>晶体常识 · 晶胞计算</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>晶体特征</b><p>自范性、各向异性、固定熔点。晶体 = 内部微粒在三维空间周期性有序排列。</p></div>
+              <div class="kp-card"><b>晶胞</b><p>晶体结构的基本单元（一般是平行六面体）。</p></div>
+              <div class="kp-card"><b>均摊法</b><p>顶点占 1/8、棱上占 1/4、面心占 1/2、体心占 1。如 NaCl 晶胞：Na<sup>+</sup>（体心 1 + 棱心 12×1/4 = 4）、Cl<sup>-</sup>（顶点 8×1/8 + 面心 6×1/2 = 4）。</p></div>
+              <div class="kp-card"><b>密度计算</b><p>ρ = (n·M) / (N<sub>A</sub>·a<sup>3</sup>)，a 为晶胞边长（cm）。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="xb2-3-1"></div>
+        </article>
+
+        <!-- 3.2 分子晶体与原子晶体 -->
+        <article class="sec-block" id="sec-xb2-3-2">
+          <div class="sec-title"><span class="sec-id">3.2</span><h3>分子晶体与原子晶体</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>分子晶体</b><p>分子间靠范德华力（或氢键）结合。熔沸点低、硬度小。代表：干冰（CO<sub>2</sub>）、冰、I<sub>2</sub>、大部分有机物。</p></div>
+              <div class="kp-card"><b>原子晶体</b><p>原子间以共价键结合成空间网状。熔沸点极高、硬度大。代表：金刚石、晶体硅、SiO<sub>2</sub>、SiC。</p></div>
+              <div class="kp-card"><b>熔沸点比较</b><p>一般：原子晶体 &gt; 离子晶体 &gt; 分子晶体。金属晶体差别大（W 最高，Hg 液态）。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>干冰是<b>分子晶体</b>（不是原子晶体），熔化破坏的是分子间力不是共价键。</li>
+              <li>SiO<sub>2</sub> 是<b>原子晶体</b>（不存在独立分子），化学式 SiO<sub>2</sub> 只表示原子个数比。</li>
+            </ul>
+          </div>
+          <div class="quiz-slot" data-quiz="xb2-3-2"></div>
+        </article>
+
+        <!-- 3.3 离子晶体与金属晶体 -->
+        <article class="sec-block" id="sec-xb2-3-3">
+          <div class="sec-title"><span class="sec-id">3.3</span><h3>离子晶体与金属晶体</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>离子晶体</b><p>阴、阳离子靠离子键结合。熔沸点较高、硬而脆、熔融或水溶液导电。代表：NaCl、CsCl、MgO、CaF<sub>2</sub>。</p></div>
+              <div class="kp-card"><b>晶格能</b><p>气态离子形成 1 mol 离子晶体释放的能量。晶格能越大，离子晶体越稳定、熔沸点越高、硬度越大。</p></div>
+              <div class="kp-card"><b>金属晶体</b><p>金属阳离子与"自由电子"之间的金属键结合。导电、导热、延展性。熔沸点差别大（W 3410℃，Hg 液态）。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="xb2-3-3"></div>
+        </article>
+      </div>
+
+      <!-- ===== 选必3 有机化学基础 ===== -->
+      <div class="chapter-body" data-chapter-body="xb3">
+        <div class="chapter-banner">
+          <div><span class="cb-num">选择性必修3</span><h2>有机化学基础 · 高考有机大题</h2><p>官能团化学、有机合成路线、反应类型——高考选做题（15 分）。</p></div>
+          <div class="cb-meta"><span class="lvl lvl-key">4 章 · 10 节</span><span class="lvl lvl-basic">视频已内嵌</span></div>
+        </div>
+
+        <!-- 1.1 有机物分类与官能团 -->
+        <article class="sec-block" id="sec-xb3-1-1">
+          <div class="sec-title"><span class="sec-id">1.1</span><h3>有机物分类与官能团</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>常见官能团</b><p>碳碳双键 C=C、碳碳三键 C≡C、卤原子 —X、羟基 —OH（醇/酚）、醛基 —CHO、羧基 —COOH、酯基 —COO—、醚键 —O—、酮羰基 —CO—、氨基 —NH<sub>2</sub>、硝基 —NO<sub>2</sub>。</p></div>
+              <div class="kp-card"><b>按碳骨架分</b><p>链状化合物（烷烯炔）、环状化合物（脂环、芳香）。</p></div>
+              <div class="kp-card"><b>同系物</b><p>结构相似、分子组成相差 n 个 CH<sub>2</sub>。同系物化学性质相似。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>羟基连在<b>苯环上</b>是酚（C<sub>6</sub>H<sub>5</sub>OH），连在<b>链烃基</b>上是醇（C<sub>2</sub>H<sub>5</sub>OH）。两者性质差别大。</li>
+              <li>含苯环的化合物<b>不一定</b>是芳香烃（如苯酚含氧，是芳香族化合物但不是烃）。</li>
+            </ul>
+          </div>
+          <div class="quiz-slot" data-quiz="xb3-1-1"></div>
+        </article>
+
+        <!-- 1.2 同分异构体 -->
+        <article class="sec-block" id="sec-xb3-1-2">
+          <div class="sec-title"><span class="sec-id">1.2</span><h3>同分异构体的书写</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>种类</b><p>碳链异构（正丁烷/异丁烷）、位置异构（1-丙醇/2-丙醇）、官能团异构（醇/醚、醛/酮、羧酸/酯）、顺反异构（烯烃）。</p></div>
+              <div class="kp-card"><b>书写步骤</b><p>①先写碳链；②再移官能团位置；③最后换官能团种类。注意对称性、避免重复。</p></div>
+              <div class="kp-card"><b>计数题眼</b><p>限定条件（如含苯环、能发生银镜反应、水解产物含…），按条件逐一列举。</p></div>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>同分异构体像"<b>同样的乐高积木摆出不同造型</b>"——碳原子数和种类完全一样，但连接方式变了，物质性质也完全不同。比如乙醇（能喝）和二甲醚（是气体麻醉剂），分子式都是 C<sub>2</sub>H<sub>6</sub>O，但一个是醇一个是醚，天差地别。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="xb3-1-2"></div>
+        </article>
+
+        <!-- 2.1 烷烃烯烃炔烃 -->
+        <article class="sec-block" id="sec-xb3-2-1">
+          <div class="sec-title"><span class="sec-id">2.1</span><h3>烷烃 · 烯烃 · 炔烃</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>烷烃 C<sub>n</sub>H<sub>2n+2</sub></b><p>饱和链烃。取代反应（光照卤代）、氧化（燃烧）、热裂解。性质稳定。</p></div>
+              <div class="kp-card"><b>烯烃 C<sub>n</sub>H<sub>2n</sub></b><p>含 C=C。加成（溴水、H<sub>2</sub>、HX、H<sub>2</sub>O）、加聚（生成高分子）、氧化（酸性 KMnO<sub>4</sub> 褪色）。</p></div>
+              <div class="kp-card"><b>炔烃 C<sub>n</sub>H<sub>2n-2</sub></b><p>含 C≡C。代表乙炔：加成（分步）、氧化。实验室制乙炔：CaC<sub>2</sub> + 水。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="xb3-2-1"></div>
+        </article>
+
+        <!-- 2.2 苯 -->
+        <article class="sec-block" id="sec-xb3-2-2">
+          <div class="sec-title"><span class="sec-id">2.2</span><h3>苯及其同系物</h3><span class="lvl lvl-imp">★ 重要</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>苯 C<sub>6</sub>H<sub>6</sub></b><p>平面正六边形（键角 120°），含大 π 键。<b>不能</b>使溴水、KMnO<sub>4</sub> 褪色。取代反应：卤代（FeBr<sub>3</sub> 催化）、硝化（浓硫酸+浓硝酸 50~60℃）、磺化。</p></div>
+              <div class="kp-card"><b>苯的同系物</b><p>通式 C<sub>n</sub>H<sub>2n-6</sub>（n≥7）。侧链受苯环影响，<b>能使酸性 KMnO<sub>4</sub> 褪色</b>（侧链被氧化成羧基），但仍不使溴水褪色。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>苯使溴水层褪色是<b>萃取</b>（物理变化），不是加成！</li>
+              <li>苯的同系物使 KMnO<sub>4</sub> 褪色是<b>氧化侧链</b>，不是苯环被氧化。</li>
+            </ul>
+          </div>
+          <div class="quiz-slot" data-quiz="xb3-2-2"></div>
+        </article>
+
+        <!-- 2.3 卤代烃 -->
+        <article class="sec-block" id="sec-xb3-2-3">
+          <div class="sec-title"><span class="sec-id">2.3</span><h3>卤代烃</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>水解反应（取代）</b><p>条件：NaOH 水溶液、加热。R—X + NaOH —H<sub>2</sub>O→ R—OH + NaX。生成醇。</p></div>
+              <div class="kp-card"><b>消去反应</b><p>条件：NaOH 醇溶液、加热。从相邻两个碳上消去 HX，生成双键。<b>注意</b>：与卤原子相连碳的邻位碳上必须有 H。</p></div>
+              <div class="kp-card"><b>卤原子检验</b><p>先加 NaOH 水溶液加热水解，<b>再加稀硝酸酸化</b>（中和 NaOH），最后加 AgNO<sub>3</sub>：AgCl 白、AgBr 浅黄、AgI 黄。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>检验卤原子前<b>必须先加稀硝酸酸化</b>，否则 NaOH 与 AgNO<sub>3</sub> 生成 AgOH（→Ag<sub>2</sub>O 棕褐）干扰。</li>
+              <li>消去反应的邻位碳无 H 时<b>不能</b>消去（如 CH<sub>3</sub>X、(CH<sub>3</sub>)<sub>3</sub>C—CH<sub>2</sub>X）。</li>
+            </ul>
+          </div>
+          <div class="quiz-slot" data-quiz="xb3-2-3"></div>
+        </article>
+
+        <!-- 2.4 醇与酚 -->
+        <article class="sec-block" id="sec-xb3-2-4">
+          <div class="sec-title"><span class="sec-id">2.4</span><h3>醇与酚</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>乙醇</b><p>①与 Na 放 H<sub>2</sub>；②催化氧化成乙醛（Cu/Ag，加热）；③消去成乙烯（浓硫酸 170℃）；④酯化（浓硫酸催化）。</p></div>
+              <div class="kp-card"><b>醇氧化规律</b><p>—CH<sub>2</sub>OH → 醛 → 羧酸；&gt;CHOH → 酮；季碳上的醇（三个烷基）<b>不能</b>催化氧化。</p></div>
+              <div class="kp-card"><b>苯酚</b><p>弱酸性（比碳酸弱，不能使指示剂变色）；与浓溴水生成三溴苯酚白色沉淀（检验酚）；遇 FeCl<sub>3</sub> 显紫色（检验酚）。</p></div>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>乙醇像"<b>多面手</b>"——能跟钠反应放出氢气（羟基活泼）、能被氧化成乙醛再变成乙酸（酒香变醋）、能脱水成乙烯（170℃）或乙醚（140℃）。温度不同，产物完全不同，这是有机化学的"温度魔法"。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="xb3-2-4"></div>
+        </article>
+
+        <!-- 2.5 醛羧酸酯 -->
+        <article class="sec-block" id="sec-xb3-2-5">
+          <div class="sec-title"><span class="sec-id">2.5</span><h3>醛 · 羧酸 · 酯</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>乙醛</b><p>①加成（加氢还原成乙醇）；②氧化成乙酸；③<b>银镜反应</b>（银氨溶液水浴加热）；④与新制 Cu(OH)<sub>2</sub> 加热生成砖红色 Cu<sub>2</sub>O。后两者是醛基的检验。</p></div>
+              <div class="kp-card"><b>乙酸</b><p>弱酸（强于碳酸）：使石蕊变红、与 Na<sub>2</sub>CO<sub>3</sub> 放 CO<sub>2</sub>。酯化反应（浓硫酸催化、可逆）。</p></div>
+              <div class="kp-card"><b>酯</b><p>有香味。水解：酸性条件可逆；碱性条件<b>完全水解</b>（皂化反应）。</p></div>
+            </div>
+          </div>
+          <div class="module module-warn"><h4><span class="m-ico">⚠</span>易错点</h4>
+            <ul class="mistake-list">
+              <li>银镜反应必须<b>水浴加热</b>（不能直接加热）；新制 Cu(OH)<sub>2</sub> 要<b>加热煮沸</b>。</li>
+              <li>甲醛 HCHO 相当于<b>两个醛基</b>（结构特殊），银镜反应消耗量是普通醛的 2 倍。</li>
+            </ul>
+          </div>
+          <div class="quiz-slot" data-quiz="xb3-2-5"></div>
+        </article>
+
+        <!-- 3.1 有机合成 -->
+        <article class="sec-block" id="sec-xb3-3-1">
+          <div class="sec-title"><span class="sec-id">3.1</span><h3>有机合成与推断</h3><span class="lvl lvl-key">★★ 核心重点</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>碳链增长</b><p>酯化反应、醛酮加成、卤代烃与氰化钠取代。</p></div>
+              <div class="kp-card"><b>碳链缩短</b><p>烃的裂化、烯烃臭氧分解、羧酸盐脱羧。</p></div>
+              <div class="kp-card"><b>官能团引入</b><p>引入—OH：烯烃加水、醛酮加氢、卤代烃水解；引入—X：烷烃卤代、烯烃加成；引入 C=C：醇消去、卤代烃消去。</p></div>
+              <div class="kp-card"><b>推断题眼</b><p>反应条件（NaOH 醇溶液→消去；NaOH 水溶液→水解；浓硫酸 170℃→醇消去；银氨溶液→醛）。</p></div>
+            </div>
+          </div>
+          <div class="module module-metaphor"><h4><span class="m-ico">🎯</span>生活化比喻</h4>
+            <p>有机合成像"<b>用积木盖房子</b>"——每一步反应都是一次"改造"：换官能团、加碳链、消碳链。推断题则是"逆向工程"——给你一栋成品房子（产物），让你反推它用了哪些积木和拼装顺序（合成路线）。</p>
+          </div>
+          <div class="quiz-slot" data-quiz="xb3-3-1"></div>
+        </article>
+
+        <!-- 4.1 糖类油脂蛋白质 -->
+        <article class="sec-block" id="sec-xb3-4-1">
+          <div class="sec-title"><span class="sec-id">4.1</span><h3>糖类 · 油脂 · 蛋白质</h3><span class="lvl lvl-basic">○ 了解</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>葡萄糖</b><p>含醛基（还原性糖）：银镜反应、与新制 Cu(OH)<sub>2</sub> 反应。发酵生成乙醇。</p></div>
+              <div class="kp-card"><b>淀粉与纤维素</b><p>均为多糖 (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>，<b>不是同分异构体</b>（n 不同）。淀粉遇碘变蓝。</p></div>
+              <div class="kp-card"><b>氨基酸与蛋白质</b><p>氨基酸含 —NH<sub>2</sub> 和 —COOH，两性。蛋白质：盐析（可逆）、变性（不可逆）、颜色反应（黄蛋白反应）。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="xb3-4-1"></div>
+        </article>
+
+        <!-- 4.2 高分子化合物 -->
+        <article class="sec-block" id="sec-xb3-4-2">
+          <div class="sec-title"><span class="sec-id">4.2</span><h3>合成高分子化合物</h3><span class="lvl lvl-basic">○ 了解</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>核心知识点</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>加聚反应</b><p>双键打开彼此连接（无小分子生成）。如乙烯→聚乙烯、氯乙烯→聚氯乙烯。单体：把链节双键还原。</p></div>
+              <div class="kp-card"><b>缩聚反应</b><p>单体间脱去小分子（H<sub>2</sub>O、HX）成高分子。如聚酯（PET）、聚酰胺（尼龙）。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="xb3-4-2"></div>
+        </article>
+      </div>
+
+      <!-- ===== 高考复习 ===== -->
+      <div class="chapter-body" data-chapter-body="gk">
+        <div class="chapter-banner">
+          <div><span class="cb-num">🎯 高考复习</span><h2>高考真题分类汇编 · 冲刺模块</h2><p>精选近 3 年全国卷/新高考真题，按六大题型分类突破。</p></div>
+          <div class="cb-meta"><span class="lvl lvl-key">6 大题型</span><span class="lvl lvl-basic">真题题库持续更新</span></div>
+        </div>
+
+        <!-- G1 STSE -->
+        <article class="sec-block" id="sec-gk-stse">
+          <div class="sec-title"><span class="sec-id">G1</span><h3>化学与 STSE · 传统文化 · 真题</h3><span class="lvl lvl-imp">★ 高频必考</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>考点提示</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>考题位置</b><p>全国卷第 1 题，新高考第 1~2 题。考查化学与生活、环保、科技、传统文化。</p></div>
+              <div class="kp-card"><b>传统文化</b><p>《本草纲目》《天工开物》中的化学知识——火药、造纸、酿酒、陶瓷、冶炼。</p></div>
+              <div class="kp-card"><b>高频热点</b><p>碳中和、新能源、芯片材料、疫苗、航天材料、环境保护。</p></div>
+              <div class="kp-card"><b>易错陷阱</b><p>"绿色化学"≠绿色；"分子间作用力"≠共价键；"煤的干馏"≠蒸馏。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="gk-stse"></div>
+        </article>
+
+        <!-- G2 实验 -->
+        <article class="sec-block" id="sec-gk-exp">
+          <div class="sec-title"><span class="sec-id">G2</span><h3>化学实验综合 · 真题</h3><span class="lvl lvl-key">★★ 大题必考</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>考点提示</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>常考题型</b><p>物质制备实验、性质验证实验、定量测定实验、分离提纯实验。</p></div>
+              <div class="kp-card"><b>基本操作</b><p>气密性检查、洗涤沉淀（冰水/乙醇）、蒸馏、萃取、重结晶、滴定。</p></div>
+              <div class="kp-card"><b>装置题眼</b><p>尾气处理（防倒吸）、安全瓶、无水 CaCl<sub>2</sub> 干燥管、冰水浴冷却。</p></div>
+              <div class="kp-card"><b>误差分析</b><p>未洗涤导致产率偏高；未冷却就读数导致体积偏大；终点判断滞后。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="gk-exp"></div>
+        </article>
+
+        <!-- G3 原理 -->
+        <article class="sec-block" id="sec-gk-principle">
+          <div class="sec-title"><span class="sec-id">G3</span><h3>反应原理综合 · 真题</h3><span class="lvl lvl-key">★★ 大题必考</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>考点提示</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>常考组合</b><p>热化学方程式书写 + 盖斯定律 + 平衡常数 K 计算 + 转化率 + 电化学。</p></div>
+              <div class="kp-card"><b>K 计算</b><p>用三段式（起始/转化/平衡）求浓度，代入 K 表达式。注意固体和纯液体不写入。</p></div>
+              <div class="kp-card"><b>图像题</b><p>看横纵坐标、起点拐点、斜率；"先拐先平温度高"；多变量用"定一议二"。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="gk-principle"></div>
+        </article>
+
+        <!-- G4 无机化工 -->
+        <article class="sec-block" id="sec-gk-inorganic">
+          <div class="sec-title"><span class="sec-id">G4</span><h3>无机化工流程 · 真题</h3><span class="lvl lvl-key">★★ 大题必考</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>考点提示</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>流程套路</b><p>原料 → 粉碎/灼烧 → 酸浸/碱浸 → 调 pH 除杂 → 氧化还原 → 结晶 → 产品。</p></div>
+              <div class="kp-card"><b>调 pH 题眼</b><p>使杂质离子沉淀（如 Fe<sup>3+</sup> 在 pH≈3 沉淀完全），目标离子仍留在溶液。</p></div>
+              <div class="kp-card"><b>洗涤题眼</b><p>冰水（减少溶解损失）、乙醇（易干、减少溶解）。检验洗净：取最后洗涤液检验特征离子。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="gk-inorganic"></div>
+        </article>
+
+        <!-- G5 结构 -->
+        <article class="sec-block" id="sec-gk-structure">
+          <div class="sec-title"><span class="sec-id">G5</span><h3>物质结构与性质 · 真题（选做）</h3><span class="lvl lvl-key">★★ 选做大题</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>考点提示</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>常考点</b><p>电子排布式、电负性/电离能比较、杂化类型、空间构型、氢键、晶胞计算。</p></div>
+              <div class="kp-card"><b>晶胞计算</b><p>均摊法求微粒数；密度 ρ = nM/(N<sub>A</sub>·a<sup>3</sup>)；配位数（NaCl=6、CsCl=8、ZnS=4）。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="gk-structure"></div>
+        </article>
+
+        <!-- G6 有机 -->
+        <article class="sec-block" id="sec-gk-organic">
+          <div class="sec-title"><span class="sec-id">G6</span><h3>有机化学基础 · 真题（选做）</h3><span class="lvl lvl-key">★★ 选做大题</span></div>
+          <div class="module"><h4><span class="m-ico">◈</span>考点提示</h4>
+            <div class="kp-grid">
+              <div class="kp-card"><b>常考题型</b><p>有机合成路线、反应类型判断、方程式书写、同分异构体计数、设计合成路线。</p></div>
+              <div class="kp-card"><b>突破口</b><p>分子式→不饱和度→官能团→碳骨架；反应条件推反应类型。</p></div>
+              <div class="kp-card"><b>同分异构计数</b><p>限定条件（含苯环、能银镜、能水解），按位置逐一列举，避免重复。</p></div>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz="gk-organic"></div>
+        </article>
+      </div>
     </section>
 
     <!-- ---------- 页面：专题突破 ---------- -->
@@ -1016,10 +1952,12 @@ body.dark .mini-table th{color:var(--ink)}
       <div class="page-head"><div><h1>习题测评</h1><p class="sub">按章做题 · 即时判分 · 错题自动进错题本</p></div>
         <div class="quiz-filter" id="quizFilter">
           <button class="qf-btn active" data-qfilter="all">全部</button>
-          <button class="qf-btn" data-qfilter="1-">第一章</button>
-          <button class="qf-btn" data-qfilter="2-">第二章</button>
-          <button class="qf-btn" data-qfilter="3-">第三章</button>
-          <button class="qf-btn" data-qfilter="4-">第四章</button>
+          <button class="qf-btn" data-qfilter="1-">必修一</button>
+          <button class="qf-btn" data-qfilter="bx2-">必修二</button>
+          <button class="qf-btn" data-qfilter="xb1-">选必1·原理</button>
+          <button class="qf-btn" data-qfilter="xb2-">选必2·结构</button>
+          <button class="qf-btn" data-qfilter="xb3-">选必3·有机</button>
+          <button class="qf-btn" data-qfilter="gk-">高考复习</button>
           <button class="qf-btn" data-qfilter="t-">专题</button>
         </div>
       </div>
@@ -1058,10 +1996,96 @@ body.dark .mini-table th{color:var(--ink)}
       </div>
     </section>
 
-    <!-- ---------- 页面：游戏闯关（占位，下一步实现） ---------- -->
+    <!-- ---------- 页面：游戏闯关（RPG 冒险·化学大陆） ---------- -->
     <section class="page" id="page-game">
-      <div class="page-head"><div><h1>🎮 化学跑酷 · 答题闯关</h1><p class="sub">奔跑躲障碍 · 答题换道具 · 9 关逐章解锁</p></div></div>
-      <div class="notice-card small"><div class="notice-icon">🚧</div><div><b>关卡地图搭建中</b><p style="margin:6px 0 0;color:var(--ink-2)">规划中的玩法：小化学家在"分子反应长廊"跑酷，每个答题节点暂停出题——答对得护盾/磁铁/加速道具，答错扣血。共 9 关对应 9 节新课，累计经验升级解锁皮肤。题库直接复用"习题测评"的题。下一个版本交付。</p></div></div>
+      <div class="page-head"><div><h1>🎮 化学大陆 · RPG 冒险</h1><p class="sub">答化学题发动攻击 · 打怪兽赚金币 · 9 大区域逐章解锁</p></div></div>
+
+      <!-- 顶部状态条 -->
+      <div class="rpg-topbar">
+        <span>🧑‍🔬 Lv.<b id="rpg-lv">1</b></span>
+        <span>❤️ <b id="rpg-hp">100</b>/<b id="rpg-hpmax">100</b></span>
+        <span>⚔️ <b id="rpg-atk">15</b></span>
+        <span>🛡️ <b id="rpg-def">5</b></span>
+        <span>🪙 <b id="rpg-gold">0</b></span>
+        <span>🧪 EXP <b id="rpg-exp">0</b>/<b id="rpg-expnext">50</b></span>
+        <span>🧃 药水×<b id="rpg-potion">2</b></span>
+      </div>
+
+      <!-- 主菜单 -->
+      <div class="rpg-menu" id="rpg-menu">
+        <div class="rpg-title">⚗️ 化学大陆</div>
+        <p class="rpg-sub">元素失衡，怪兽横行。年轻的化学家，拿起试管之剑出发吧！</p>
+        <div class="rpg-btns">
+          <button class="rpg-btn primary" id="btn-rpg-map">🗺️ 出发冒险</button>
+          <button class="rpg-btn" id="btn-rpg-shop">🏪 商店</button>
+          <button class="rpg-btn" id="btn-rpg-status">📊 我的状态</button>
+        </div>
+      </div>
+
+      <!-- 大地图 -->
+      <div class="rpg-screen hidden" id="rpg-map">
+        <h3>🗺️ 世界地图</h3>
+        <div class="rpg-map-grid" id="rpg-map-grid"></div>
+        <button class="rpg-back" data-back="rpg-menu">← 回主菜单</button>
+      </div>
+
+      <!-- 区域内行动 -->
+      <div class="rpg-screen hidden" id="rpg-region">
+        <h3 id="rpg-region-name">📍 区域</h3>
+        <div class="rpg-region-actions">
+          <button class="rpg-btn" id="btn-rpg-explore">🚶 野外探索（遇怪）</button>
+          <button class="rpg-btn" id="btn-rpg-boss">👹 挑战区域 BOSS</button>
+          <button class="rpg-btn" id="btn-rpg-heal">🧃 喝药水（+30HP）</button>
+        </div>
+        <p id="rpg-region-log" class="rpg-log"></p>
+        <button class="rpg-back" data-back="rpg-map">← 返回地图</button>
+      </div>
+
+      <!-- 商店 -->
+      <div class="rpg-screen hidden" id="rpg-shop">
+        <h3>🏪 实验室商店</h3>
+        <div class="rpg-shop-grid" id="rpg-shop-grid"></div>
+        <button class="rpg-back" data-back="rpg-menu">← 回主菜单</button>
+      </div>
+
+      <!-- 状态 -->
+      <div class="rpg-screen hidden" id="rpg-status">
+        <h3>📊 我的状态</h3>
+        <div class="rpg-status-box" id="rpg-status-box"></div>
+        <button class="rpg-back" data-back="rpg-menu">← 回主菜单</button>
+      </div>
+
+      <!-- 战斗界面 -->
+      <div class="rpg-screen hidden" id="rpg-battle">
+        <div class="rpg-arena">
+          <div class="rpg-enemy">
+            <div class="rpg-enemy-sprite" id="rpg-enemy-sprite">👾</div>
+            <div class="rpg-enemy-name" id="rpg-enemy-name">怪兽</div>
+            <div class="rpg-hpbar"><div class="rpg-hpbar-fill enemy" id="rpg-enemy-hpbar"></div></div>
+            <div class="rpg-enemy-hp" id="rpg-enemy-hp">100/100</div>
+          </div>
+          <div class="rpg-vs">⚔️</div>
+          <div class="rpg-hero">
+            <div class="rpg-enemy-sprite" id="rpg-hero-sprite">🧑‍🔬</div>
+            <div class="rpg-hpbar"><div class="rpg-hpbar-fill hero" id="rpg-hero-hpbar"></div></div>
+          </div>
+        </div>
+        <p class="rpg-battle-log" id="rpg-battle-log">战斗开始！</p>
+        <div class="rpg-battle-actions">
+          <button class="rpg-btn primary" id="btn-rpg-attack">🗡️ 攻击（答题）</button>
+          <button class="rpg-btn" id="btn-rpg-item">🧃 药水</button>
+          <button class="rpg-btn" id="btn-rpg-flee">🏃 逃跑</button>
+        </div>
+      </div>
+
+      <!-- 答题弹窗（攻击时弹出） -->
+      <div class="rpg-modal hidden" id="rpg-question">
+        <div class="rpg-modal-box">
+          <h3>📝 发动攻击！回答化学题</h3>
+          <p id="rpg-q-text"></p>
+          <div id="rpg-q-options" class="rpg-q-options"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ---------- 页面：留言互助板（Giscus 真实多用户） ---------- -->
@@ -1221,6 +2245,367 @@ window.CHEM_QUESTIONS = {
     {q:'从溶液中获得晶体的一般操作顺序是（　）',opts:['A. 蒸发浓缩 → 冷却结晶 → 过滤','B. 过滤 → 蒸发 → 灼烧','C. 冷却 → 加热 → 过滤','D. 直接蒸干溶液'],ans:0,exp:'先蒸发浓缩至接近饱和，再冷却结晶让晶体析出，最后过滤分离。直接蒸干易使晶体分解或失去结晶水。',tag:'推断断链',src:'专题三 实验流程'},
     {q:'过滤后对沉淀进行洗涤，正确的操作是（　）',opts:['A. 向漏斗中加大量水搅拌','B. 沿玻璃棒加蒸馏水至浸没沉淀，待流尽后重复 2~3 次','C. 用热水一次性冲洗','D. 把沉淀取出在水中浸泡'],ans:1,exp:'洗涤沉淀：沿玻璃棒向漏斗中加蒸馏水至刚好浸没沉淀，待水自然流尽后重复 2~3 次。不能搅拌（会弄破滤纸），少量多次效果更好。',tag:'用语错',src:'专题三 实验流程'},
     {q:'流程题中"灼烧"固体样品的主要目的通常是（　）',opts:['A. 除去有机物或使物质分解转化','B. 增加固体质量','C. 使固体溶解','D. 降低物质纯度'],ans:0,exp:'灼烧常用于除去可燃性杂质、使难溶物分解转化为目标产物（如 CaCO₃ 灼烧成 CaO）。要在坩埚中进行，注意高温安全。',tag:'推断断链',src:'专题三 实验流程'}
+  ],
+  'bx2-5-1': [
+    {q:'SO₂能使品红溶液褪色，将褪色后的溶液加热，观察到的现象及结论正确的是',opts:['A. 恢复红色，说明SO₂的漂白具有可逆性','B. 仍为无色，说明SO₂的漂白不可逆','C. 变为蓝色，说明SO₂被氧化成了硫酸','D. 出现白色沉淀，说明生成了H₂SO₃'],ans:0,exp:'SO₂与品红<b>化合</b>生成不稳定的无色物质，加热时该物质分解，品红重新显红色，所以SO₂的漂白是<b>可逆</b>的化合漂白。B忽略了无色物质受热易分解这一关键事实；C中SO₂被氧化为硫酸需要氧化剂参与，与加热无关；D中SO₂与水生成H₂SO₃是溶解反应，不会出现沉淀。',tag:'概念错',src:'5.1 硫及其化合物'},
+    {q:'铜片与浓硫酸共热，对浓硫酸所起作用的判断正确的是',opts:['A. 只表现酸性','B. 只表现强氧化性','C. 既表现酸性又表现强氧化性','D. 表现吸水性和脱水性'],ans:2,exp:'反应为Cu+2H₂SO₄(浓)<b>—△→</b>CuSO₄+SO₂↑+2H₂O。生成CuSO₄（盐和水）体现<b>酸性</b>，硫元素由+6价降到+4价体现<b>强氧化性</b>。A、B都只说对一半；D中吸水性指吸收现成的水分子、脱水性指按H∶O=2∶1脱去有机物中的H和O，本反应两者均不涉及。',tag:'推断断链',src:'5.1 硫及其化合物'},
+    {q:'检验溶液中是否含有SO₄²⁻时，正确的操作是',opts:['A. 先加稀硝酸酸化，再加BaCl₂溶液','B. 先加稀盐酸酸化，再加BaCl₂溶液','C. 直接加BaCl₂溶液，有白色沉淀即证明有SO₄²⁻','D. 先加BaCl₂溶液，再加稀硝酸，沉淀不溶解即证明有SO₄²⁻'],ans:1,exp:'盐酸的作用是排除干扰：CO₃²⁻、SO₃²⁻被H⁺转化为气体逸出，Ag⁺生成AgCl，且不引入SO₄²⁻。A中硝酸会把SO₃²⁻<b>氧化</b>为SO₄²⁻，造成误判；C中CO₃²⁻、SO₃²⁻、Ag⁺都能产生白色沉淀；D中后加硝酸会把BaSO₃氧化为BaSO₄，同样无法排除SO₃²⁻。',tag:'用语错',src:'5.1 硫及其化合物'},
+    {q:'下列现象主要体现浓硫酸吸水性的是',opts:['A. 蔗糖中加入浓硫酸，变黑并膨胀','B. 蓝色胆矾晶体中加入浓硫酸，变为白色','C. 铜片加入浓硫酸并加热，溶液变蓝','D. 湿润的蓝色石蕊试纸遇浓硫酸变红'],ans:1,exp:'吸水性指吸收<b>现成的水分子</b>，如结晶水、空气中的水，胆矾失去结晶水变白正是吸水。A是脱水性（把蔗糖中的H、O按2∶1脱去）并伴随强氧化性；C体现酸性与强氧化性；D中试纸变红是酸性所致，试纸炭化才是脱水性。',tag:'概念错',src:'5.1 硫及其化合物'},
+    {q:'硫在氧气中燃烧，火焰颜色和主要产物分别是',opts:['A. 淡蓝色火焰，生成SO₃','B. 蓝紫色火焰，生成SO₂','C. 蓝紫色火焰，生成SO₃','D. 黄色火焰，生成SO₂'],ans:1,exp:'硫在纯氧中燃烧发出明亮的<b>蓝紫色</b>火焰（在空气中为淡蓝色），产物是SO₂；SO₂继续氧化为SO₃需要催化剂和高温，单纯燃烧得不到SO₃。故A颜色、产物均错，C产物错，D颜色错。',tag:'概念错',src:'5.1 硫及其化合物'},
+    {q:'将SO₂分别通入①BaCl₂溶液、②Ba(NO₃)₂溶液、③Ba(OH)₂溶液中，能产生白色沉淀的是',opts:['A. ①②③','B. ②③','C. 只有③','D. 只有①②'],ans:1,exp:'①中H₂SO₃酸性弱于盐酸，"弱酸不能制强酸"，不能生成BaSO₃，无沉淀；②中NO₃⁻在酸性条件下把SO₂<b>氧化</b>为SO₄²⁻，生成不溶于酸的BaSO₄；③中生成BaSO₃白色沉淀。故选②③。若不考虑②中NO₃⁻在酸性条件下的氧化性，就会误认为②也无沉淀而错选C。',tag:'推断断链',src:'5.1 硫及其化合物'},
+    {q:'下列关于硫酸的说法正确的是',opts:['A. 稀硫酸与锌反应时，H⁺被还原为H₂，硫酸作氧化剂','B. 浓硫酸与木炭共热，浓硫酸只表现酸性','C. 常温下铁制容器可盛放浓硫酸，是因为铁与浓硫酸不发生反应','D. 稀硫酸能使品红溶液褪色'],ans:0,exp:'Zn+2H⁺=Zn²⁺+H₂↑，H⁺得电子被还原，硫酸是氧化剂，A正确。B中C+2H₂SO₄(浓)<b>—△→</b>CO₂↑+2SO₂↑+2H₂O，不生成盐，只表现强氧化性；C中铁被浓硫酸<b>钝化</b>，表面生成致密氧化膜，属于化学反应；D中稀硫酸没有漂白性，使品红褪色的是SO₂。',tag:'概念错',src:'5.1 硫及其化合物'}
+  ],
+  'bx2-5-2': [
+    {q:'用氨气做喷泉实验，能形成喷泉的根本原因是',opts:['A. 氨气的密度比空气小','B. 氨极易溶于水，烧瓶内气体迅速减少、压强明显降低','C. 氨水显碱性','D. 氨气有刺激性气味'],ans:1,exp:'喷泉的本质是烧瓶内外形成<b>较大压强差</b>，水被压入烧瓶形成喷泉。1体积水可溶解约700体积氨，气体迅速减少，压强急剧降低。A、C、D都是氨的性质，但都不能造成压强差，不是根本原因。',tag:'推断断链',src:'5.2 氮及其化合物'},
+    {q:'检验某溶液中是否含有NH₄⁺，正确的操作和现象是',opts:['A. 加NaOH溶液后，用湿润的红色石蕊试纸靠近，试纸变蓝','B. 加强碱溶液并加热，用湿润的红色石蕊试纸检验逸出的气体，试纸变蓝','C. 加强碱溶液并加热，用湿润的蓝色石蕊试纸检验逸出的气体，试纸变红','D. 直接加AgNO₃溶液，产生白色沉淀'],ans:1,exp:'NH₄⁺与OH⁻反应生成NH₃·H₂O，需<b>加热</b>才能使NH₃大量逸出；NH₃溶于水显碱性，使湿润的<b>红色</b>石蕊试纸变蓝。A不加热，稀溶液逸出气体太少；C中蓝色石蕊遇碱不变色，无法判断；D中AgNO₃与NH₄⁺不产生特征沉淀。',tag:'用语错',src:'5.2 氮及其化合物'},
+    {q:'铜与稀硝酸反应的现象和产物是',opts:['A. 生成无色气体H₂','B. 生成无色气体NO，溶液变蓝','C. 生成红棕色气体NO₂','D. 不反应'],ans:1,exp:'3Cu+8HNO₃(稀)=3Cu(NO₃)₂+2NO↑+4H₂O，溶液变蓝，生成无色NO。硝酸具有强氧化性，+5价N得电子被还原为NO，H⁺并未被还原，故不生成H₂（A错）；NO₂是浓硝酸与铜的产物（C错）；铜与稀硝酸能反应（D错）。',tag:'概念错',src:'5.2 氮及其化合物'},
+    {q:'下列关于氮的氧化物的说法正确的是',opts:['A. NO可用向上排空气法收集','B. NO是无色气体，在空气中迅速变为红棕色','C. NO₂与水反应生成HNO₃和NO，说明NO₂是硝酸的酸酐','D. 稀硝酸与铜反应生成NO₂'],ans:1,exp:'2NO+O₂=2NO₂，无色气体遇空气迅速变红棕色。A中NO易与O₂反应，只能用排水法收集；C中酸酐要求与酸中N的价态一致，硝酸的酸酐是N₂O₅（+5价），而NO₂中N为+4价；D中稀硝酸被还原为NO。',tag:'推断断链',src:'5.2 氮及其化合物'},
+    {q:'久置的浓硝酸呈黄色，其原因是',opts:['A. 浓硝酸挥发产生了NO₂','B. 浓硝酸见光或受热分解生成的NO₂溶解在其中','C. 浓硝酸吸收了空气中的氮气','D. 浓硝酸被氧化成了亚硝酸'],ans:1,exp:'4HNO₃<b>—光照或△→</b>4NO₂↑+O₂↑+2H₂O，分解出的NO₂溶于硝酸使溶液显黄色，B正确。A中NO₂来自分解，不是硝酸蒸气的挥发；C中氮气不与硝酸反应；D中生成亚硝酸是还原过程，且亚硝酸本身无色，不是变黄的原因。',tag:'推断断链',src:'5.2 氮及其化合物'},
+    {q:'工业上制硝酸的第一步是氨的催化氧化，其化学方程式是',opts:['A. 4NH₃+5O₂ —催化剂△→ 4NO+6H₂O','B. 4NH₃+3O₂ —点燃→ 2N₂+6H₂O','C. N₂+O₂ —放电→ 2NO','D. NH₃+HCl=NH₄Cl'],ans:0,exp:'氨催化氧化生成NO，是工业制硝酸的第一步（后续2NO+O₂=2NO₂，3NO₂+H₂O=2HNO₃+NO）。B是氨燃烧生成氮气，产物不对；C是闪电时氮气与氧气反应，不是工业第一步；D是铵盐生成的化合反应，与制硝酸无关。',tag:'概念错',src:'5.2 氮及其化合物'},
+    {q:'常温下可用铝槽车运输浓硝酸，其原因是',opts:['A. 铝与浓硝酸不发生反应','B. 浓硝酸使铝表面钝化，生成致密氧化膜阻止反应继续','C. 铝的金属活动性比氢弱','D. 浓硝酸具有挥发性'],ans:1,exp:'铝是活泼金属，常温下遇浓硝酸表面迅速生成一层致密的氧化膜（<b>钝化</b>），阻止内部金属继续反应，因此可以运输。A把"钝化"误认为"不反应"；C中铝的活动性比氢强；D与能否盛放无关。',tag:'概念错',src:'5.2 氮及其化合物'}
+  ],
+  'bx2-5-3': [
+    {q:'下列关于SiO₂的说法正确的是',opts:['A. SiO₂是酸性氧化物，能与水反应生成硅酸','B. SiO₂不溶于水，也不与水反应，硅酸不能用SiO₂与水直接制取','C. SiO₂能与NaOH溶液反应，故可用带玻璃塞的试剂瓶盛放NaOH溶液','D. SiO₂是分子晶体，熔点较低'],ans:1,exp:'SiO₂是酸性氧化物，但它<b>不溶于水、也不与水反应</b>，硅酸要用可溶性硅酸盐与酸反应制取。C中SiO₂+2NaOH=Na₂SiO₃+H₂O，生成的Na₂SiO₃是矿物胶，会把瓶塞和瓶身粘住，故必须用橡胶塞；D中SiO₂是原子晶体，熔点很高。',tag:'概念错',src:'5.3 硅及其化合物'},
+    {q:'氢氟酸不能保存在玻璃瓶中而应保存在塑料瓶中，其原因是',opts:['A. 玻璃中的SiO₂与HF反应：SiO₂+4HF=SiF₄↑+2H₂O','B. HF具有挥发性','C. HF是弱酸','D. 玻璃中的Na₂SiO₃与HF反应'],ans:0,exp:'玻璃的主要成分含SiO₂，SiO₂能与HF反应生成气态SiF₄，从而腐蚀玻璃，所以氢氟酸用塑料瓶保存。B挥发性不能说明必须换容器；C酸性的强弱与腐蚀玻璃无关；D中Na₂SiO₃不是玻璃腐蚀的主要对象，反应主体是SiO₂。',tag:'推断断链',src:'5.3 硅及其化合物'},
+    {q:'下列关于硅及其化合物用途的说法正确的是',opts:['A. 光导纤维的主要成分是晶体硅','B. 光导纤维的主要成分是SiO₂，晶体硅用于制造半导体和太阳能电池','C. 高纯硅可用于制造光导纤维','D. 水晶的主要成分是硅酸盐'],ans:1,exp:'光导纤维利用SiO₂优良的<b>光学</b>性能，主要成分是SiO₂；晶体硅是半导体材料，用于芯片、太阳能电池。A、C把两者混淆；D中水晶、石英的主要成分是SiO₂（氧化物），不是硅酸盐。',tag:'概念错',src:'5.3 硅及其化合物'},
+    {q:'工业上用碳还原SiO₂制粗硅，反应的化学方程式是',opts:['A. SiO₂+2C —高温→ Si+2CO↑','B. SiO₂+2C —高温→ Si+CO₂↑','C. SiO₂+C —高温→ Si+CO₂↑','D. SiO₂+2C —高温→ SiC+O₂↑'],ans:0,exp:'高温下碳被氧化为<b>CO</b>而不是CO₂：SiO₂+2C—高温→Si+2CO↑。B、C产物写成CO₂错误；D中生成SiC需要碳过量且条件不同，本反应不是制SiC，也不能生成O₂。',tag:'用语错',src:'5.3 硅及其化合物'},
+    {q:'下列关于硅酸钠的说法正确的是',opts:['A. 硅酸钠溶液俗称水玻璃，可作黏合剂和防火材料','B. 硅酸钠属于酸','C. 硅酸钠溶液可保存在带玻璃塞的试剂瓶中','D. 硅酸钠受热很容易分解'],ans:0,exp:'硅酸钠（Na₂SiO₃）溶液俗称水玻璃，不燃、耐高温，可作黏合剂、防火材料。B中硅酸钠是<b>盐</b>，不是酸；C中其溶液呈黏性，会把玻璃塞粘死，应使用橡胶塞；D中硅酸钠较稳定，受热不易分解。',tag:'概念错',src:'5.3 硅及其化合物'},
+    {q:'下列关于硅单质的说法正确的是',opts:['A. 硅是良好的半导体材料，其导电性介于导体和绝缘体之间','B. 硅的化学性质很活泼，能与水剧烈反应','C. 硅在自然界中以游离态存在','D. 常温下硅不与任何物质发生反应'],ans:0,exp:'晶体硅是常用的半导体材料，导电性介于导体与绝缘体之间，A正确。B中硅化学性质不活泼，常温下不与水反应；C中硅在自然界只以<b>化合态</b>存在（SiO₂、硅酸盐）；D中硅能与F₂、HF、强碱等反应，"不与任何物质反应"过于绝对。',tag:'概念错',src:'5.3 硅及其化合物'}
+  ],
+  'bx2-6-1': [
+    {q:'下列反应属于吸热反应的是',opts:['A. 甲烷在氧气中燃烧','B. Ba(OH)₂·8H₂O晶体与NH₄Cl晶体混合搅拌','C. 盐酸与NaOH溶液中和','D. 铝与盐酸反应'],ans:1,exp:'Ba(OH)₂·8H₂O与NH₄Cl的反应是典型的<b>吸热反应</b>，反应后温度明显降低。燃烧、中和、金属与酸反应都属放热反应。注意"吸热"与"需要加热"不是同一概念，很多放热反应也需要加热引发。',tag:'概念错',src:'6.1 化学反应与能量'},
+    {q:'某反应中反应物的总能量低于生成物的总能量，则该反应',opts:['A. 是放热反应','B. 是吸热反应，需要吸收能量','C. 一定不需要加热就能进行','D. 一定是分解反应'],ans:1,exp:'反应物总能量低于生成物总能量，反应过程必须<b>吸收能量</b>，属吸热反应。C把"吸热"与"是否需要加热"混为一谈，吸热反应也可能需加热引发，放热反应也可能需加热；D中分解反应多为吸热，但不能反推所有吸热反应都是分解反应。',tag:'推断断链',src:'6.1 化学反应与能量'},
+    {q:'铜锌稀硫酸原电池中，下列说法正确的是',opts:['A. 铜是负极，发生氧化反应','B. 锌是负极，发生氧化反应，电极反应为Zn-2e⁻=Zn²⁺','C. 电子由铜经导线流向锌','D. 溶液中的H⁺向锌极移动'],ans:1,exp:'锌比铜活泼，锌失电子作<b>负极</b>，发生氧化反应：Zn-2e⁻=Zn²⁺。A把正负极颠倒；C中电子由负极（锌）经导线流向正极（铜）；D中阳离子（H⁺）向正极移动，在铜表面得电子生成H₂。',tag:'概念错',src:'6.1 化学反应与能量'},
+    {q:'原电池工作时，电解质溶液中离子的移动方向是',opts:['A. 阳离子向正极移动，阴离子向负极移动','B. 阳离子向负极移动，阴离子向正极移动','C. 阴、阳离子都向正极移动','D. 阴、阳离子都向负极移动'],ans:0,exp:'负极失电子带正电性趋势、正极得电子，为保持溶液电中性，<b>阳离子向正极</b>移动、<b>阴离子向负极</b>移动。B、C、D都违背这一电荷平衡规律。',tag:'概念错',src:'6.1 化学反应与能量'},
+    {q:'下列装置能构成原电池的是',opts:['A. 两个铜电极插入稀硫酸并用导线连接','B. 锌、铜电极插入乙醇中用导线连接','C. 锌、铜电极插入稀硫酸中用导线连接','D. 锌、铜电极插入稀硫酸中但不连接导线'],ans:2,exp:'构成原电池需要：活动性不同的两个电极、电解质溶液、闭合回路、能自发进行的氧化还原反应。A两电极材料相同，不能形成电势差；B中乙醇是非电解质；D未形成闭合回路。',tag:'推断断链',src:'6.1 化学反应与能量'},
+    {q:'关于原电池的叙述正确的是',opts:['A. 原电池是把电能转化为化学能的装置','B. 原电池工作时，负极发生还原反应','C. 原电池是把化学能转化为电能的装置，氧化反应和还原反应在两极分别进行','D. 原电池中电子由正极流出经导线流向负极'],ans:2,exp:'原电池实现<b>化学能→电能</b>的转化，把自发的氧化还原反应拆成两个电极反应。A方向颠倒；B中负极失电子发生氧化反应；D中电子从负极流出、经导线流向正极。',tag:'概念错',src:'6.1 化学反应与能量'},
+    {q:'铜锌稀硫酸原电池正极的电极反应式是',opts:['A. Zn-2e⁻=Zn²⁺','B. 2H⁺+2e⁻=H₂↑','C. O₂+4e⁻+2H₂O=4OH⁻','D. Cu²⁺+2e⁻=Cu'],ans:1,exp:'正极上溶液中的H⁺得电子被还原：2H⁺+2e⁻=H₂↑。A是负极反应；C是吸氧腐蚀的正极反应，本装置为酸性溶液，H⁺放电为主；D中溶液中没有Cu²⁺，铜也不参与电极反应。',tag:'概念错',src:'6.1 化学反应与能量'}
+  ],
+  'bx2-6-2': [
+    {q:'反应2A(g)+B(g)⇌2C(g)中，若v(A)=0.4 mol·L⁻¹·s⁻¹，则v(B)为',opts:['A. 0.1 mol·L⁻¹·s⁻¹','B. 0.2 mol·L⁻¹·s⁻¹','C. 0.4 mol·L⁻¹·s⁻¹','D. 0.8 mol·L⁻¹·s⁻¹'],ans:1,exp:'同一段时间内用不同物质表示速率，其比值等于化学计量数之比：v(A)∶v(B)∶v(C)=2∶1∶2，故v(B)=0.4÷2=0.2 mol·L⁻¹·s⁻¹。A、C、D都是把比例关系用错（除以4、不变、乘以2）。',tag:'计算错',src:'6.2 速率与限度'},
+    {q:'恒温恒容下，反应N₂(g)+3H₂(g)⇌2NH₃(g)达到平衡的标志是',opts:['A. 容器内压强不再变化','B. 混合气体的密度不再变化','C. 3v正(H₂)=2v逆(NH₃)','D. c(N₂)∶c(H₂)∶c(NH₃)=1∶3∶2'],ans:0,exp:'该反应气体分子数减小，恒容下压强随反应进行而减小，<b>压强不变</b>说明各物质的量不再变化，达平衡。B中气体总质量和体积都不变，密度<b>始终不变</b>，不能作为标志；C中应为2v正(H₂)=3v逆(NH₃)；D中浓度比等于计量数比只是某一时刻可能出现的巧合，与平衡无关。',tag:'推断断链',src:'6.2 速率与限度'},
+    {q:'对已达到平衡的可逆反应使用催化剂后',opts:['A. 正反应速率增大，逆反应速率不变','B. 正、逆反应速率都增大，平衡不移动','C. 平衡向正反应方向移动，反应物转化率提高','D. 平衡常数增大'],ans:1,exp:'催化剂同等程度降低正、逆反应的活化能，<b>正、逆速率都增大</b>，v正仍等于v逆，平衡不移动，转化率不变。A违背"同等程度"；C、D中催化剂不改变平衡位置，也不改变平衡常数（K只随温度变化）。',tag:'概念错',src:'6.2 速率与限度'},
+    {q:'升高温度时，可逆反应的正、逆反应速率变化是',opts:['A. 正反应速率增大，逆反应速率减小','B. 正、逆反应速率都增大','C. 正、逆反应速率都减小','D. 只有吸热方向的速率增大'],ans:1,exp:'升温使分子运动加快、活化分子百分数增大，<b>正、逆反应速率同时增大</b>，只是吸热方向增大的倍数更大，因此平衡向吸热方向移动。A、C、D都违背"升温同时加快正逆反应"这一基本规律。',tag:'概念错',src:'6.2 速率与限度'},
+    {q:'下列措施不能加快化学反应速率的是',opts:['A. 升高温度','B. 增大反应物的浓度','C. 把块状固体反应物粉碎','D. 对有气体参加的反应减小压强'],ans:3,exp:'减小压强会使气体浓度降低，<b>减慢</b>反应速率。升温、增大浓度、把固体粉碎增大接触面积，都能加快反应速率。',tag:'概念错',src:'6.2 速率与限度'},
+    {q:'关于可逆反应N₂+3H₂⇌2NH₃，下列说法正确的是',opts:['A. 达到平衡时，N₂和H₂已全部转化为NH₃','B. 达到平衡时，正、逆反应都停止','C. 达到平衡时各物质浓度保持不变，但正、逆反应仍在进行','D. 平衡时NH₃的浓度一定等于N₂浓度的2倍'],ans:2,exp:'化学平衡是<b>动态平衡</b>，v正=v逆≠0，各物质浓度保持不变但反应并未停止。A中可逆反应不能进行到底；B把"动态"误认为"静止"；D中浓度大小由投料和转化率决定，与计量数之比无关。',tag:'概念错',src:'6.2 速率与限度'},
+    {q:'在2 L密闭容器中，2 mol SO₂与1 mol O₂反应，2 s后测得SO₂剩余1.2 mol，则v(SO₂)为',opts:['A. 0.2 mol·L⁻¹·s⁻¹','B. 0.4 mol·L⁻¹·s⁻¹','C. 0.1 mol·L⁻¹·s⁻¹','D. 0.8 mol·L⁻¹·s⁻¹'],ans:0,exp:'Δn(SO₂)=2-1.2=0.8 mol，Δc=0.8 mol÷2 L=0.4 mol·L⁻¹，v(SO₂)=0.4÷2 s=0.2 mol·L⁻¹·s⁻¹。B忘记除以体积，C多除了一次时间，D忘记除以时间。',tag:'计算错',src:'6.2 速率与限度'}
+  ],
+  'bx2-7-1': [
+    {q:'把甲烷与氯气的混合气体（体积比约1∶4）放在光亮处，下列现象描述正确的是',opts:['A. 黄绿色逐渐变浅，瓶内壁出现油状液滴，瓶口有白雾','B. 气体颜色加深，有黑色固体生成','C. 立即发生剧烈爆炸','D. 溶液变蓝，并有红色沉淀生成'],ans:0,exp:'光照下发生取代反应，生成CH₃Cl、CH₂Cl₂、CHCl₃、CCl₄和HCl；黄绿色（Cl₂）逐渐变浅，二氯甲烷、三氯甲烷、四氯化碳为油状液滴，HCl遇水蒸气形成白雾。B、D无依据；C中甲烷与氯气在光照下是缓慢取代，不会立即爆炸。',tag:'概念错',src:'7.1 甲烷与乙烯'},
+    {q:'甲烷分子是正四面体结构，下列事实能证明这一点的是',opts:['A. CH₄的一氯代物只有一种','B. CH₂Cl₂只有一种结构','C. CH₄不能使溴水褪色','D. CH₄燃烧生成CO₂和H₂O'],ans:1,exp:'若甲烷是平面正方形，CH₂Cl₂应有"相邻"和"相对"两种结构；事实上CH₂Cl₂只有一种，说明四个氢原子地位完全等同，即<b>正四面体</b>。A对平面正方形同样成立，不能作为判据；C、D与空间构型无关。',tag:'推断断链',src:'7.1 甲烷与乙烯'},
+    {q:'乙烯能使溴水褪色，其反应类型和主要产物是',opts:['A. 取代反应，生成溴乙烷','B. 加成反应，生成1,2-二溴乙烷','C. 加成反应，生成1,1-二溴乙烷','D. 氧化反应，生成CO₂和H₂O'],ans:1,exp:'乙烯中C=C断裂，两个溴原子分别加到两个碳上：CH₂=CH₂+Br₂→CH₂Br—CH₂Br，属<b>加成反应</b>，产物为1,2-二溴乙烷。A类型错；C中两个溴加在同一碳上不符合加成规律；D中溴水褪色不是燃烧氧化。',tag:'概念错',src:'7.1 甲烷与乙烯'},
+    {q:'将苯滴入溴水中振荡后静置，现象及变化类型是',opts:['A. 溴水褪色，发生加成反应','B. 上层（苯层）呈橙红色，下层几乎无色，属于萃取，是物理变化','C. 生成溴苯，属于取代反应','D. 无明显现象'],ans:1,exp:'苯不溶于水、密度比水小，能把溴从水中<b>萃取</b>出来，上层苯层呈橙红色，属<b>物理变化</b>。A中苯与溴水不发生加成；C中苯与溴的取代需要液溴和FeBr₃催化剂，溴水条件下不反应；D与事实不符。',tag:'概念错',src:'7.1 甲烷与乙烯'},
+    {q:'鉴别甲烷和乙烯，可选用的试剂是',opts:['A. 溴水或酸性KMnO₄溶液','B. 澄清石灰水','C. 蒸馏水','D. 稀盐酸'],ans:0,exp:'乙烯含C=C，能使溴水褪色、能使酸性KMnO₄溶液褪色，而甲烷两者都不能，故可鉴别。B中两者燃烧产物都有CO₂，但直接通入石灰水都不反应；C、D中两者均不溶、不反应，无法区分。',tag:'推断断链',src:'7.1 甲烷与乙烯'},
+    {q:'乙烯在一定条件下生成聚乙烯，关于该反应的说法正确的是',opts:['A. 属于加成反应，产物是纯净物','B. 属于加聚反应，链节为—CH₂—CH₂—，产物是混合物','C. 属于取代反应','D. 属于缩聚反应，反应中有小分子生成'],ans:1,exp:'nCH₂=CH₂<b>—催化剂→</b>—[CH₂—CH₂]ₙ—，属<b>加聚反应</b>，链节为—CH₂—CH₂—；由于n值不同，高分子化合物是混合物。A中加聚虽由加成"重复"而来，但产物不是纯净物；C、D反应类型错，加聚不生成小分子。',tag:'概念错',src:'7.1 甲烷与乙烯'},
+    {q:'下列有关乙烯的说法正确的是',opts:['A. 乙烯的产量可以用来衡量一个国家石油化工的发展水平','B. 乙烯不能使酸性KMnO₄溶液褪色','C. 乙烯分子中6个原子不在同一平面上','D. 乙烯不能发生加成反应'],ans:0,exp:'乙烯是重要的化工原料，其产量常用来衡量石油化工发展水平。B中乙烯能被酸性KMnO₄氧化而使其褪色；C中乙烯是<b>平面</b>分子，6个原子共平面；D中C=C可发生加成、加聚。',tag:'概念错',src:'7.1 甲烷与乙烯'}
+  ],
+  'bx2-7-2': [
+    {q:'乙醇与金属钠反应，下列叙述正确的是',opts:['A. 反应比水与钠缓和，生成乙醇钠和氢气','B. 反应比水与钠更剧烈','C. 二者不发生反应','D. 生成乙醛和氢气'],ans:0,exp:'2CH₃CH₂OH+2Na→2CH₃CH₂ONa+H₂↑。乙醇中羟基氢的活泼性弱于水中的氢，反应<b>比水缓和</b>，钠沉在乙醇中缓慢反应。B、C与事实相反或错误；D中产物是乙醇钠，不是乙醛。',tag:'概念错',src:'7.2 乙醇与乙酸'},
+    {q:'用含¹⁸O的乙醇与乙酸发生酯化反应，¹⁸O存在于',opts:['A. 乙酸乙酯中','B. 水中','C. 乙酸中','D. 乙酸乙酯和水中'],ans:0,exp:'酯化反应是"<b>酸脱羟基、醇脱氢</b>"，乙醇中的¹⁸O随—O—进入乙酸乙酯，生成的水由酸的—OH和醇的—H组成，不含¹⁸O。B、C、D都把断键位置判断错了。',tag:'推断断链',src:'7.2 乙醇与乙酸'},
+    {q:'实验室制乙酸乙酯时，饱和Na₂CO₃溶液的作用是',opts:['A. 只中和挥发出来的乙酸','B. 只溶解挥发出来的乙醇','C. 中和乙酸、溶解乙醇、降低乙酸乙酯的溶解度，便于分层','D. 作酯化反应的催化剂'],ans:2,exp:'饱和Na₂CO₃溶液有三个作用：中和随蒸气挥发的乙酸、溶解挥发的乙醇、<b>降低</b>乙酸乙酯的溶解度使其浮在上层便于分离。A、B都只说了一个作用；D中催化剂是浓硫酸。',tag:'概念错',src:'7.2 乙醇与乙酸'},
+    {q:'乙醇在铜或银催化下与O₂反应，产物是',opts:['A. 乙醛','B. 乙酸','C. 乙烯','D. 乙醚'],ans:0,exp:'2CH₃CH₂OH+O₂<b>—Cu/Ag △→</b>2CH₃CHO+2H₂O，乙醇被氧化为<b>乙醛</b>。B中生成乙酸需更强的氧化条件（如酸性KMnO₄）；C中生成乙烯是消去反应；D中乙醚由乙醇分子间脱水生成。',tag:'概念错',src:'7.2 乙醇与乙酸'},
+    {q:'下列事实能说明乙酸酸性比碳酸强的是',opts:['A. 乙酸能与NaOH溶液反应','B. 乙酸能与Na₂CO₃溶液反应产生CO₂气体','C. 乙酸能使石蕊溶液变红','D. 乙酸能溶于水'],ans:1,exp:'"强酸制弱酸"，乙酸与Na₂CO₃反应放出CO₂，说明乙酸酸性强于碳酸。A、C只能说明乙酸显酸性，不能比较强弱（碳酸也能与NaOH反应、也能使石蕊变红）；D溶解性与酸性强弱无关。',tag:'推断断链',src:'7.2 乙醇与乙酸'},
+    {q:'与乙醇互为同分异构体的是',opts:['A. 二甲醚（CH₃OCH₃）','B. 甲醇（CH₃OH）','C. 乙醛（CH₃CHO）','D. 乙酸（CH₃COOH）'],ans:0,exp:'乙醇C₂H₆O，二甲醚也是C₂H₆O，二者分子式相同、结构不同，互为<b>同分异构体</b>。B是CH₄O，C是C₂H₄O，D是C₂H₄O₂，分子式均不相同。',tag:'概念错',src:'7.2 乙醇与乙酸'},
+    {q:'乙醇能使酸性KMnO₄溶液褪色，这说明乙醇具有',opts:['A. 氧化性','B. 还原性','C. 酸性','D. 碱性'],ans:1,exp:'乙醇被酸性KMnO₄氧化（最终可氧化为乙酸），KMnO₄被还原而褪色，说明乙醇具有<b>还原性</b>。A中乙醇是失电子的物质，表现还原性而非氧化性；C、D中乙醇呈中性，与酸碱性无关。',tag:'概念错',src:'7.2 乙醇与乙酸'}
+  ],
+  'bx2-7-3': [
+    {q:'葡萄糖溶液与新制Cu(OH)₂悬浊液混合并加热煮沸，现象是',opts:['A. 产生砖红色沉淀','B. 产生银镜','C. 溶液变蓝','D. 无明显现象'],ans:0,exp:'葡萄糖含—CHO，能被新制Cu(OH)₂氧化，生成<b>砖红色</b>的Cu₂O沉淀（需加热煮沸）。B是银镜反应的现象，需用银氨溶液；C中溶液变蓝是Cu(OH)₂本身颜色，不是反应现象；D与事实不符。',tag:'概念错',src:'7.3 基本营养物质'},
+    {q:'向淀粉溶液中加入稀硫酸共热，要检验淀粉是否水解完全，应',opts:['A. 冷却后直接滴加碘水，不变蓝说明已水解完全','B. 加NaOH中和至碱性后加新制Cu(OH)₂煮沸','C. 直接滴加碘水，变蓝说明已水解完全','D. 直接加银氨溶液水浴加热'],ans:0,exp:'碘水检验的是"溶液中是否还有<b>淀粉</b>"，不变蓝说明淀粉已完全水解。B、D检验的是水解产物葡萄糖，只能说明"已经水解"，不能说明"水解完全"；C中变蓝说明还有淀粉，即未完全水解。',tag:'推断断链',src:'7.3 基本营养物质'},
+    {q:'下列有关蛋白质的说法正确的是',opts:['A. 蛋白质溶液中加入饱和(NH₄)₂SO₄溶液发生变性，且不可逆','B. 加热、紫外线照射、加入重金属盐都会使蛋白质变性，变性不可逆','C. 蛋白质变性后仍能溶于水并保持生理活性','D. 蛋白质水解的最终产物是葡萄糖'],ans:1,exp:'加热、紫外线、重金属盐、甲醛、酒精等会使蛋白质的空间结构被破坏而<b>变性</b>，失去生理活性，加水不能恢复。A中饱和铵盐溶液使蛋白质<b>盐析</b>，是可逆的；C中变性后不能再恢复活性；D中蛋白质水解最终产物是<b>氨基酸</b>。',tag:'概念错',src:'7.3 基本营养物质'},
+    {q:'油脂在碱性条件下的水解反应称为皂化反应，其产物是',opts:['A. 高级脂肪酸和甘油','B. 高级脂肪酸钠和甘油','C. 高级脂肪酸钠和乙醇','D. 甘油和葡萄糖'],ans:1,exp:'油脂是高级脂肪酸甘油酯，在NaOH溶液中水解生成<b>高级脂肪酸钠</b>（肥皂主要成分）和<b>甘油</b>。A是酸性水解的产物；C中不生成乙醇；D中葡萄糖与油脂水解无关。',tag:'概念错',src:'7.3 基本营养物质'},
+    {q:'下列各组物质互为同分异构体的是',opts:['A. 淀粉和纤维素','B. 蔗糖和麦芽糖','C. 葡萄糖和乙醇','D. 蛋白质和氨基酸'],ans:1,exp:'蔗糖和麦芽糖分子式都是C₁₂H₂₂O₁₁，结构不同，互为同分异构体。A中淀粉和纤维素都是(C₆H₁₀O₅)ₙ，但n值不同，不是同分异构体；C中分子式不同（C₆H₁₂O₆与C₂H₆O）；D中分子式和结构都不同。',tag:'概念错',src:'7.3 基本营养物质'},
+    {q:'下列关于糖类的说法正确的是',opts:['A. 糖类都符合通式Cₙ(H₂O)ₘ','B. 蔗糖是还原糖，能发生银镜反应','C. 淀粉和纤维素都能水解，最终产物都是葡萄糖','D. 葡萄糖不能发生酯化反应'],ans:2,exp:'淀粉、纤维素都是多糖，水解的最终产物都是<b>葡萄糖</b>。A中并非所有糖都符合该通式（如脱氧核糖C₅H₁₀O₄）；B中蔗糖是非还原糖，不能发生银镜反应；D中葡萄糖含多个—OH，能与酸发生酯化反应。',tag:'概念错',src:'7.3 基本营养物质'}
+  ]
+  ,
+  'xb1-1-1': [
+    {q:'某反应为放热反应，下列关于该反应ΔH的判断正确的是',opts:['A. ΔH>0','B. ΔH<0','C. ΔH=0','D. 放热反应的ΔH符号由温度决定'],ans:1,exp:'热化学规定：<b>放热反应ΔH<0</b>，吸热反应ΔH>0，因为ΔH=生成物总焓-反应物总焓，放热时生成物能量更低，差值为负。A把符号弄反；C中ΔH=0意味着无能量变化；D中ΔH的符号由反应本身决定，与温度高低无关（温度只影响数值大小）。',tag:'概念错',src:'1.1 反应热与焓变'},
+    {q:'下列热化学方程式能正确表示甲烷燃烧热的是',opts:['A. CH₄(g)+2O₂(g)=CO₂(g)+2H₂O(g) ΔH=-802.3 kJ·mol⁻¹','B. CH₄(g)+2O₂(g)=CO₂(g)+2H₂O(l) ΔH=-890.3 kJ·mol⁻¹','C. 2H₂(g)+O₂(g)=2H₂O(l) ΔH=-571.6 kJ·mol⁻¹','D. C(s)+½O₂(g)=CO(g) ΔH=-110.5 kJ·mol⁻¹'],ans:1,exp:'燃烧热要求：可燃物为<b>1 mol</b>、完全燃烧、生成<b>稳定氧化物</b>（H→H₂O(l)，C→CO₂(g)）。A中水为气态，不是稳定状态；C中可燃物不是甲烷且为2 mol；D中CO不是碳完全燃烧的产物。B完全符合定义。',tag:'概念错',src:'1.1 反应热与焓变'},
+    {q:'用浓硫酸代替稀硫酸与稀NaOH溶液反应测定中和热，测得的中和热数值',opts:['A. 偏大','B. 偏小','C. 不变','D. 无法判断'],ans:0,exp:'中和热指生成1 mol H₂O时放出的热量，要求酸、碱为稀溶液。浓硫酸溶于水会<b>额外放热</b>，使测得数值<b>偏大</b>（绝对值偏大）。B方向相反；C忽略了浓硫酸的溶解热；D中只要操作规范是可以测出偏大结果的。',tag:'概念错',src:'1.1 反应热与焓变'},
+    {q:'已知N₂(g)+3H₂(g)⇌2NH₃(g) ΔH=-92.4 kJ·mol⁻¹，下列说法正确的是',opts:['A. 1 mol N₂与3 mol H₂混合充分反应一定放出92.4 kJ热量','B. 该ΔH表示1 mol N₂与3 mol H₂完全反应生成2 mol NH₃时放出的热量','C. 该反应在任何条件下放出的热量都是92.4 kJ','D. 使用催化剂可使该反应放出的热量增多'],ans:1,exp:'热化学方程式中的ΔH按<b>完全反应</b>的计量关系计算。A、C忽略了合成氨是<b>可逆反应</b>，不能进行到底，实际放热小于92.4 kJ；D中催化剂只改变反应途径、降低活化能，不改变反应热。',tag:'推断断链',src:'1.1 反应热与焓变'},
+    {q:'已知H₂(g)+Cl₂(g)=2HCl(g) ΔH=-183 kJ·mol⁻¹，H—H键能为436 kJ·mol⁻¹，Cl—Cl键能为243 kJ·mol⁻¹，则H—Cl键能为',opts:['A. 431 kJ·mol⁻¹','B. 862 kJ·mol⁻¹','C. 183 kJ·mol⁻¹','D. 496 kJ·mol⁻¹'],ans:0,exp:'ΔH=反应物键能总和-生成物键能总和=436+243-2E(H—Cl)=-183，解得2E(H—Cl)=862，E(H—Cl)=431 kJ·mol⁻¹。B忘记除以2；C直接把ΔH当作键能；D的数值无来源。',tag:'计算错',src:'1.1 反应热与焓变'},
+    {q:'关于热化学方程式H₂(g)+½O₂(g)=H₂O(l) ΔH=-285.8 kJ·mol⁻¹，下列叙述正确的是',opts:['A. 氢气的燃烧热为285.8 kJ·mol⁻¹','B. 该反应ΔH的单位是kJ','C. 1 mol H₂与0.5 mol O₂的总能量低于1 mol H₂O(l)的总能量','D. 方程式中系数可任意改动而ΔH不变'],ans:0,exp:'燃烧热是1 mol可燃物完全燃烧生成稳定氧化物时放出的热量，为<b>正值</b>表示，即285.8 kJ·mol⁻¹。B中单位应为kJ·mol⁻¹；C中反应放热说明反应物总能量<b>高于</b>生成物；D中系数成倍改变时ΔH须同倍数改变。',tag:'用语错',src:'1.1 反应热与焓变'},
+    {q:'关于化学键与反应热的关系，下列说法正确的是',opts:['A. 断键吸收能量，成键放出能量，二者之差决定反应热','B. 断键放出能量，成键吸收能量','C. 反应热只由生成物的键能决定','D. 键能越大，反应越容易发生'],ans:0,exp:'化学反应的本质是旧键断裂、新键形成：<b>断键吸热、成键放热</b>，两者能量差即为反应热。B完全颠倒；C中反应热由反应物与生成物键能之差决定；D中键能越大说明键越牢固，分子越难断键，反应越不容易发生。',tag:'概念错',src:'1.1 反应热与焓变'}
+  ],
+  'xb1-1-2': [
+    {q:'关于盖斯定律，下列说法正确的是',opts:['A. 反应热只与反应途径有关','B. 反应热只与始态和终态有关，与反应途径无关','C. 只有放热反应才遵守盖斯定律','D. 每一步反应热都必须由实验逐一测定'],ans:1,exp:'盖斯定律指出：化学反应的反应热只取决于<b>始态和终态</b>，与反应途径无关。A方向颠倒；C中吸热、放热反应都遵守；D中盖斯定律的重要价值正是可以<b>间接计算</b>难以直接测定的反应热。',tag:'概念错',src:'1.2 盖斯定律'},
+    {q:'已知①C(s)+O₂(g)=CO₂(g) ΔH₁=-393.5 kJ·mol⁻¹；②CO(g)+½O₂(g)=CO₂(g) ΔH₂=-283.0 kJ·mol⁻¹。则C(s)+½O₂(g)=CO(g)的ΔH为',opts:['A. -676.5 kJ·mol⁻¹','B. -110.5 kJ·mol⁻¹','C. +110.5 kJ·mol⁻¹','D. +676.5 kJ·mol⁻¹'],ans:1,exp:'目标式=①-②，ΔH也作相同运算：ΔH=ΔH₁-ΔH₂=(-393.5)-(-283.0)=-110.5 kJ·mol⁻¹。A把两式相加；C符号用错；D既相加又变号。注意ΔH运算必须<b>带符号</b>进行。',tag:'计算错',src:'1.2 盖斯定律'},
+    {q:'已知N₂(g)+O₂(g)=2NO(g) ΔH=+180.5 kJ·mol⁻¹，则2NO(g)=N₂(g)+O₂(g)的ΔH为',opts:['A. +180.5 kJ·mol⁻¹','B. -180.5 kJ·mol⁻¹','C. +361.0 kJ·mol⁻¹','D. -361.0 kJ·mol⁻¹'],ans:1,exp:'正反应吸热，逆反应必<b>放热</b>，且数值相同，故ΔH=-180.5 kJ·mol⁻¹。A忘记逆反应要变号；C、D错误地把系数翻倍，而本题方程式系数与原式相同。',tag:'概念错',src:'1.2 盖斯定律'},
+    {q:'已知2H₂(g)+O₂(g)=2H₂O(l) ΔH=-571.6 kJ·mol⁻¹，则H₂(g)+½O₂(g)=H₂O(l)的ΔH为',opts:['A. -571.6 kJ·mol⁻¹','B. -285.8 kJ·mol⁻¹','C. +285.8 kJ·mol⁻¹','D. -1143.2 kJ·mol⁻¹'],ans:1,exp:'方程式系数减半，ΔH也减半：-571.6÷2=-285.8 kJ·mol⁻¹。A忘记随系数变化；C符号错；D把系数当作加倍。',tag:'计算错',src:'1.2 盖斯定律'},
+    {q:'盖斯定律的重要应用是',opts:['A. 直接测量所有反应的反应热','B. 计算难以直接测定的反应的反应热','C. 判断反应能否自发进行','D. 判断反应的快慢'],ans:1,exp:'许多反应（如碳不完全燃烧生成CO）难以直接测定反应热，可用盖斯定律通过已知反应<b>组合计算</b>。A中正是无法直接测定时才用它；C、D中反应自发性看ΔG，快慢看动力学（速率），均与盖斯定律无关。',tag:'推断断链',src:'1.2 盖斯定律'},
+    {q:'已知①C(s)+O₂(g)=CO₂(g) ΔH=-393.5 kJ·mol⁻¹；②2CO(g)+O₂(g)=2CO₂(g) ΔH=-566.0 kJ·mol⁻¹。则2C(s)+O₂(g)=2CO(g)的ΔH为',opts:['A. -221.0 kJ·mol⁻¹','B. -959.5 kJ·mol⁻¹','C. +221.0 kJ·mol⁻¹','D. -172.5 kJ·mol⁻¹'],ans:0,exp:'目标式=2×①-②：ΔH=2×(-393.5)-(-566.0)=-787.0+566.0=-221.0 kJ·mol⁻¹。B把①直接与②相加；C符号错；D中系数处理混乱。',tag:'计算错',src:'1.2 盖斯定律'}
+  ],
+  'xb1-2-1': [
+    {q:'关于化学反应速率与分子碰撞，下列说法正确的是',opts:['A. 分子间的每一次碰撞都能发生反应','B. 只有活化分子发生的有效碰撞才能引发反应','C. 活化能越大，反应速率越快','D. 增大反应物浓度可使活化能降低'],ans:1,exp:'只有能量足够高的<b>活化分子</b>以合适取向碰撞（<b>有效碰撞</b>）才能发生反应。A中大多数碰撞是无效的；C中活化能越大，活化分子百分数越小，反应越慢；D中浓度只改变单位体积内分子总数，不改变活化能。',tag:'概念错',src:'2.1 化学反应速率'},
+    {q:'催化剂能加快反应速率，其本质原因是',opts:['A. 降低反应的活化能，提高活化分子百分数','B. 提高反应物的浓度','C. 增大反应热','D. 改变平衡常数'],ans:0,exp:'催化剂通过改变反应途径<b>降低活化能</b>，使更多分子成为活化分子，有效碰撞增多而加快反应。B中催化剂不增加反应物浓度；C中反应热由始态终态决定，与催化剂无关；D中K只随温度变化。',tag:'概念错',src:'2.1 化学反应速率'},
+    {q:'升高温度能加快反应速率，其主要原因是',opts:['A. 活化分子百分数增大，有效碰撞次数增多','B. 反应的活化能降低','C. 反应物浓度增大','D. 平衡常数增大'],ans:0,exp:'升温使分子平均动能增大，<b>活化分子百分数</b>显著提高，单位时间内有效碰撞增多。B中升温不改变活化能（催化剂才降低活化能）；C中浓度并未改变；D中平衡常数变化是结果，不是速率加快的原因，且吸热方向K才增大。',tag:'推断断链',src:'2.1 化学反应速率'},
+    {q:'某反应在2 L容器中进行，4 s内某反应物的物质的量由2 mol减少到0.4 mol，则用该物质表示的平均反应速率为',opts:['A. 0.2 mol·L⁻¹·s⁻¹','B. 0.4 mol·L⁻¹·s⁻¹','C. 0.1 mol·L⁻¹·s⁻¹','D. 0.8 mol·L⁻¹·s⁻¹'],ans:0,exp:'Δn=1.6 mol，Δc=1.6÷2 L=0.8 mol·L⁻¹，v=0.8÷4 s=0.2 mol·L⁻¹·s⁻¹。B忘记除以时间；C多除一次体积；D直接把Δn当作浓度。',tag:'计算错',src:'2.1 化学反应速率'},
+    {q:'反应4NH₃+5O₂⇌4NO+6H₂O中，若v(NH₃)=0.4 mol·L⁻¹·min⁻¹，则v(O₂)为',opts:['A. 0.32 mol·L⁻¹·min⁻¹','B. 0.50 mol·L⁻¹·min⁻¹','C. 0.40 mol·L⁻¹·min⁻¹','D. 0.60 mol·L⁻¹·min⁻¹'],ans:1,exp:'同一时间间隔内，速率之比等于计量数之比：v(O₂)=v(NH₃)×5/4=0.4×1.25=0.50 mol·L⁻¹·min⁻¹。A用了3/4的比例，B正确，C照抄原值，D用了6/4的比例（那是H₂O的系数）。',tag:'计算错',src:'2.1 化学反应速率'},
+    {q:'下列措施中，一般不能明显加快反应速率的是',opts:['A. 增大固体反应物的表面积','B. 增大气态反应物的压强','C. 在其他条件不变时增加块状固体的用量','D. 升高温度'],ans:2,exp:'纯固体、纯液体的"浓度"视为常数，不粉碎而单纯<b>增加块状固体用量</b>，接触面积基本不变，速率几乎不变。A中粉碎增大接触面积；B中加压提高气体浓度；D中升温提高活化分子百分数，都能加快反应。',tag:'概念错',src:'2.1 化学反应速率'},
+    {q:'下列关于化学反应速率单位的说法正确的是',opts:['A. mol·L⁻¹·s⁻¹','B. mol·s⁻¹','C. mol·L⁻¹','D. mol·L·s⁻¹'],ans:0,exp:'反应速率v=Δc/Δt，浓度单位为mol·L⁻¹、时间单位为s，故单位为<b>mol·L⁻¹·s⁻¹</b>（也可用mol·L⁻¹·min⁻¹）。B缺少体积；C缺少时间；D单位组合错误。',tag:'用语错',src:'2.1 化学反应速率'}
+  ],
+  'xb1-2-2': [
+    {q:'对反应N₂(g)+3H₂(g)⇌2NH₃(g) ΔH<0，下列条件改变时平衡常数K发生变化的是',opts:['A. 增大压强','B. 增大N₂的浓度','C. 升高温度','D. 使用催化剂'],ans:2,exp:'平衡常数K只与<b>温度</b>有关。A改变压强只改变各物质浓度/分压，K不变；B改变浓度会影响平衡移动，但K不变；D中催化剂不改变K。C中升温，K按吸热方向变化（本题正反应放热，K减小）。',tag:'概念错',src:'2.2 化学平衡'},
+    {q:'某温度下某反应达到平衡时K=4，某时刻测得浓度商Q=2，则此时',opts:['A. 反应向正反应方向进行','B. 反应向逆反应方向进行','C. 反应已处于平衡状态','D. 无法判断'],ans:0,exp:'Q<K时，生成物相对不足，反应<b>向正方向</b>进行，直至Q=K。B中Q>K时才逆向进行；C中Q=K才平衡；D中Q与K可比即可判断。',tag:'推断断链',src:'2.2 化学平衡'},
+    {q:'对反应N₂(g)+3H₂(g)⇌2NH₃(g)，其他条件不变时增大压强，下列说法正确的是',opts:['A. 平衡向正反应方向移动，NH₃的体积分数增大','B. 平衡不移动','C. 平衡向逆反应方向移动','D. 平衡常数增大'],ans:0,exp:'加压时平衡向<b>气体分子数减小</b>的方向移动，即正向，NH₃体积分数增大。B中前后气体分子数不等，必然移动；C方向相反；D中K只随温度变化，加压不改变K。',tag:'推断断链',src:'2.2 化学平衡'},
+    {q:'对反应H₂(g)+I₂(g)⇌2HI(g)，缩小容器体积（加压）后，下列说法正确的是',opts:['A. 平衡不移动，I₂的浓度不变','B. 平衡不移动，但I₂的浓度增大','C. 平衡向逆反应方向移动，I₂的浓度减小','D. 平衡向正反应方向移动，I₂的浓度减小'],ans:1,exp:'该反应前后气体分子数相等，加压时v正、v逆同等增大，<b>平衡不移动</b>；但体积缩小，各物质<b>浓度都变大</b>。这正是勒夏特列原理"减弱而不抵消"的体现。A错在忽略浓度变化；C、D错在判断了错误的移动方向。',tag:'推断断链',src:'2.2 化学平衡'},
+    {q:'对于反应Fe(s)+CO₂(g)⇌FeO(s)+CO(g)，其平衡常数表达式为',opts:['A. K=c(CO)/c(CO₂)','B. K=c(CO₂)/c(CO)','C. K=c(FeO)·c(CO)/[c(Fe)·c(CO₂)]','D. K=c(Fe)·c(CO₂)/[c(FeO)·c(CO)]'],ans:0,exp:'平衡常数表达式中<b>纯固体和纯液体不写入</b>，只有气态、溶质参与。故K=c(CO)/c(CO₂)。B把分子分母颠倒；C、D都把固体Fe、FeO写入了表达式。',tag:'用语错',src:'2.2 化学平衡'},
+    {q:'恒温恒容下，1 mol N₂与3 mol H₂反应，平衡时生成NH₃ 1.6 mol，则N₂的转化率为',opts:['A. 40%','B. 80%','C. 53%','D. 20%'],ans:1,exp:'由N₂+3H₂⇌2NH₃，生成1.6 mol NH₃需消耗0.8 mol N₂，转化率=0.8/1×100%=80%。A把1.6直接当作转化量；C用1.6除以3；D把0.8÷4算错。',tag:'计算错',src:'2.2 化学平衡'},
+    {q:'对于吸热反应，其他条件不变时升高温度后',opts:['A. K增大，平衡向正反应方向移动','B. K减小，平衡向逆反应方向移动','C. K不变，平衡不移动','D. K增大，平衡向逆反应方向移动'],ans:0,exp:'升温使平衡向<b>吸热方向</b>移动；吸热反应的正反应即吸热方向，故正向移动，生成物浓度增大、反应物浓度减小，<b>K增大</b>。B是说放热反应的规律；C中K必随温度变化；D自相矛盾。',tag:'推断断链',src:'2.2 化学平衡'}
+  ],
+  'xb1-2-3': [
+    {q:'25℃时Kw=1×10⁻¹⁴，100℃时Kw≈1×10⁻¹²。下列说法正确的是',opts:['A. Kw只与温度有关，随温度升高而增大','B. Kw的大小与溶液的酸碱性有关','C. 100℃时pH=7的溶液呈中性','D. Kw增大说明水的电离被抑制'],ans:0,exp:'水的电离吸热，Kw<b>只随温度变化</b>，升温促进电离，Kw增大。B中Kw与酸碱性无关；C中100℃中性时c(H⁺)=c(OH⁻)=1×10⁻⁶ mol·L⁻¹，pH=6；D中Kw增大说明电离被促进。',tag:'概念错',src:'2.3 电离平衡与pH'},
+    {q:'100℃时（Kw≈1×10⁻¹²），某溶液的pH=7，则该溶液',opts:['A. 呈中性','B. 呈碱性','C. 呈酸性','D. 无法判断'],ans:1,exp:'pH=7时c(H⁺)=1×10⁻⁷ mol·L⁻¹，而100℃时c(OH⁻)=Kw/c(H⁺)=1×10⁻¹²/1×10⁻⁷=1×10⁻⁵ mol·L⁻¹，c(OH⁻)>c(H⁺)，故呈<b>碱性</b>。A把"pH=7即中性"这一只在25℃成立的结论套用了；C、D判断错。',tag:'概念错',src:'2.3 电离平衡与pH'},
+    {q:'将0.1 mol·L⁻¹醋酸溶液加水稀释，下列叙述正确的是',opts:['A. 电离程度增大，c(H⁺)减小','B. 电离程度减小，c(H⁺)减小','C. 电离程度增大，c(H⁺)增大','D. Ka增大，c(H⁺)增大'],ans:0,exp:'"<b>越稀越电离</b>"：稀释促进弱酸电离，电离程度增大；但溶液体积增大占主导，c(H⁺)仍<b>减小</b>。B错在电离程度；C错在c(H⁺)变化方向；D中Ka只随温度变化，稀释不改变Ka。',tag:'推断断链',src:'2.3 电离平衡与pH'},
+    {q:'pH=3的醋酸溶液稀释10倍后，其pH',opts:['A. 等于4','B. 在3与4之间','C. 大于4','D. 仍等于3'],ans:1,exp:'若为强酸，稀释10倍pH增大1个单位到4；醋酸是弱酸，稀释时<b>继续电离</b>补充部分H⁺，故pH增大不足1个单位，处于3~4之间。A是强酸的结果；C、D违背稀释规律。',tag:'推断断链',src:'2.3 电离平衡与pH'},
+    {q:'pH相同、体积相同的盐酸和醋酸，分别与足量锌粒反应，下列说法正确的是',opts:['A. 两者产生的H₂一样多','B. 醋酸产生的H₂多','C. 盐酸产生的H₂多','D. 反应过程中两者速率始终相同'],ans:1,exp:'pH相同意味着初始c(H⁺)相同，但醋酸是弱酸，<b>总酸的物质的量远大于盐酸</b>，与足量锌反应时能提供更多H⁺，产生H₂更多。A只看初始c(H⁺)；C方向相反；D中随反应进行醋酸继续电离，速率衰减较慢，两者速率不同。',tag:'推断断链',src:'2.3 电离平衡与pH'},
+    {q:'将pH=2的盐酸与pH=4的盐酸等体积混合，混合后溶液的pH约为',opts:['A. 3.0','B. 2.3','C. 4.0','D. 2.7'],ans:1,exp:'c(H⁺)=(10⁻²+10⁻⁴)/2≈5.05×10⁻³ mol·L⁻¹，pH=-lg(5.05×10⁻³)≈2.3。A是简单取平均pH的错误做法（pH不能直接算术平均）；C等于稀溶液pH；D的数值无计算依据。',tag:'计算错',src:'2.3 电离平衡与pH'},
+    {q:'下列溶液中，水的电离程度最大的是',opts:['A. 0.1 mol·L⁻¹ HCl','B. 0.1 mol·L⁻¹ NaOH','C. 0.1 mol·L⁻¹ NH₄Cl','D. 0.1 mol·L⁻¹ NaCl'],ans:2,exp:'酸、碱<b>抑制</b>水的电离，能水解的盐<b>促进</b>水的电离。NH₄Cl中NH₄⁺水解消耗OH⁻，促进水的电离，程度最大。A、B中H⁺、OH⁻抑制电离；D中NaCl不水解，水的电离程度与纯水接近，小于C。',tag:'推断断链',src:'2.3 电离平衡与pH'},
+    {q:'醋酸的电离常数Ka只随下列哪种因素变化',opts:['A. 醋酸溶液的浓度','B. 温度','C. 加入少量盐酸','D. 加水稀释'],ans:1,exp:'电离常数Ka是平衡常数的一种，<b>只随温度变化</b>。A改变浓度只改变电离程度；C中加盐酸使电离平衡左移，但Ka不变；D中稀释促进电离，Ka仍不变。',tag:'概念错',src:'2.3 电离平衡与pH'}
+  ],
+  'xb1-3-1': [
+    {q:'下列溶液显碱性的是',opts:['A. NH₄Cl溶液','B. Na₂CO₃溶液','C. NaCl溶液','D. NaHSO₄溶液'],ans:1,exp:'"<b>有弱才水解，谁强显谁性</b>"。Na₂CO₃是强碱弱酸盐，CO₃²⁻水解使溶液显碱性。A中NH₄Cl是强酸弱碱盐，显酸性；C中NaCl不水解，显中性；D中NaHSO₄能电离出H⁺，显酸性。',tag:'概念错',src:'3.1 盐类水解'},
+    {q:'明矾能用于净水，其原因是',opts:['A. Al³⁺水解生成Al(OH)₃胶体，吸附悬浮杂质','B. 明矾具有强氧化性，能杀灭细菌','C. 明矾溶液显酸性，可溶解杂质','D. 明矾与水反应生成Al(OH)₃沉淀，使杂质沉降'],ans:0,exp:'Al³⁺+3H₂O⇌Al(OH)₃(胶体)+3H⁺，胶体表面积大，能<b>吸附</b>悬浮杂质而净水。B中明矾没有强氧化性（氯气、臭氧才是消毒剂）；C中酸性不能净水；D中生成的是胶体而非沉淀，靠吸附而非沉降。',tag:'推断断链',src:'3.1 盐类水解'},
+    {q:'用热的纯碱溶液清洗油污效果更好，其原因是',opts:['A. CO₃²⁻水解吸热，升温促进水解，溶液碱性增强','B. 升温使Na₂CO₃的溶解度显著增大','C. 纯碱能与油污直接发生反应','D. 升温使油污溶解于水'],ans:0,exp:'油脂在碱性条件下水解（皂化）而除去；CO₃²⁻水解是<b>吸热</b>过程，升温促进水解，c(OH⁻)增大，去油污能力增强。B中溶解度变化不是主因；C中纯碱不与油污直接反应；D中油污不溶于水。',tag:'推断断链',src:'3.1 盐类水解'},
+    {q:'配制FeCl₃溶液时，常加入少量盐酸，其目的是',opts:['A. 抑制Fe³⁺水解','B. 促进Fe³⁺水解','C. 防止Fe³⁺被氧化','D. 增大FeCl₃的溶解度'],ans:0,exp:'Fe³⁺+3H₂O⇌Fe(OH)₃+3H⁺，加盐酸使c(H⁺)增大，平衡左移，<b>抑制水解</b>，防止溶液变浑浊。B方向相反；C中防止氧化需加铁粉或抗氧剂；D中溶解度与加酸无关。',tag:'推断断链',src:'3.1 盐类水解'},
+    {q:'下列离子在溶液中能大量共存的是',opts:['A. Al³⁺与CO₃²⁻','B. Fe³⁺与HCO₃⁻','C. NH₄⁺与CH₃COO⁻','D. Al³⁺与AlO₂⁻'],ans:2,exp:'A、B、D中两种离子水解相互促进（<b>双水解</b>），生成沉淀或气体，不能大量共存：2Al³⁺+3CO₃²⁻+3H₂O=2Al(OH)₃↓+3CO₂↑，Al³⁺+3AlO₂⁻+6H₂O=4Al(OH)₃↓。C中NH₄⁺与CH₃COO⁻水解相互促进程度很小，可大量共存（醋酸铵溶液）。',tag:'推断断链',src:'3.1 盐类水解'},
+    {q:'下列水解的离子方程式书写正确的是',opts:['A. CO₃²⁻+H₂O⇌HCO₃⁻+OH⁻','B. CO₃²⁻+2H₂O⇌H₂CO₃+2OH⁻','C. Fe³⁺+3H₂O⇌Fe(OH)₃↓+3H⁺','D. Al³⁺+3H₂O=Al(OH)₃↓+3H⁺'],ans:0,exp:'多元弱酸根<b>分步水解</b>，以第一步为主，用"⇌"且不标"↓"。B把两步合并写成一步；C、D中水解程度小，不生成沉淀，不能标"↓"，D还误用等号。',tag:'用语错',src:'3.1 盐类水解'},
+    {q:'物质的量浓度相同的①Na₂CO₃ ②NaHCO₃ ③NaCl ④NH₄Cl四种溶液，pH由大到小的顺序是',opts:['A. ①>②>③>④','B. ②>①>③>④','C. ①>②>④>③','D. ④>③>②>①'],ans:0,exp:'CO₃²⁻水解程度大于HCO₃⁻，故①碱性最强；②弱碱性；③中性；④NH₄⁺水解显酸性，pH最小。顺序为①>②>③>④。B把①②颠倒；C把③④颠倒；D完全反序。',tag:'推断断链',src:'3.1 盐类水解'}
+  ],
+  'xb1-3-2': [
+    {q:'下列关于溶度积Ksp的说法正确的是',opts:['A. Ksp只与温度有关，与离子浓度无关','B. 加入同离子后Ksp减小','C. Ksp越大，该难溶物越难溶','D. Ksp随溶液体积增大而增大'],ans:0,exp:'Ksp是沉淀溶解平衡的平衡常数，<b>只随温度变化</b>。B中加同离子只降低溶解度，不改变Ksp；C中同类型难溶物Ksp越小越难溶；D中Ksp与体积无关。',tag:'概念错',src:'3.2 沉淀溶解平衡'},
+    {q:'向含AgCl白色沉淀的溶液中加入KI溶液，白色沉淀逐渐转化为黄色沉淀，这说明',opts:['A. Ksp(AgI)<Ksp(AgCl)，沉淀向溶解度更小的方向转化','B. Ksp(AgI)>Ksp(AgCl)','C. AgCl的溶解度小于AgI','D. 发生了氧化还原反应'],ans:0,exp:'AgCl(s)+I⁻⇌AgI(s)+Cl⁻，沉淀转化总是向<b>溶解度更小（同类型时Ksp更小）</b>的方向进行。B、C与事实相反；D中沉淀转化属于沉淀溶解平衡移动，不是氧化还原。',tag:'推断断链',src:'3.2 沉淀溶解平衡'},
+    {q:'除去CuCl₂溶液中混有的少量Fe³⁺，可加入CuO调节溶液的pH，其原理是',opts:['A. 使Fe³⁺水解生成Fe(OH)₃沉淀而除去，且不引入新杂质','B. 使Cu²⁺沉淀而除去','C. 把Fe³⁺氧化为更高价态','D. 把Fe³⁺还原为Fe'],ans:0,exp:'Fe³⁺在pH≈3.2时已完全沉淀，而Cu²⁺在pH≈5才沉淀，故调pH至3~4可使Fe³⁺以Fe(OH)₃除去；加CuO消耗H⁺、促进水解，且不引入新杂质。B会损失目标产物；C、D中Fe³⁺已是最高价，无需也不宜氧化还原。',tag:'推断断链',src:'3.2 沉淀溶解平衡'},
+    {q:'除去水壶中水垢（主要成分为CaCO₃和Mg(OH)₂），可加入的试剂是',opts:['A. 稀盐酸或食醋','B. 氢氧化钠溶液','C. 食盐水','D. 蒸馏水'],ans:0,exp:'CaCO₃、Mg(OH)₂都能溶于酸：CaCO₃+2H⁺=Ca²⁺+CO₂↑+H₂O，Mg(OH)₂+2H⁺=Mg²⁺+2H₂O。B中NaOH不能溶解二者；C、D中水垢不溶于食盐水和蒸馏水。',tag:'概念错',src:'3.2 沉淀溶解平衡'},
+    {q:'关于难溶电解质的溶解平衡，下列说法正确的是',opts:['A. 难溶电解质在水中完全不溶解','B. 饱和溶液中溶解速率等于沉淀速率，存在溶解平衡','C. 加入同离子后沉淀完全不再溶解','D. 溶解平衡只在加热时才存在'],ans:1,exp:'"难溶"不等于"不溶"，饱和溶液中存在<b>动态的溶解平衡</b>：v(溶解)=v(沉淀)。A绝对化；C中加同离子只是抑制溶解，仍有极少量溶解；D中溶解平衡在常温下同样存在。',tag:'概念错',src:'3.2 沉淀溶解平衡'},
+    {q:'已知25℃时Ksp(AgCl)=1.8×10⁻¹⁰，则AgCl饱和溶液中c(Ag⁺)约为',opts:['A. 1.8×10⁻¹⁰ mol·L⁻¹','B. 1.34×10⁻⁵ mol·L⁻¹','C. 9.0×10⁻¹¹ mol·L⁻¹','D. 1.8×10⁻⁵ mol·L⁻¹'],ans:1,exp:'AgCl(s)⇌Ag⁺+Cl⁻，c(Ag⁺)=c(Cl⁻)=√Ksp=√(1.8×10⁻¹⁰)≈1.34×10⁻⁵ mol·L⁻¹。A直接把Ksp当作浓度；C误把Ksp除以2；D开方运算错误。',tag:'计算错',src:'3.2 沉淀溶解平衡'},
+    {q:'已知Ksp(AgCl)=1.8×10⁻¹⁰、Ksp(AgBr)=5.0×10⁻¹³、Ksp(AgI)=8.3×10⁻¹⁷，三者均为1∶1型，则溶解度大小顺序为',opts:['A. AgCl>AgBr>AgI','B. AgI>AgBr>AgCl','C. AgBr>AgCl>AgI','D. 三者相等'],ans:0,exp:'同类型（1∶1型）难溶物可直接用Ksp比较溶解度，<b>Ksp越大溶解度越大</b>：AgCl>AgBr>AgI。B完全反序；C把AgBr、AgCl顺序弄错；D显然不符。',tag:'推断断链',src:'3.2 沉淀溶解平衡'}
+  ],
+  'xb1-4-1': [
+    {q:'氢氧燃料电池中，通入氢气的一极',opts:['A. 是负极，发生氧化反应','B. 是正极，发生还原反应','C. 是负极，发生还原反应','D. 是正极，发生氧化反应'],ans:0,exp:'燃料电池中<b>通入燃料（H₂）的一极为负极</b>，燃料失电子被氧化；通入氧化剂（O₂）的一极为正极，发生还原反应。B、C、D都在"电极名称—反应类型"的对应上出错。',tag:'概念错',src:'4.1 原电池'},
+    {q:'原电池工作时，电解质溶液中的阳离子移向',opts:['A. 正极','B. 负极','C. 不移动','D. 两极都移向'],ans:0,exp:'为维持溶液电中性，<b>阳离子移向正极</b>（正极得电子）、阴离子移向负极。B方向颠倒；C中离子必须定向移动才能形成闭合回路；D不符合电荷平衡。',tag:'概念错',src:'4.1 原电池'},
+    {q:'酸性氢氧燃料电池中，负极的电极反应式为',opts:['A. H₂-2e⁻=2H⁺','B. O₂+4H⁺+4e⁻=2H₂O','C. H₂+2OH⁻-2e⁻=2H₂O','D. 2H₂O+O₂+4e⁻=4OH⁻'],ans:0,exp:'酸性介质中H₂失电子生成H⁺：H₂-2e⁻=2H⁺。B是酸性介质的<b>正极</b>反应；C是碱性介质的负极反应；D是碱性介质的正极反应。',tag:'用语错',src:'4.1 原电池'},
+    {q:'双液原电池中盐桥的作用是',opts:['A. 只传导电子','B. 形成闭合回路并平衡两极区电荷，其中Cl⁻移向负极区、K⁺移向正极区','C. 为反应提供反应物','D. 加快电子在导线中的流动'],ans:1,exp:'盐桥中离子定向移动<b>形成闭合回路</b>并平衡两半电池的电荷：阴离子（Cl⁻）移向负极区、阳离子（K⁺）移向正极区。A中电子只在导线中移动，不经过溶液和盐桥；C中盐桥不参与电极反应；D中电子流速由外电路决定。',tag:'概念错',src:'4.1 原电池'},
+    {q:'原电池工作时，下列叙述正确的是',opts:['A. 电子通过电解质溶液从负极流向正极','B. 电子经外电路从负极流向正极，溶液中靠离子定向移动导电','C. 电流方向由负极经外电路流向正极','D. 正极发生氧化反应'],ans:1,exp:'电子只在<b>外电路</b>中由负极流向正极，<b>不进入电解质溶液</b>；溶液内靠离子定向移动导电。A把电子路径说错；C中电流方向与电子流向相反，应由正极经外电路流向负极；D中正极发生还原反应。',tag:'概念错',src:'4.1 原电池'},
+    {q:'铅蓄电池放电时负极发生氧化反应；充电时该极应连接电源的',opts:['A. 负极，作阴极发生还原反应','B. 正极，作阳极发生氧化反应','C. 负极，作阳极发生氧化反应','D. 正极，作阴极发生还原反应'],ans:0,exp:'放电时的负极在充电时成为<b>阴极</b>，接电源<b>负极</b>，发生还原反应（被还原回原来的物质）。B、C、D都在"电极名称—所接电源—反应类型"的对应上出错：充电时阳极接正极、阴极接负极。',tag:'推断断链',src:'4.1 原电池'},
+    {q:'由Mg、Al两种电极和NaOH溶液组成的原电池中，负极是',opts:['A. Mg','B. Al','C. 两者都作负极','D. 无法判断'],ans:1,exp:'判断负极不能只看金属活动性，要看<b>谁与电解质溶液能发生氧化反应</b>。Al能与NaOH溶液反应（2Al+2OH⁻+2H₂O=2AlO₂⁻+3H₂↑）而Mg不能，故Al失电子作负极。A只看活动性；C、D判断错误。',tag:'推断断链',src:'4.1 原电池'}
+  ],
+  'xb1-4-2': [
+    {q:'电解池中，与电源正极相连的电极是',opts:['A. 阳极，发生氧化反应','B. 阴极，发生还原反应','C. 阳极，发生还原反应','D. 阴极，发生氧化反应'],ans:0,exp:'电解池中<b>阳极接电源正极</b>，发生<b>氧化反应</b>（阴离子或电极本身失电子）；阴极接电源负极，发生还原反应。B、C、D都在电极名称或反应类型上出错。',tag:'概念错',src:'4.2 电解池'},
+    {q:'用惰性电极电解下列溶液，阳极上先产生Cl₂的是',opts:['A. NaCl溶液','B. Na₂SO₄溶液','C. NaOH溶液','D. CuSO₄溶液'],ans:0,exp:'阳极放电顺序为S²⁻>I⁻>Br⁻>Cl⁻>OH⁻>含氧酸根。A中Cl⁻浓度大，优先于OH⁻放电生成Cl₂；B、C中无Cl⁻，阳极上OH⁻放电生成O₂；D中OH⁻放电生成O₂。',tag:'推断断链',src:'4.2 电解池'},
+    {q:'用惰性电极电解CuSO₄溶液，阴极的产物是',opts:['A. Cu','B. H₂','C. O₂','D. Cu和H₂'],ans:0,exp:'阴极上氧化性强的离子先得电子，Ag⁺>Cu²⁺>H⁺，故Cu²⁺优先放电析出<b>Cu</b>（Cu²⁺+2e⁻=Cu）。B、D中H⁺要在Cu²⁺几乎耗尽后才放电；C中O₂在阳极产生。',tag:'推断断链',src:'4.2 电解池'},
+    {q:'氯碱工业中，阳极和阴极上生成的气体分别是',opts:['A. Cl₂、H₂','B. H₂、Cl₂','C. O₂、H₂','D. Cl₂、O₂'],ans:0,exp:'阳极：2Cl⁻-2e⁻=Cl₂↑；阴极：2H₂O+2e⁻=H₂↑+2OH⁻，同时生成NaOH。B把两极颠倒；C中阳极产物错（有高浓度Cl⁻时Cl⁻优先）；D中阴极产物错。',tag:'概念错',src:'4.2 电解池'},
+    {q:'钢铁在中性潮湿空气中主要发生吸氧腐蚀，其正极反应式为',opts:['A. O₂+4e⁻+2H₂O=4OH⁻','B. 2H⁺+2e⁻=H₂↑','C. Fe-2e⁻=Fe²⁺','D. O₂+4e⁻+4H⁺=2H₂O'],ans:0,exp:'中性或弱酸性环境中发生<b>吸氧腐蚀</b>，正极O₂得电子并与水结合生成OH⁻：O₂+4e⁻+2H₂O=4OH⁻。B是酸性较强时的析氢腐蚀；C是负极（铁）反应；D是酸性介质中的正极反应式。',tag:'用语错',src:'4.2 电解池'},
+    {q:'在船壳上连接锌块以防止钢铁腐蚀，这种方法叫',opts:['A. 牺牲阳极的阴极保护法，锌作负极被腐蚀','B. 外加电流的阴极保护法','C. 牺牲阴极的阳极保护法','D. 电镀'],ans:0,exp:'锌比铁活泼，二者接触形成原电池，<b>锌作负极（阳极）被腐蚀</b>，铁作正极被保护，称为牺牲阳极的阴极保护法。B需要外接电源；C名称与原理都错；D电镀是表面镀层，不是牺牲阳极。',tag:'概念错',src:'4.2 电解池'},
+    {q:'电解精炼铜时，粗铜应作',opts:['A. 阳极','B. 阴极','C. 电解质溶液','D. 盐桥'],ans:0,exp:'粗铜作<b>阳极</b>，不断溶解（Cu-2e⁻=Cu²⁺），纯铜作阴极，Cu²⁺在阴极析出；比铜活泼的杂质溶解进入溶液，不如铜活泼的杂质形成阳极泥。B会使粗铜中的杂质进入产品；C、D位置错误。',tag:'概念错',src:'4.2 电解池'},
+    {q:'用惰性电极电解含少量Na₂SO₄的水，两极生成气体的体积比V(H₂)∶V(O₂)为',opts:['A. 1∶2','B. 2∶1','C. 1∶1','D. 4∶1'],ans:1,exp:'阴极2H₂O+2e⁻=H₂↑+2OH⁻，阳极2H₂O-4e⁻=O₂↑+4H⁺，由电子守恒得H₂与O₂的物质的量之比为2∶1，同温同压下体积比也是<b>2∶1</b>。A把比例颠倒；C、D与电极反应不符。',tag:'计算错',src:'4.2 电解池'}
+  ]
+
+,
+'xb2-1-1': [
+    {q:'下列基态原子的电子排布式正确的是',opts:['A. Cr：[Ar]3d⁴4s²','B. Cr：[Ar]3d⁵4s¹','C. Cu：[Ar]3d⁹4s²','D. Fe：[Ar]3d⁸'],ans:1,exp:'Cr的24个电子按能量顺序应为3d⁴4s²，但<b>半充满更稳定</b>，故3d轨道上1个4s电子跃迁，实际为[Ar]3d⁵4s¹。C中Cu应为[Ar]3d¹⁰4s¹（全充满更稳定）；D中Fe应为[Ar]3d⁶4s²。这体现"<b>半充满、全充满</b>"规则对Cr、Cu的特殊影响。',tag:'概念错',src:'1.1 原子结构'},
+    {q:'同一原子轨道中最多容纳的2个电子，其运动状态必定',opts:['A. 自旋方向相反','B. 自旋方向相同','C. 能量不同','D. 电子云形状不同'],ans:0,exp:'根据<b>泡利不相容原理</b>，同一原子轨道中若有两个电子，其自旋方向必须相反。B违背泡利原理；C中同一轨道内电子能量相同；D中同一轨道只有一种形状。',tag:'概念错',src:'1.1 原子结构'},
+    {q:'下列关于洪特规则的叙述正确的是',opts:['A. 同一能级的轨道上电子总是优先成对','B. 基态原子中同一能级的不同轨道上，电子尽可能分占不同轨道且自旋平行','C. 电子总是先填能量较高的轨道','D. 每个原子轨道最多容纳1个电子'],ans:1,exp:'洪特规则：同一能级（如3个2p轨道）上，电子<b>优先单独分占不同轨道</b>，且<b>自旋平行</b>。A与洪特规则相反；C违背能量最低原理（先填能量低的轨道）；D中每个轨道可容纳2个自旋相反的电子。',tag:'概念错',src:'1.1 原子结构'},
+    {q:'下列元素第一电离能的大小关系正确的是',opts:['A. Be>B','B. C>N','C. O>N','D. Al>Mg'],ans:0,exp:'同周期总体增大，但<b>ⅡA族>ⅢA族</b>（Be的2s²全充满较稳定，B易失1个2p电子）、<b>ⅤA族>ⅥA族</b>（N的2p³半充满）。故Be>B、N>C、N>O。D中Mg的3s²全充满，Mg>Al。',tag:'推断断链',src:'1.1 原子结构'},
+    {q:'基态Fe原子的电子排布式为',opts:['A. [Ar]3d⁶4s²','B. [Ar]3d⁸','C. [Ar]3d⁵4s²','D. [Ar]3d⁴4s²'],ans:0,exp:'Fe为26号元素：1s²2s²2p⁶3s²3p⁶3d⁶4s²，简写为[Ar]3d⁶4s²。B中3d⁸、4s上无电子，不符合能量最低原理，应为3d⁶4s²；C的[Ar]3d⁵4s²共25个电子，那是Mn的排布；D的电子总数不是26。',tag:'用语错',src:'1.1 原子结构'},
+    {q:'n=3的电子层中，轨道数目和最多容纳的电子数分别为',opts:['A. 3、6','B. 9、18','C. 9、12','D. 3、8'],ans:1,exp:'n=3时有3s、3p、3d三个能级，轨道数为1+3+5=<b>9</b>，每个轨道最多2个电子，故最多容纳<b>18</b>个。A只算到3p；C电子数算错；D回到n=2的结果。',tag:'计算错',src:'1.1 原子结构'},
+    {q:'下列关于基态与激发态的说法正确的是',opts:['A. 基态原子吸收能量后可跃迁到激发态，激发态不稳定','B. 激发态原子的能量低于基态原子','C. 基态原子不能吸收能量','D. 电子在能级间跃迁时不会产生光谱'],ans:0,exp:'基态是能量最低的状态，吸收一定能量后电子跃迁到<b>激发态</b>，激发态能量高、不稳定，会辐射能量回到基态，形成<b>发射光谱</b>；吸收能量时形成吸收光谱。B把能量高低弄反；C与原子吸收光谱事实矛盾；D与光谱分析原理矛盾。',tag:'概念错',src:'1.1 原子结构'}
+  ],
+  'xb2-1-2': [
+    {q:'下列元素中电负性最大的是',opts:['A. F','B. O','C. Cl','D. N'],ans:0,exp:'F的电负性为<b>4.0，是周期表中最大的</b>元素。同一周期从左到右电负性增大，故O>N；同一主族从上到下减小，故F>Cl；综合比较F最大。',tag:'概念错',src:'1.2 电负性'},
+    {q:'下列元素电负性由小到大的顺序正确的是',opts:['A. Na<Mg<Al<Si','B. Si<Al<Mg<Na','C. Mg<Na<Al<Si','D. Na<Al<Mg<Si'],ans:0,exp:'Na、Mg、Al、Si同处第三周期，电负性<b>从左到右依次增大</b>，故Na<Mg<Al<Si。B完全反序；C把Na、Mg顺序弄反；D把Al、Mg顺序弄反。',tag:'推断断链',src:'1.2 电负性'},
+    {q:'两元素电负性差值大于1.7时，通常形成的化学键是',opts:['A. 离子键','B. 非极性共价键','C. 金属键','D. 氢键'],ans:0,exp:'电负性差值较大（>1.7）说明电子偏移程度大，成键电子几乎完全转移，形成<b>离子键</b>；差值较小则形成共价键，差值为0形成非极性共价键。C金属键与电负性差值无此关系；D氢键不是靠电负性差值判断的化学键。',tag:'概念错',src:'1.2 电负性'},
+    {q:'下列元素性质相似，符合"对角线规则"的一组是',opts:['A. Li与Mg','B. Na与Mg','C. Li与Al','D. Be与B'],ans:0,exp:'周期表中处于<b>左上—右下对角线位置</b>的元素性质相似，如Li与Mg、Be与Al、B与Si。B中Na与Mg不同族也不同周期对角位置；C应改为Be与Al；D中Be与B同周期相邻，性质差异明显。',tag:'概念错',src:'1.2 电负性'},
+    {q:'在化合物中，电负性较大的元素通常显',opts:['A. 正价','B. 负价','C. 零价','D. 无法确定'],ans:1,exp:'成键时电负性大的原子吸引电子能力强，共用电子对偏向它，故显<b>负价</b>；电负性小的显正价。A方向颠倒；C中零价只出现在单质中；D中由电负性大小即可判断。',tag:'概念错',src:'1.2 电负性'},
+    {q:'元素的电负性越小，一般说明该元素',opts:['A. 非金属性越强','B. 金属性越强','C. 原子半径越小','D. 第一电离能越大'],ans:1,exp:'电负性越小，吸引电子能力越弱、越易失电子，<b>金属性越强</b>。A方向相反；C中同周期电负性小的元素原子半径往往更大；D中电负性与第一电离能总体同向变化，不会出现"电负性小而电离能大"的一般规律。',tag:'推断断链',src:'1.2 电负性'}
+  ],
+  'xb2-2-1': [
+    {q:'乙烯分子中C=C双键的组成是',opts:['A. 1个σ键和1个π键','B. 2个σ键','C. 2个π键','D. 1个σ键和2个π键'],ans:0,exp:'双键由<b>1个σ键</b>（头碰头重叠）和<b>1个π键</b>（肩并肩重叠）组成；单键为1个σ键，三键为1个σ键加2个π键。B、C都没有考虑σ、π两种成分的搭配；D把三键的组成套用到双键上。',tag:'概念错',src:'2.1 共价键与杂化'},
+    {q:'N₂分子中σ键和π键的数目分别为',opts:['A. 1个、1个','B. 1个、2个','C. 2个、1个','D. 3个、0个'],ans:1,exp:'N≡N为三键，含<b>1个σ键和2个π键</b>。A是双键的情况；C把σ、π数目颠倒；D把三键误认为3个σ键。',tag:'概念错',src:'2.1 共价键与杂化'},
+    {q:'CO₂分子中碳原子的杂化方式和分子空间构型分别是',opts:['A. sp，直线形','B. sp²，平面三角形','C. sp³，正四面体形','D. sp，V形'],ans:0,exp:'CO₂中C的价层电子对数=2个σ键+0个孤对=2，为<b>sp杂化</b>，分子呈<b>直线形</b>（O=C=O）。B把sp²对应到3个σ键的情形；C对应4个σ键；D中sp杂化不可能形成V形。',tag:'推断断链',src:'2.1 共价键与杂化'},
+    {q:'NH₃分子的空间构型和氮原子的杂化方式分别是',opts:['A. 平面三角形，sp²','B. 三角锥形，sp³','C. 正四面体形，sp³','D. V形，sp³'],ans:1,exp:'N的价层电子对数=3个σ键+1个孤对=4，为<b>sp³杂化</b>；由于有一对孤对电子占据一个杂化轨道，分子呈<b>三角锥形</b>而非正四面体。A少算孤对；C忽略孤对的影响；D中V形是2个σ键加2个孤对（如H₂O）的情形。',tag:'推断断链',src:'2.1 共价键与杂化'},
+    {q:'H₂O分子中氧原子的杂化方式和分子空间构型分别是',opts:['A. sp³，V形','B. sp²，V形','C. sp³，直线形','D. sp，直线形'],ans:0,exp:'O的价层电子对数=2个σ键+2个孤对=4，<b>sp³杂化</b>；两对孤对使键角被压缩，分子呈<b>V形</b>（约104.5°）。B杂化方式错；C中sp³且有孤对不可能是直线形；D完全不符。',tag:'推断断链',src:'2.1 共价键与杂化'},
+    {q:'用价层电子对数判断，SO₂中硫原子的价层电子对数为',opts:['A. 2','B. 3','C. 4','D. 5'],ans:1,exp:'SO₂中S与2个O形成2个σ键，S上还有1对孤对电子，价层电子对数=2+1=<b>3</b>，为sp²杂化，分子呈V形。A只数了σ键；C、D都没有正确数孤对。',tag:'计算错',src:'2.1 共价键与杂化'},
+    {q:'苯分子中碳原子的杂化方式是',opts:['A. sp³','B. sp²','C. sp','D. 不发生杂化'],ans:1,exp:'苯中每个碳形成3个σ键（2个C—C、1个C—H），价层电子对数为3，为<b>sp²杂化</b>；每个碳未参与杂化的p轨道垂直于环平面，6个p轨道形成大π键。A对应4个σ键；C对应2个σ键；D与苯的平面结构不符。',tag:'概念错',src:'2.1 共价键与杂化'},
+    {q:'NH₄⁺中存在的化学键类型是',opts:['A. 只有极性共价键','B. 3个普通共价键和1个配位键','C. 离子键','D. 非极性共价键'],ans:1,exp:'NH₄⁺中N以sp³杂化，3个N—H由N、H各提供1个电子形成普通共价键，第4个N—H由N提供孤对电子、H⁺提供空轨道形成<b>配位键</b>；4个N—H完全等同。A漏掉配位键的存在；C中NH₄⁺内部只有共价键（与Cl⁻之间才是离子键）；D中N—H是极性键。',tag:'概念错',src:'2.1 共价键与杂化'}
+  ],
+  'xb2-2-2': [
+    {q:'下列分子之间能形成氢键的是',opts:['A. H₂S','B. H₂O','C. HCl','D. CH₄'],ans:1,exp:'氢键形成条件是<b>与电负性强、半径小的原子（F、O、N）相连的H</b>，即X—H…Y中X、Y为F、O、N。H₂O符合；A中S电负性不够大；C中Cl电负性不够；D中C—H的氢几乎不带正电性。',tag:'概念错',src:'2.2 氢键'},
+    {q:'H₂O的沸点比H₂S、H₂Se、H₂Te都高，主要原因是',opts:['A. 水分子间存在氢键','B. 水分子的极性最大','C. 水的相对分子质量最小','D. 水分子内O—H键最强'],ans:0,exp:'同族氢化物沸点本应随相对分子质量增大而升高，H₂O出现<b>反常</b>，原因是分子间形成<b>氢键</b>，需额外能量才能汽化。B中极性大小不足以造成如此大的差异；C中相对分子质量小本应使沸点更低；D中分子内键强弱影响化学性质，不直接决定沸点。',tag:'推断断链',src:'2.2 氢键'},
+    {q:'关于氢键，下列说法正确的是',opts:['A. 氢键是一种化学键，键能比共价键大','B. 氢键属于分子间作用力，比共价键弱但一般比范德华力强','C. 氢键只存在于分子之间，不存在于分子内','D. 氢键的形成与元素的电负性无关'],ans:1,exp:'氢键本质是<b>分子间作用力</b>，强度介于化学键与范德华力之间（约十几到几十kJ·mol⁻¹）。A把氢键当成化学键且键能说反；C中分子内也可有氢键（如邻羟基苯甲醛）；D中氢键正依赖F、O、N的强电负性。',tag:'概念错',src:'2.2 氢键'},
+    {q:'根据相似相溶原理，下列物质难溶于水的是',opts:['A. 乙醇','B. 乙醛','C. 苯','D. 乙酸'],ans:2,exp:'水是极性溶剂。<b>苯是非极性分子</b>，且不能与水形成氢键，故难溶于水。A、B、D都是极性分子且含O，能与水形成氢键，均易溶于水。',tag:'推断断链',src:'2.2 氢键'},
+    {q:'HF的沸点比HCl高，其主要原因是',opts:['A. HF分子间能形成氢键','B. HF的相对分子质量更大','C. HF是弱酸','D. H—F键的键能更小'],ans:0,exp:'F电负性极大、半径小，HF分子间可形成<b>氢键</b>，使其沸点反常升高（甚至高于相对分子质量更大的HCl）。B中HCl相对分子质量更大，按范德华力规律HCl沸点应更高，与事实矛盾正好说明氢键的作用；C酸性强弱与沸点无关；D键能小反而更易断裂，与沸点升高无关。',tag:'推断断链',src:'2.2 氢键'},
+    {q:'冰的密度比液态水小，主要原因是',opts:['A. 冰中水分子通过氢键形成空旷的空间结构，分子排列疏松','B. 冰中不存在氢键','C. 冰中分子间作用力是共价键','D. 冰中水分子发生了解离'],ans:0,exp:'冰中每个水分子通过<b>氢键</b>与周围4个水分子相连，形成<b>空旷的四面体网状结构</b>，空隙大，故密度小于液态水。B与事实相反；C中分子间作用力不是共价键；D中冰中水分子并未大量解离。',tag:'推断断链',src:'2.2 氢键'}
+  ],
+  'xb2-3-1': [
+    {q:'立方晶胞中，位于顶点、棱上、面上、体心的微粒对晶胞的贡献分别为',opts:['A. 1/8、1/4、1/2、1','B. 1/4、1/8、1/2、1','C. 1/8、1/2、1/4、1','D. 1/2、1/4、1/8、1'],ans:0,exp:'均摊法：顶点被8个晶胞共用→<b>1/8</b>；棱上被4个共用→<b>1/4</b>；面上被2个共用→<b>1/2</b>；体心完全属于该晶胞→<b>1</b>。B、C、D都把顶点/棱/面的贡献顺序弄错。',tag:'概念错',src:'3.1 晶胞计算'},
+    {q:'NaCl晶体中，每个Na⁺周围最近且等距离的Cl⁻数目（配位数）为',opts:['A. 4','B. 6','C. 8','D. 12'],ans:1,exp:'NaCl为面心立方型结构，每个Na⁺被<b>6个</b>Cl⁻包围（上下、前后、左右各1个），配位数为<b>6</b>，Cl⁻的配位数也是6。A、C、D分别是其他结构（如ZnS、CsCl、面心立方金属）的配位数。',tag:'概念错',src:'3.1 晶胞计算'},
+    {q:'面心立方晶胞中，微粒的数目为',opts:['A. 1','B. 2','C. 4','D. 8'],ans:2,exp:'面心立方晶胞：8个顶点各1/8（共1个）+6个面心各1/2（共3个）=<b>4</b>个。A是简单立方；B是体心立方（8×1/8+1=2）；D是把顶点直接按8个计算。',tag:'计算错',src:'3.1 晶胞计算'},
+    {q:'体心立方晶胞中，微粒的配位数为',opts:['A. 6','B. 8','C. 12','D. 4'],ans:1,exp:'体心立方中，体心微粒与8个顶点微粒最近且等距，配位数为<b>8</b>。A是简单立方；C是面心立方（最密堆积）的配位数；D数值无对应结构。',tag:'概念错',src:'3.1 晶胞计算'},
+    {q:'某晶胞边长为a pm，含n个化学式单元，摩尔质量为M g·mol⁻¹，设阿伏加德罗常数为N_A，则晶体密度为',opts:['A. nM/[N_A·(a×10⁻¹⁰)³] g·cm⁻³','B. nM/(N_A·a³) g·cm⁻³','C. nN_A/(M·a³) g·cm⁻³','D. M/(nN_A·a³) g·cm⁻³'],ans:0,exp:'密度ρ=m/V，晶胞质量=n·M/N_A，体积V=a³（pm³）。1 pm=10⁻¹⁰ cm，故须把a换算为<b>cm</b>：V=(a×10⁻¹⁰)³ cm³，ρ=nM/[N_A·(a×10⁻¹⁰)³]。B漏了单位换算，结果偏大10³⁰倍；C、D把分子分母关系写反。',tag:'计算错',src:'3.1 晶胞计算'},
+    {q:'面心立方晶胞中，微粒的配位数为',opts:['A. 8','B. 12','C. 6','D. 4'],ans:1,exp:'面心立方为最密堆积（A1型），每个微粒周围有<b>12个</b>最近邻（同层6个、上层3个、下层3个）。A是体心立方的配位数；C是NaCl型离子晶体的配位数；D数值不符。',tag:'概念错',src:'3.1 晶胞计算'},
+    {q:'铜的晶胞为面心立方，晶胞参数a=361 pm，铜的摩尔质量为64 g·mol⁻¹，N_A=6.02×10²³ mol⁻¹，则铜的密度约为',opts:['A. 8.9 g·cm⁻³','B. 4.5 g·cm⁻³','C. 17.8 g·cm⁻³','D. 64 g·cm⁻³'],ans:0,exp:'面心立方含4个Cu，V=(3.61×10⁻⁸ cm)³≈4.7×10⁻²³ cm³，ρ=4×64/(6.02×10²³×4.7×10⁻²³)≈<b>8.9 g·cm⁻³</b>（与铜的实际密度接近）。B把微粒数当作2个；C当作8个；D直接把摩尔质量当作密度。',tag:'计算错',src:'3.1 晶胞计算'}
+  ],
+  'xb2-3-2': [
+    {q:'干冰升华时克服的作用力是',opts:['A. 分子间作用力','B. 共价键','C. 离子键','D. 金属键'],ans:0,exp:'干冰是<b>分子晶体</b>，升华是分子由固态直接变为气态，只克服<b>分子间作用力</b>，CO₂分子内的C=O共价键并不断裂。B、C、D分别是原子晶体、离子晶体、金属晶体熔化时可能破坏的作用力。',tag:'概念错',src:'3.2 分子晶体与原子晶体'},
+    {q:'SiO₂熔化时被破坏的作用力是',opts:['A. 分子间作用力','B. 共价键','C. 离子键','D. 氢键'],ans:1,exp:'SiO₂是<b>原子晶体</b>，每个Si与4个O、每个O与2个Si以共价键相连形成空间网状结构，熔化时必须<b>断裂共价键</b>，故熔点很高。A对应分子晶体；C对应离子晶体；D中氢键只在含F—H、O—H、N—H的分子间存在。',tag:'概念错',src:'3.2 分子晶体与原子晶体'},
+    {q:'下列物质熔点由高到低的顺序正确的是',opts:['A. 金刚石>NaCl>干冰','B. 干冰>NaCl>金刚石','C. NaCl>金刚石>干冰','D. 金刚石>干冰>NaCl'],ans:0,exp:'熔点一般规律：<b>原子晶体>离子晶体>分子晶体</b>。金刚石是原子晶体（共价键），NaCl是离子晶体（离子键），干冰是分子晶体（分子间作用力），故金刚石>NaCl>干冰。B、D把干冰排在中间；C把NaCl与金刚石顺序弄反。',tag:'推断断链',src:'3.2 分子晶体与原子晶体'},
+    {q:'下列物质属于原子晶体的是',opts:['A. 干冰','B. 晶体硅','C. 冰','D. 氯化钠'],ans:1,exp:'晶体硅中Si原子以共价键形成空间网状结构，属<b>原子晶体</b>。A、C都是分子晶体；D是离子晶体。',tag:'概念错',src:'3.2 分子晶体与原子晶体'},
+    {q:'下列物质属于分子晶体的是',opts:['A. 金刚石','B. 二氧化硅','C. 干冰','D. 氯化钠'],ans:2,exp:'干冰由CO₂分子通过分子间作用力构成，属<b>分子晶体</b>。A、B都是原子晶体；D是离子晶体。',tag:'概念错',src:'3.2 分子晶体与原子晶体'},
+    {q:'关于石墨晶体，下列说法正确的是',opts:['A. 属于分子晶体','B. 属于原子晶体','C. 属于混合型晶体，层内以共价键结合、层间以范德华力结合','D. 属于离子晶体'],ans:2,exp:'石墨是<b>混合型晶体</b>：层内碳原子sp²杂化以共价键连成平面网状（还含大π键，能导电），<b>层间靠范德华力</b>，故层间易滑动。A、B都只描述了其中一部分作用力，不够准确；D中石墨不含离子。',tag:'概念错',src:'3.2 分子晶体与原子晶体'}
+  ],
+  'xb2-3-3': [
+    {q:'离子晶体的晶格能越大，则',opts:['A. 熔点越高、硬度越大','B. 熔点越低、硬度越小','C. 越容易熔化','D. 与熔点、硬度无关'],ans:0,exp:'晶格能是气态离子结合成1 mol离子晶体时放出的能量，<b>晶格能越大，离子键越强</b>，熔点越高、硬度越大。B、C、D都把晶格能与物理性质的关系忽略或弄反。',tag:'概念错',src:'3.3 离子晶体与金属晶体'},
+    {q:'下列离子晶体中，晶格能最大的是',opts:['A. NaCl','B. MgO','C. KCl','D. KBr'],ans:1,exp:'晶格能与离子电荷数成正比、与离子半径和有关：<b>电荷越高、半径越小，晶格能越大</b>。MgO中Mg²⁺、O²⁻均为2价且半径小，晶格能最大。A、C、D电荷低（1价）或半径大，晶格能都较小。',tag:'推断断链',src:'3.3 离子晶体与金属晶体'},
+    {q:'常温下汞是液态，其主要原因是',opts:['A. 汞的金属键较弱，熔点低','B. 汞属于分子晶体','C. 汞中不含自由电子','D. 汞的离子半径特别大'],ans:0,exp:'汞的价电子为6s²，成键电子少、<b>金属键弱</b>，金属键弱则熔点低，常温下即为液态。B与汞是金属晶体的事实不符；C中金属都含自由电子；D与金属键强弱无关。',tag:'推断断链',src:'3.3 离子晶体与金属晶体'},
+    {q:'金属能导电、导热并具有延展性，其根本原因是',opts:['A. 金属晶体中存在自由电子','B. 金属离子固定不动','C. 金属键具有方向性和饱和性','D. 金属晶体中含有离子键'],ans:0,exp:'金属晶体中金属阳离子与<b>自由电子</b>通过金属键结合：自由电子定向移动导电、传递能量导热；层间滑动时金属键不被破坏，故有延展性。B中离子固定不动不能解释导电；C中金属键<b>没有方向性和饱和性</b>；D中金属晶体不含离子键。',tag:'推断断链',src:'3.3 离子晶体与金属晶体'},
+    {q:'下列物质在熔融状态下能导电的是',opts:['A. NaCl','B. 蔗糖','C. 干冰','D. 金刚石'],ans:0,exp:'NaCl是<b>离子晶体</b>，熔融时离子自由移动而导电。B、C是分子晶体，熔化后仍为分子，不导电；D是原子晶体，熔化后为原子，也不导电。',tag:'推断断链',src:'3.3 离子晶体与金属晶体'},
+    {q:'关于离子晶体，下列说法正确的是',opts:['A. 离子晶体中只存在离子键','B. 离子晶体固态时不导电，熔融或溶于水后导电','C. 离子晶体的熔点一般都很低','D. 离子晶体都易溶于水'],ans:1,exp:'离子晶体固态时离子被束缚在晶格上不能自由移动，故不导电；<b>熔融或溶于水</b>后离子可自由移动而导电。A中可能还含共价键（如NaOH中的O—H）；C中离子键较强，熔点一般较高；D中BaSO₄、AgCl等难溶于水。',tag:'概念错',src:'3.3 离子晶体与金属晶体'}
+  ]
+
+,
+'xb3-1-1': [
+    {q:'下列物质中，羟基直接连在苯环上的是',opts:['A. 乙醇（CH₃CH₂OH）','B. 苯酚（C₆H₅OH）','C. 苯甲醇（C₆H₅CH₂OH）','D. 乙酸（CH₃COOH）'],ans:1,exp:'—OH直接连在<b>苯环</b>上的是<b>酚</b>，连在链烃基上的是醇。B中羟基直接连苯环，属酚。A、C中羟基连在饱和碳上，属醇；D中—COOH是羧基，不是酚羟基。',tag:'概念错',src:'1.1 官能团与分类'},
+    {q:'下列物质属于烃的是',opts:['A. 苯酚','B. 硝基苯','C. 苯','D. 溴苯'],ans:2,exp:'烃是<b>只含C、H两种元素</b>的有机物。苯（C₆H₆）只含C、H，是烃。A含O、B含N和O、D含Br，都是烃的衍生物——说明<b>含苯环不一定是烃</b>。',tag:'概念错',src:'1.1 官能团与分类'},
+    {q:'下列官能团名称与结构简式的对应正确的是',opts:['A. 醛基：—CHO','B. 羧基：—COO—','C. 酯基：—COOH','D. 羟基：—CO—'],ans:0,exp:'醛基为—CHO。B中—COO—是<b>酯基</b>；C中—COOH是<b>羧基</b>；D中—CO—是<b>羰基</b>（酮的官能团），羟基是—OH。B、C、D都把名称与结构对错了。',tag:'用语错',src:'1.1 官能团与分类'},
+    {q:'有机物分子中，决定其化学特性的原子或原子团称为',opts:['A. 官能团','B. 同系物','C. 同分异构体','D. 取代基'],ans:0,exp:'决定有机物化学特性的原子或原子团叫<b>官能团</b>，如—OH、—CHO、—COOH、C=C等。B是结构相似、相差若干个CH₂的一类物质；C是分子式相同、结构不同的物质；D泛指取代某原子上氢的基团，不等同于官能团概念。',tag:'概念错',src:'1.1 官能团与分类'},
+    {q:'下列物质属于烃的衍生物的是',opts:['A. 甲烷','B. 乙烯','C. 溴乙烷','D. 苯'],ans:2,exp:'烃分子中的氢被其他原子或原子团取代后的产物叫烃的衍生物。溴乙烷（C₂H₅Br）含Br，属衍生物。A、B、D都只含C、H，属于烃。',tag:'概念错',src:'1.1 官能团与分类'},
+    {q:'苯酚能与NaOH溶液反应，这说明苯酚具有',opts:['A. 弱酸性','B. 强酸性','C. 碱性','D. 中性'],ans:0,exp:'C₆H₅OH+NaOH→C₆H₅ONa+H₂O，说明苯酚羟基上的氢能电离，具有<b>弱酸性</b>；但其酸性弱于碳酸，不能使石蕊变红。B中苯酚不是强酸；C、D与其与碱反应的事实矛盾。',tag:'推断断链',src:'1.1 官能团与分类'}
+  ],
+  'xb3-1-2': [
+    {q:'戊烷（C₅H₁₂）的同分异构体有',opts:['A. 2种','B. 3种','C. 4种','D. 5种'],ans:1,exp:'C₅H₁₂有<b>3种</b>：正戊烷、异戊烷（2-甲基丁烷）、新戊烷（2,2-二甲基丙烷）。A只数了直链和一种支链；C、D多算了不存在的结构。',tag:'概念错',src:'1.2 同分异构体'},
+    {q:'分子式为C₂H₆O的同分异构体有',opts:['A. 1种','B. 2种','C. 3种','D. 4种'],ans:1,exp:'C₂H₆O有<b>2种</b>：乙醇（CH₃CH₂OH）和二甲醚（CH₃OCH₃），前者属醇、后者属醚。A只想到乙醇；C、D多算了不存在的结构。',tag:'概念错',src:'1.2 同分异构体'},
+    {q:'下列各组物质互为同系物的是',opts:['A. 乙烯和丙烯','B. 乙醇和乙醚','C. 淀粉和纤维素','D. 乙烯和乙炔'],ans:0,exp:'同系物要求<b>结构相似、官能团种类和数目相同、分子组成相差若干个CH₂</b>。乙烯（C₂H₄）与丙烯（C₃H₆）都是单烯烃，相差1个CH₂，互为同系物。B中官能团不同；C中n值不同，且都是混合物；D中一个是烯、一个是炔，通式不同。',tag:'概念错',src:'1.2 同分异构体'},
+    {q:'丁烷的同分异构体有',opts:['A. 1种','B. 2种','C. 3种','D. 4种'],ans:1,exp:'C₄H₁₀有<b>2种</b>：正丁烷和异丁烷（2-甲基丙烷）。A只考虑直链；C、D多算。',tag:'概念错',src:'1.2 同分异构体'},
+    {q:'丙烷的一氯代物有（不考虑立体异构）',opts:['A. 1种','B. 2种','C. 3种','D. 4种'],ans:1,exp:'丙烷CH₃CH₂CH₃中有两类等效氢：两端甲基上的6个氢等同，中间CH₂上的2个氢等同，故一氯代物有<b>2种</b>（1-氯丙烷和2-氯丙烷）。A误认为所有氢都等同；C、D多算了不存在的取代位置。',tag:'计算错',src:'1.2 同分异构体'},
+    {q:'下列各组物质互为同分异构体的是',opts:['A. 乙醇和乙醚','B. 正丁烷和异丁烷','C. 金刚石和石墨','D. ¹²C和¹⁴C'],ans:1,exp:'正丁烷与异丁烷分子式都是C₄H₁₀、结构不同，互为<b>同分异构体</b>。A中乙醇C₂H₆O、乙醚C₄H₁₀O，分子式不同；C、D互为同素异形体与同位素，不是同分异构体。',tag:'概念错',src:'1.2 同分异构体'},
+    {q:'分子式为C₄H₈且能使溴水褪色的链烃（不考虑顺反异构），其结构有',opts:['A. 2种','B. 3种','C. 4种','D. 5种'],ans:1,exp:'C₄H₈的链烃须含1个C=C，有<b>3种</b>：1-丁烯、2-丁烯、2-甲基丙烯。A漏掉一种；C把顺反异构算入；D多算。注意环丁烷等环烷烃虽也是C₄H₈，但不能使溴水褪色，不计入。',tag:'计算错',src:'1.2 同分异构体'}
+  ],
+  'xb3-2-1': [
+    {q:'甲烷与氯气在光照条件下发生的反应属于',opts:['A. 取代反应','B. 加成反应','C. 消去反应','D. 加聚反应'],ans:0,exp:'CH₄+Cl₂<b>—光照→</b>CH₃Cl+HCl，氯原子<b>取代</b>了甲烷中的氢，属取代反应，可连续取代生成四种氯代物。B中烷烃不能加成；C、D需要不饱和键或特定结构。',tag:'概念错',src:'2.1 烷烃、烯烃、炔烃'},
+    {q:'乙烯与H₂、Br₂、HCl、H₂O均能发生的反应类型是',opts:['A. 取代反应','B. 加成反应','C. 氧化反应','D. 加聚反应'],ans:1,exp:'乙烯含C=C，可与H₂、Br₂、HCl、H₂O发生<b>加成</b>，C=C中π键断裂，两原子分别加到两个碳上。A中烯烃在通常条件下不以取代为主；C中上述四个反应都不是氧化；D中加聚只发生在含C=C的分子自身相互加成。',tag:'概念错',src:'2.1 烷烃、烯烃、炔烃'},
+    {q:'实验室用电石与水反应制乙炔，化学方程式正确的是',opts:['A. CaC₂+2H₂O→C₂H₂↑+Ca(OH)₂','B. CaC₂+H₂O→C₂H₂↑+CaO','C. CaC₂+2H₂O→C₂H₄↑+Ca(OH)₂','D. CaO+3C→CaC₂+CO'],ans:0,exp:'碳化钙水解：CaC₂+2H₂O→<b>C₂H₂↑+Ca(OH)₂</b>。B中水解不生成CaO，且氢、氧原子不守恒；C产物写成乙烯，价态与结构错误；D是工业制电石的反应，不是制乙炔。',tag:'用语错',src:'2.1 烷烃、烯烃、炔烃'},
+    {q:'乙炔在空气中燃烧的现象是',opts:['A. 火焰明亮并伴有浓烈黑烟','B. 淡蓝色火焰，无烟','C. 火焰呈黄色，有白烟','D. 不燃烧'],ans:0,exp:'乙炔含碳量高（92.3%），燃烧不充分时析出大量碳粒，故<b>火焰明亮并伴有浓烈黑烟</b>。B是甲烷、氢气等的燃烧现象；C中白烟是磷燃烧或铵盐受热的现象；D与事实相反。',tag:'概念错',src:'2.1 烷烃、烯烃、炔烃'},
+    {q:'氯乙烯（CH₂=CHCl）发生加聚反应，其链节为',opts:['A. —CH₂—CHCl—','B. —CH₂—CH₂—','C. —CHCl—CHCl—','D. —CH₂—CH(Cl)—CH₂—'],ans:0,exp:'加聚时C=C打开，链节保留原单体的原子组成：—<b>CH₂—CHCl</b>—。B丢掉了Cl；C把Cl放在两个碳上，与单体结构不符；D多了一个碳，不符合加聚规律。',tag:'推断断链',src:'2.1 烷烃、烯烃、炔烃'},
+    {q:'下列关于烷烃的说法正确的是',opts:['A. 烷烃能使酸性KMnO₄溶液褪色','B. 烷烃能与溴水发生加成反应','C. 烷烃在光照下能与氯气发生取代反应','D. 所有烷烃在常温下都是气体'],ans:2,exp:'烷烃是饱和烃，特征反应是<b>光照下的取代</b>。A、B中烷烃不能被酸性KMnO₄氧化，也不能与溴水加成（只能发生取代，且需光照）；D中随碳原子数增多，烷烃可为液体、固体（如十八烷）。',tag:'概念错',src:'2.1 烷烃、烯烃、炔烃'},
+    {q:'实验室由乙醇制乙烯，所需条件和反应类型是',opts:['A. 浓硫酸、170℃，消去反应','B. 浓硫酸、140℃，取代反应','C. 稀硫酸、加热，加成反应','D. 光照，取代反应'],ans:0,exp:'CH₃CH₂OH<b>—浓硫酸170℃→</b>CH₂=CH₂↑+H₂O，属<b>消去反应</b>。B中140℃发生分子间脱水生成乙醚（取代）；C、D条件与产物均不符。',tag:'用语错',src:'2.1 烷烃、烯烃、炔烃'}
+  ],
+  'xb3-2-2': [
+    {q:'苯与溴水混合振荡后静置，溴水层颜色变浅，这是因为',opts:['A. 苯与溴发生了加成反应','B. 苯把溴萃取出来，属于物理变化','C. 苯与溴发生了取代反应','D. 溴被苯氧化'],ans:1,exp:'苯不溶于水、密度小于水，能把溴从水中<b>萃取</b>到苯层，上层呈橙红色，属<b>物理变化</b>。A中苯环无C=C，不能加成；C中取代需液溴和FeBr₃；D中溴未被氧化。',tag:'概念错',src:'2.2 苯及其同系物'},
+    {q:'下列物质能使酸性KMnO₄溶液褪色的是',opts:['A. 苯','B. 甲苯','C. 己烷','D. 四氯化碳'],ans:1,exp:'苯环本身不能被酸性KMnO₄氧化，但<b>苯的同系物中与苯环相连的碳（α-H）可被氧化</b>，甲苯被氧化为苯甲酸，KMnO₄褪色。A、C、D都不能被酸性KMnO₄氧化。',tag:'推断断链',src:'2.2 苯及其同系物'},
+    {q:'对苯分子结构的描述正确的是',opts:['A. 单双键交替的结构','B. 6个碳碳键完全相同，键长介于C—C单键和C=C双键之间','C. 含有3个独立的C=C','D. 是链状分子'],ans:1,exp:'苯中6个碳碳键<b>完全等同</b>，键长介于单键与双键之间，是介于单双键之间的独特键，6个碳原子共平面、呈正六边形。A、C的"单双键交替"说法与苯不能使溴水褪色、一溴代物只有一种等事实矛盾；D中苯是环状分子。',tag:'概念错',src:'2.2 苯及其同系物'},
+    {q:'苯与溴反应生成溴苯，所需条件是',opts:['A. 液溴和FeBr₃作催化剂','B. 溴水和光照','C. 溴水和FeBr₃','D. 液溴和光照'],ans:0,exp:'苯的溴代是<b>取代反应</b>，需<b>液溴</b>并在FeBr₃（实际起催化作用的是FeBr₃）催化下进行：C₆H₆+Br₂→C₆H₅Br+HBr。B、C中溴水浓度太低，主要发生萃取而不取代；D中光照条件对应的是烷烃的取代。',tag:'用语错',src:'2.2 苯及其同系物'},
+    {q:'苯的硝化反应所需的条件是',opts:['A. 浓硝酸和浓硫酸，50~60℃水浴加热','B. 稀硝酸，常温','C. 浓硝酸，煮沸','D. 硝酸银溶液，加热'],ans:0,exp:'苯的硝化需<b>浓硝酸与浓硫酸</b>混合（浓硫酸作催化剂和吸水剂），在<b>50~60℃水浴</b>中加热，温度过高会增加副产物。B中稀硝酸不能硝化；C中温度过高、副反应多；D中硝酸银用于检验卤离子。',tag:'用语错',src:'2.2 苯及其同系物'},
+    {q:'苯的同系物的通式是',opts:['A. CₙH₂ₙ₋₆（n≥6）','B. CₙH₂ₙ','C. CₙH₂ₙ₊₂','D. CₙH₂ₙ₋₂'],ans:0,exp:'苯的同系物是含1个苯环的烷基苯，通式为<b>CₙH₂ₙ₋₆（n≥6）</b>，如苯C₆H₆、甲苯C₇H₈。B是单烯烃或环烷烃的通式；C是烷烃通式；D是单炔烃或二烯烃的通式。',tag:'概念错',src:'2.2 苯及其同系物'},
+    {q:'甲苯与浓硝酸、浓硫酸共热（一定条件）可生成',opts:['A. 硝基苯','B. 2,4,6-三硝基甲苯（TNT）','C. 苯甲酸','D. 苯酚'],ans:1,exp:'甲苯在浓硝酸、浓硫酸作用下，苯环上甲基的邻、对位氢被硝基取代，生成<b>2,4,6-三硝基甲苯</b>（TNT）。A是苯的硝化产物；C需酸性KMnO₄氧化甲基；D需碱性条件水解卤代苯等，均与本反应无关。',tag:'推断断链',src:'2.2 苯及其同系物'}
+  ],
+  'xb3-2-3': [
+    {q:'溴乙烷在NaOH水溶液中加热，主要产物是',opts:['A. 乙醇','B. 乙烯','C. 乙醚','D. 乙醛'],ans:0,exp:'CH₃CH₂Br+NaOH<b>—水溶液△→</b>CH₃CH₂OH+NaBr，属<b>水解（取代）反应</b>。B中生成乙烯是NaOH醇溶液中加热的消去反应；C、D不符合该条件下的产物。',tag:'概念错',src:'2.3 卤代烃'},
+    {q:'溴乙烷在NaOH醇溶液中加热，主要产物是',opts:['A. 乙醇','B. 乙烯','C. 乙炔','D. 乙醛'],ans:1,exp:'CH₃CH₂Br+NaOH<b>—醇溶液△→</b>CH₂=CH₂↑+NaBr+H₂O，属<b>消去反应</b>，脱去HBr形成C=C。A是水溶液中水解的产物；C、D与反应规律不符。',tag:'概念错',src:'2.3 卤代烃'},
+    {q:'检验溴乙烷中的溴元素，正确的操作是',opts:['A. 直接向溴乙烷中加AgNO₃溶液，观察沉淀','B. 加NaOH溶液加热水解，冷却后用稀硝酸酸化，再加AgNO₃溶液','C. 加NaOH醇溶液加热后直接加AgNO₃溶液','D. 加硝酸银和稀硝酸的混合液'],ans:1,exp:'溴乙烷中溴以共价键存在，不能直接与AgNO₃产生沉淀，须先<b>水解</b>使Br⁻游离；水解液中的OH⁻会与Ag⁺生成Ag₂O干扰，故须先用<b>稀硝酸酸化</b>再加AgNO₃。A、D没有水解步骤；C中OH⁻未中和，且醇溶液中主要发生消去。',tag:'用语错',src:'2.3 卤代烃'},
+    {q:'用AgNO₃溶液检验卤离子时，AgCl、AgBr、AgI沉淀的颜色依次为',opts:['A. 白色、淡黄色、黄色','B. 白色、黄色、淡黄色','C. 黄色、淡黄色、白色','D. 淡黄色、白色、黄色'],ans:0,exp:'AgCl为<b>白色</b>、AgBr为<b>淡黄色</b>、AgI为<b>黄色</b>，颜色随卤素原子序数增大而加深。B、C、D都把颜色与卤离子对错了。',tag:'概念错',src:'2.3 卤代烃'},
+    {q:'下列卤代烃不能发生消去反应的是',opts:['A. CH₃CH₂Br','B. CH₃Br','C. CH₃CHBrCH₃','D. CH₃CH₂CH₂Br'],ans:1,exp:'消去反应要求<b>与卤素相连碳的相邻碳上有氢</b>。CH₃Br只有一个碳，没有相邻碳，不能消去。A、C、D的相邻碳上都有氢，可消去生成相应烯烃。',tag:'推断断链',src:'2.3 卤代烃'},
+    {q:'卤代烃在有机合成中的重要作用是',opts:['A. 只能作有机溶剂','B. 通过取代、消去等反应引入其他官能团或实现碳链变化','C. 只能转化为醇','D. 只能发生加成反应'],ans:1,exp:'卤代烃中的C—X键易断裂，可水解成醇、与NaCN反应增长碳链后水解成羧酸、消去生成C=C，是重要的<b>官能团转化与碳链构建</b>中间体。A、C、D都大大缩小了卤代烃的反应范围。',tag:'推断断链',src:'2.3 卤代烃'},
+    {q:'溴乙烷水解的反应类型是',opts:['A. 取代反应','B. 加成反应','C. 消去反应','D. 氧化反应'],ans:0,exp:'水解是Br被—OH<b>取代</b>，属于取代反应（卤代烃的水解）。B中无C=C可加成；C中消去是脱去HBr形成双键，条件为NaOH醇溶液；D与氧化还原无关。',tag:'概念错',src:'2.3 卤代烃'}
+  ],
+  'xb3-2-4': [
+    {q:'乙醇逐步被氧化的产物顺序是',opts:['A. 乙醛→乙酸','B. 乙酸→乙醛','C. 乙烯→乙醛','D. 乙醚→乙酸'],ans:0,exp:'乙醇催化氧化生成<b>乙醛</b>：2CH₃CH₂OH+O₂—Cu△→2CH₃CHO+2H₂O；乙醛继续被氧化生成<b>乙酸</b>。B顺序颠倒；C中乙烯是消去产物；D中乙醚是分子间脱水产物。',tag:'推断断链',src:'2.4 醇与酚'},
+    {q:'苯酚遇FeCl₃溶液显',opts:['A. 紫色','B. 蓝色','C. 红色沉淀','D. 白色沉淀'],ans:0,exp:'苯酚与FeCl₃溶液发生显色反应，溶液呈<b>紫色</b>，常用于检验苯酚。B中蓝色是淀粉遇碘、或Cu²⁺溶液的颜色；C、D中苯酚与FeCl₃不产生沉淀。',tag:'概念错',src:'2.4 醇与酚'},
+    {q:'苯酚与过量溴水反应生成的产物是',opts:['A. 2,4,6-三溴苯酚白色沉淀','B. 无色气体','C. 蓝色溶液','D. 银镜'],ans:0,exp:'苯酚羟基的邻、对位氢活泼，与溴水发生<b>取代</b>生成<b>2,4,6-三溴苯酚</b>白色沉淀，可用于检验苯酚。B中无气体产生；C、D与反应现象不符。',tag:'概念错',src:'2.4 醇与酚'},
+    {q:'向苯酚钠溶液中通入CO₂，现象和产物是',opts:['A. 溶液变浑浊，生成苯酚和NaHCO₃','B. 无明显现象','C. 生成Na₂CO₃和苯酚','D. 生成苯甲酸'],ans:0,exp:'酸性顺序为H₂CO₃>苯酚>HCO₃⁻，故CO₂只能使苯酚钠转化为苯酚并生成<b>NaHCO₃</b>，不会生成Na₂CO₃；苯酚难溶于水，溶液变浑浊。B与事实不符；C违反酸性顺序；D中不发生氧化。',tag:'推断断链',src:'2.4 醇与酚'},
+    {q:'乙醇与钠反应比水与钠反应缓和，说明',opts:['A. 乙醇羟基上的氢不如水中的氢活泼','B. 乙醇羟基上的氢比水中的氢更活泼','C. 乙醇是酸','D. 乙醇不含羟基'],ans:0,exp:'反应剧烈程度反映<b>羟基氢的活泼性</b>：乙醇中—OH连在乙基上，受给电子基团影响，O—H键极性减弱，氢<b>不如水中氢活泼</b>。B与事实相反；C中乙醇不是酸；D与乙醇含—OH的事实矛盾。',tag:'推断断链',src:'2.4 醇与酚'},
+    {q:'下列醇不能被催化氧化的是',opts:['A. CH₃CH₂OH','B. CH₃CH(OH)CH₃','C. (CH₃)₃COH','D. CH₃CH₂CH₂OH'],ans:2,exp:'醇催化氧化的条件是<b>与—OH相连的碳上必须有氢</b>。(CH₃)₃COH中该碳与3个甲基相连、无氢，不能被氧化。A、B、D中该碳上都有氢，可氧化为醛或酮。',tag:'推断断链',src:'2.4 醇与酚'},
+    {q:'苯酚的水溶液能否使紫色石蕊变红',opts:['A. 能，苯酚是强酸','B. 不能，苯酚酸性太弱，石蕊不变色','C. 能，溶液变蓝','D. 不能，因为苯酚没有酸性'],ans:1,exp:'苯酚具弱酸性（酸性弱于碳酸），酸性太弱<b>不能使石蕊变色</b>。A中苯酚不是强酸；C中若显碱性才变蓝，与事实不符；D中苯酚有酸性，只是弱。',tag:'概念错',src:'2.4 醇与酚'},
+    {q:'乙醇在浓硫酸、170℃条件下生成乙烯，该反应类型是',opts:['A. 取代反应','B. 消去反应','C. 加成反应','D. 氧化反应'],ans:1,exp:'乙醇分子内脱去H和—OH（以H₂O形式）生成C=C，属<b>消去反应</b>。A中取代是分子间脱水成醚（140℃）；C中加成需有不饱和键；D中氧化需氧化剂。',tag:'概念错',src:'2.4 醇与酚'}
+  ],
+  'xb3-2-5': [
+    {q:'醛发生银镜反应的条件是',opts:['A. 银氨溶液，水浴加热','B. 银氨溶液，常温放置','C. 新制Cu(OH)₂，煮沸','D. 酸性KMnO₄溶液'],ans:0,exp:'银镜反应需<b>银氨溶液</b>并在<b>水浴中加热</b>，醛基被氧化、Ag⁺被还原为银镜。B常温下反应很慢甚至不出现银镜；C是检验醛基的另一种方法，不是银镜反应；D中高锰酸钾褪色不能生成银镜。',tag:'用语错',src:'2.5 醛、羧酸、酯'},
+    {q:'乙醛与新制Cu(OH)₂悬浊液共热，现象是',opts:['A. 生成砖红色沉淀','B. 出现银镜','C. 生成蓝色沉淀','D. 无明显变化'],ans:0,exp:'CH₃CHO+2Cu(OH)₂<b>—△→</b>CH₃COOH+Cu₂O↓+2H₂O，Cu₂O为<b>砖红色</b>。B是银镜反应现象；C中蓝色沉淀不是本反应产物；D与醛基的还原性矛盾。',tag:'概念错',src:'2.5 醛、羧酸、酯'},
+    {q:'1 mol甲醛与足量银氨溶液反应，最多生成银',opts:['A. 2 mol','B. 4 mol','C. 1 mol','D. 3 mol'],ans:1,exp:'HCHO可看作含<b>两个醛基</b>（同一个碳上连2个H），被氧化到碳酸（盐），共失4个电子，故生成<b>4 mol Ag</b>。A只按一个醛基计算；C、D计算错误。',tag:'计算错',src:'2.5 醛、羧酸、酯'},
+    {q:'乙酸乙酯在NaOH溶液中加热水解，该反应',opts:['A. 是可逆反应，不能进行完全','B. 是不可逆的完全水解，生成乙酸钠和乙醇','C. 生成乙酸和乙醇','D. 不发生反应'],ans:1,exp:'酯的<b>碱性水解</b>中生成的乙酸与NaOH反应生成乙酸钠，使水解平衡不断右移，故可<b>完全水解</b>：CH₃COOC₂H₅+NaOH→CH₃COONa+C₂H₅OH。A是酸性水解的特点；C忽略了NaOH参与；D与事实不符。',tag:'推断断链',src:'2.5 醛、羧酸、酯'},
+    {q:'下列物质中酸性最强的是',opts:['A. 乙酸','B. 碳酸','C. 苯酚','D. 乙醇'],ans:0,exp:'酸性强弱：乙酸><b>碳酸</b>>苯酚>水>乙醇。故乙酸最强。B中碳酸弱于乙酸；C中苯酚弱于碳酸；D中乙醇呈中性，几乎不电离。',tag:'推断断链',src:'2.5 醛、羧酸、酯'},
+    {q:'下列物质中，既能与Na₂CO₃溶液反应放出CO₂，又能发生银镜反应的是',opts:['A. 乙酸','B. 乙醛','C. 甲酸','D. 乙醇'],ans:2,exp:'甲酸（HCOOH）中既含<b>—COOH</b>（能与Na₂CO₃反应放CO₂）又含<b>—CHO</b>（能发生银镜反应）。A只有羧基；B只有醛基；D两者都没有。',tag:'推断断链',src:'2.5 醛、羧酸、酯'},
+    {q:'乙酸与乙醇生成乙酸乙酯的反应类型是',opts:['A. 取代反应（酯化反应）','B. 加成反应','C. 消去反应','D. 氧化反应'],ans:0,exp:'酯化反应中，酸的—OH被醇的—OR<b>取代</b>，属取代反应（"酸脱羟基、醇脱氢"）。B中无C=C；C中不生成双键；D中无氧化还原发生。',tag:'概念错',src:'2.5 醛、羧酸、酯'}
+  ],
+  'xb3-3-1': [
+    {q:'CH₃CH₂Br先与NaCN反应，再将产物水解，最终产物是',opts:['A. CH₃CH₂CN','B. CH₃CH₂CH₂COOH','C. CH₃CH₂COOH','D. CH₃COOH'],ans:1,exp:'CH₃CH₂Br+NaCN→CH₃CH₂CN+NaBr（<b>碳链由2个增至3个</b>），腈水解：CH₃CH₂CN+2H₂O+H⁺→CH₃CH₂COOH+NH₄⁺，故最终为丙酸。A只是中间产物；C少了一个碳；D碳数更少。',tag:'推断断链',src:'3.1 有机合成'},
+    {q:'由乙烯制乙醇，最合适的方法是',opts:['A. 与水发生加成反应','B. 与H₂发生加成反应','C. 与溴加成后再水解','D. 直接氧化'],ans:0,exp:'CH₂=CH₂+H₂O<b>—催化剂→</b>CH₃CH₂OH，原子利用率高、步骤少。B生成乙烷；C多两步且生成的是1,2-二溴乙烷再水解（副产物多）；D氧化乙烯得不到乙醇（会生成CO₂等）。',tag:'推断断链',src:'3.1 有机合成'},
+    {q:'由乙醇制乙烯所需的条件是',opts:['A. 浓硫酸，170℃','B. 浓硫酸，140℃','C. NaOH水溶液，加热','D. 稀硫酸，加热'],ans:0,exp:'乙醇<b>消去</b>成乙烯需浓硫酸作催化剂、<b>170℃</b>。B中140℃发生分子间脱水生成乙醚；C是卤代烃水解的条件；D中稀硫酸不能使乙醇消去。',tag:'用语错',src:'3.1 有机合成'},
+    {q:'某反应的条件为"NaOH醇溶液、加热"，该反应最可能是',opts:['A. 卤代烃的消去反应','B. 卤代烃的水解反应','C. 酯化反应','D. 加成反应'],ans:0,exp:'卤代烃在<b>NaOH醇溶液</b>中加热发生<b>消去</b>生成烯烃；在NaOH<b>水溶液</b>中加热才发生水解。C酯化需浓硫酸、加热；D加成需催化剂和不饱和键，与NaOH无关。',tag:'推断断链',src:'3.1 有机合成'},
+    {q:'以乙烯为原料合成乙酸，合理的路线是',opts:['A. 乙烯→乙醇→乙醛→乙酸','B. 乙烯→乙烷→乙酸','C. 乙烯→乙炔→乙酸','D. 乙烯→氯乙烷→乙酸'],ans:0,exp:'乙烯加水得乙醇，乙醇催化氧化得乙醛，乙醛再氧化得乙酸，每步都是成熟反应。B中乙烷不能直接变乙酸；C中乙炔制乙酸路线不合理；D中氯乙烷不能直接转化为乙酸。',tag:'推断断链',src:'3.1 有机合成'},
+    {q:'用逆合成分析法合成乙酸乙酯，应选择的原料是',opts:['A. 乙醇和乙酸','B. 乙醇和乙醛','C. 乙烯和水','D. 乙醛和氧气'],ans:0,exp:'乙酸乙酯由<b>乙酸与乙醇酯化</b>得到，逆推即断开酯基的C—O键，得到CH₃COOH和C₂H₅OH。B中乙醛不含羧基；C、D只能得到乙醇或乙酸中的一种，不能直接酯化。',tag:'推断断链',src:'3.1 有机合成'}
+  ],
+  'xb3-4-1': [
+    {q:'下列关于淀粉和纤维素的叙述正确的是',opts:['A. 互为同分异构体','B. 都是多糖，通式均为(C₆H₁₀O₅)ₙ，但n值不同，不是同分异构体','C. 两者都不能水解','D. 两者都是还原糖'],ans:1,exp:'淀粉和纤维素都用(C₆H₁₀O₅)ₙ表示，但<b>n值不同</b>（分子式实际不同），且都是混合物，故<b>不是同分异构体</b>。A忽略了n值；C中两者都能水解，最终产物为葡萄糖；D中两者都是非还原糖。',tag:'概念错',src:'4.1 糖类、油脂、蛋白质'},
+    {q:'皂化反应是指',opts:['A. 油脂在酸性条件下的水解','B. 油脂在碱性条件下水解生成高级脂肪酸盐和甘油','C. 蛋白质的水解','D. 糖类的水解'],ans:1,exp:'油脂在<b>NaOH（碱性）</b>条件下水解，生成高级脂肪酸钠（肥皂主要成分）和甘油，称为<b>皂化反应</b>。A酸性水解生成高级脂肪酸和甘油，不叫皂化；C、D与皂化无关。',tag:'概念错',src:'4.1 糖类、油脂、蛋白质'},
+    {q:'误服重金属盐中毒时，立即服用大量牛奶或蛋清，其原理是',opts:['A. 牛奶、蛋清中的蛋白质与重金属盐发生变性，减轻其对人体蛋白质的破坏','B. 牛奶能中和重金属盐','C. 牛奶能溶解重金属盐','D. 蛋白质能氧化重金属盐'],ans:0,exp:'重金属盐使蛋白质<b>变性</b>而失去生理活性；先服入大量蛋白质，使其"替"人体蛋白质被破坏（变性不可逆）。B、C中蛋白质不能中和或溶解重金属盐；D中蛋白质无强氧化性。',tag:'推断断链',src:'4.1 糖类、油脂、蛋白质'},
+    {q:'葡萄糖能发生银镜反应，说明其结构中含',opts:['A. —COOH','B. —CHO','C. 只有—OH','D. 苯环'],ans:1,exp:'银镜反应是<b>醛基—CHO</b>的特征反应（被弱氧化剂氧化）。A中羧基不能发生银镜反应；C中只含羟基不能银镜；D中葡萄糖是开链多羟基醛，不含苯环。',tag:'推断断链',src:'4.1 糖类、油脂、蛋白质'},
+    {q:'关于油脂的说法正确的是',opts:['A. 油脂是高分子化合物','B. 油脂是高级脂肪酸甘油酯，不属于高分子化合物','C. 油脂常温下都是固态','D. 油脂不能水解'],ans:1,exp:'油脂是高级脂肪酸与甘油形成的酯，相对分子质量远小于高分子（一般<1000），<b>不是高分子</b>。A常见误解；C中植物油常温为液态；D中油脂可酸式或碱式水解。',tag:'概念错',src:'4.1 糖类、油脂、蛋白质'},
+    {q:'蛋白质水解的最终产物是',opts:['A. 葡萄糖','B. 氨基酸','C. 甘油','D. 脂肪酸'],ans:1,exp:'蛋白质水解先生成多肽，最终生成<b>氨基酸</b>。A是淀粉、纤维素水解的产物；C、D是油脂水解的产物。',tag:'概念错',src:'4.1 糖类、油脂、蛋白质'},
+    {q:'下列糖中属于还原糖的是',opts:['A. 蔗糖','B. 麦芽糖','C. 淀粉','D. 纤维素'],ans:1,exp:'麦芽糖含游离醛基，是<b>还原糖</b>，能发生银镜反应和与新制Cu(OH)₂反应。A蔗糖是非还原糖；C、D是多糖，无游离醛基，均为非还原糖。',tag:'概念错',src:'4.1 糖类、油脂、蛋白质'}
+  ],
+  'xb3-4-2': [
+    {q:'关于加聚反应和缩聚反应，下列说法正确的是',opts:['A. 加聚反应过程中有小分子生成','B. 缩聚反应生成高分子的同时有小分子（如H₂O、HCl）生成','C. 两者都不生成小分子','D. 缩聚反应不生成小分子'],ans:1,exp:'<b>加聚</b>是小分子通过加成相互连接，<b>没有小分子生成</b>；<b>缩聚</b>是单体间脱去小分子（H₂O、HCl、NH₃等）后连接成高分子。A把加聚的特点说错；C、D把缩聚的特点说错。',tag:'概念错',src:'4.2 合成高分子'},
+    {q:'聚乙烯 —[CH₂—CH₂]ₙ— 的单体是',opts:['A. 乙烯','B. 乙烷','C. 乙炔','D. 乙醇'],ans:0,exp:'由链节—CH₂—CH₂—还原出C=C即得单体<b>乙烯</b>（CH₂=CH₂），加聚时双键打开。B乙烷是饱和烃，不能加聚；C乙炔加聚产物为聚乙炔；D乙醇不能加聚。',tag:'推断断链',src:'4.2 合成高分子'},
+    {q:'高聚物 —[CH₂—CH=CH—CH₂]ₙ— 的单体是',opts:['A. 乙烯','B. 1,3-丁二烯','C. 丙烯','D. 乙炔'],ans:1,exp:'链节中含1个C=C，还原时把主链上的C=C"移位"成两个C=C（共轭二烯的加聚特点），得单体<b>1,3-丁二烯</b>（CH₂=CH—CH=CH₂）。A、C、D的单体聚合后链节结构与本式不符。',tag:'推断断链',src:'4.2 合成高分子'},
+    {q:'对苯二甲酸与乙二醇发生缩聚反应，生成的高分子和另一种产物分别是',opts:['A. 聚酯和水','B. 聚酯和HCl','C. 聚乙烯和水','D. 聚酰胺和水'],ans:0,exp:'—COOH与—OH酯化脱去<b>H₂O</b>，反复进行形成<b>聚酯</b>（涤纶的主要成分）。B中HCl来自酰氯与醇或胺的反应，本题用二元酸；C中无双键，不是聚乙烯；D中聚酰胺由二元酸与二元胺形成。',tag:'推断断链',src:'4.2 合成高分子'},
+    {q:'高分子化合物属于混合物，其原因是',opts:['A. 含有杂质','B. 聚合度n不同，各分子相对分子质量不同','C. 单体不同','D. 含有两种链节'],ans:1,exp:'高分子由许多聚合度<b>n值不同</b>的分子组成，相对分子质量不等，故为<b>混合物</b>。A中纯净的高分子材料也不是纯净物；C中单体相同；D与n值差异无关。',tag:'概念错',src:'4.2 合成高分子'},
+    {q:'苯酚与甲醛在酸催化下生成酚醛树脂，该反应属于',opts:['A. 加聚反应','B. 缩聚反应，同时生成小分子水','C. 加成反应','D. 消去反应'],ans:1,exp:'苯酚与甲醛通过<b>缩聚</b>（先加成后脱水）形成网状高分子，同时脱去<b>H₂O</b>。A中加聚不生成小分子；C中加成只是其中一步，整体属缩聚；D与反应事实不符。',tag:'概念错',src:'4.2 合成高分子'}
+  ]
+
+,
+'gk-stse': [
+    {q:'"爆竹声中一岁除"涉及黑火药爆炸。黑火药的主要成分及爆炸产物之一是',opts:['A. 硫、硝、炭；产物含K₂S、N₂、CO₂','B. 硫、硝、炭；产物含SO₂、NO₂','C. 仅硝酸钾；产物含K₂O、N₂','D. 硫和木炭；产物含CO、SO₂'],ans:0,exp:'黑火药由硫粉、硝石（KNO₃）、木炭组成，爆炸反应为S+2KNO₃+3C<b>—点燃→</b>K₂S+N₂↑+3CO₂↑，故产物含K₂S、N₂、CO₂。B中产物不符合该反应；C漏掉硫和炭；D漏掉硝石。',tag:'高考真题',src:'G1 STSE'},
+    {q:'古代造纸工艺中"沤浸""蒸煮"等步骤的主要目的是',opts:['A. 除去原料中的木质素等杂质，保留纤维素','B. 增加纸张中的碳酸钙','C. 使纤维素水解为葡萄糖','D. 除去原料中的水分'],ans:0,exp:'造纸原料（麻、竹、树皮）中含大量木质素，需通过沤浸、碱煮等除去，保留<b>纤维素</b>作为纸的主要成分。B中碳酸钙是后续填料；C中纤维素水解会破坏纤维；D中除水不是主要目的。',tag:'概念错',src:'G1 STSE'},
+    {q:'我国提出"碳达峰、碳中和"目标，下列措施不能减少CO₂排放的是',opts:['A. 发展光伏、风电等清洁能源','B. 推广新能源汽车','C. 大力发展燃煤火力发电','D. 植树造林增加碳汇'],ans:2,exp:'燃煤发电会大量排放CO₂，与减排目标<b>相反</b>。A、B可减少化石能源使用；D中植物光合作用吸收CO₂，增加碳汇。',tag:'推断断链',src:'G1 STSE'},
+    {q:'绿色化学的核心内涵是',opts:['A. 先污染后治理，加大末端处理力度','B. 从源头上减少或消除污染，提高原子利用率','C. 把污染物转移到偏远地区','D. 降低化工产品产量以减少污染'],ans:1,exp:'绿色化学强调<b>源头治理</b>：设计更安全的合成路线、提高原子利用率、使用无毒无害原料和催化剂，实现"零排放"。A是传统末端治理；C、D都不能真正减少污染。',tag:'概念错',src:'G1 STSE'},
+    {q:'下列变化中不涉及氧化还原反应的是',opts:['A. 钢铁生锈','B. 燃放烟花','C. 用食醋除去水垢','D. 手机锂电池放电'],ans:2,exp:'食醋除水垢是CaCO₃+2CH₃COOH=(CH₃COO)₂Ca+CO₂↑+H₂O，各元素化合价均不变，属<b>复分解反应</b>，不是氧化还原。A、B、D中都有元素化合价变化（Fe→Fe₂O₃·xH₂O、燃烧、Li得失电子）。',tag:'推断断链',src:'G1 STSE'},
+    {q:'"千锤万凿出深山，烈火焚烧若等闲。粉身碎骨浑不怕，要留清白在人间。"诗中"烈火焚烧"对应的反应是',opts:['A. CaCO₃ —高温→ CaO+CO₂↑','B. CaO+H₂O=Ca(OH)₂','C. Ca(OH)₂+CO₂=CaCO₃↓+H₂O','D. Fe₂O₃+3CO —高温→ 2Fe+3CO₂'],ans:0,exp:'诗句描述石灰的制取与使用：石灰石高温分解为生石灰（"烈火焚烧"），生石灰加水得熟石灰，熟石灰吸收CO₂变回碳酸钙（"清白"）。A对应"烈火焚烧"；B、C是后续步骤；D是炼铁反应，与诗意无关。',tag:'高考真题',src:'G1 STSE'}
+  ],
+  'gk-exp': [
+    {q:'检查气密性时，下列方法正确的是',opts:['A. 关闭出口后微热容器，或将系统一端浸入水中观察气泡/液柱变化','B. 直接加热容器观察是否爆炸','C. 向装置中通入气体看是否漏气','D. 观察装置的颜色变化'],ans:0,exp:'常用<b>微热法</b>（关闭出口后微热，导管口有气泡逸出、冷却后液柱上升）或<b>液差法</b>（形成一段液柱后静置，液面差不变化说明气密）。B危险且不可判断；C需额外气源且难以控制；D颜色与气密性无关。',tag:'高考真题',src:'G2 实验综合'},
+    {q:'过滤后常用冰水洗涤沉淀，其主要目的是',opts:['A. 增大沉淀的溶解度，便于洗涤','B. 降低沉淀的溶解度，减少溶解损失，提高产率','C. 加快过滤速度','D. 除去沉淀本身含有的杂质'],ans:1,exp:'冰水温度低，可<b>降低沉淀溶解度</b>，减少洗涤时的溶解损失，同时洗去表面可溶性杂质。A与目的相反；C中低温反而使过滤稍慢；D中洗涤只能除去表面杂质，不能除去沉淀内部的杂质。',tag:'推断断链',src:'G2 实验综合'},
+    {q:'用少量乙醇洗涤晶体，其主要作用是',opts:['A. 除去晶体表面的水分，便于快速干燥，并减少晶体的溶解损失','B. 使晶体完全溶解','C. 增大晶体的颗粒尺寸','D. 中和晶体中的酸性杂质'],ans:0,exp:'乙醇易挥发且对多数无机盐溶解度小，洗涤后可<b>快速干燥</b>，同时<b>减少溶解损失</b>。B会使产物损失；C、D与洗涤目的无关（乙醇无中和作用）。',tag:'推断断链',src:'G2 实验综合'},
+    {q:'蒸馏操作中，温度计水银球的位置应在',opts:['A. 蒸馏烧瓶支管口处','B. 插入液体中部','C. 液面上方任意位置','D. 冷凝管内'],ans:0,exp:'温度计用于测量<b>馏出蒸气的温度</b>，水银球应位于<b>支管口处</b>，与蒸气充分接触。B测的是液体温度；C位置不固定、读数不准；D不能反映馏分温度。',tag:'用语错',src:'G2 实验综合'},
+    {q:'蒸馏时冷凝管中冷却水的流向是',opts:['A. 下口进、上口出','B. 上口进、下口出','C. 任选一口进','D. 不需要通冷却水'],ans:0,exp:'冷却水应<b>下口进、上口出</b>，使冷凝管内始终充满水并与蒸气<b>逆流</b>接触，冷却效果最好。B会造成管内充水不满、冷却效率低；C不能保证充满；D中蒸气无法冷凝。',tag:'用语错',src:'G2 实验综合'},
+    {q:'用标准盐酸滴定NaOH溶液时，若滴定前滴定管尖嘴处有气泡、滴定后气泡消失，则测得的NaOH浓度',opts:['A. 偏高','B. 偏低','C. 不变','D. 无法判断'],ans:0,exp:'气泡消失后，一部分标准液用于<b>填补气泡体积</b>，使记录的耗酸体积<b>偏大</b>，由c(NaOH)=c(HCl)·V(HCl)/V(NaOH)得结果<b>偏高</b>。B方向相反；C忽略了气泡的影响；D中误差方向是可以判断的。',tag:'计算错',src:'G2 实验综合'},
+    {q:'用标准盐酸滴定未知浓度的NaOH溶液，下列操作会使测定结果偏大的是',opts:['A. 锥形瓶用待测NaOH溶液润洗','B. 锥形瓶洗净后残留少量蒸馏水','C. 滴定管尖嘴在滴定前无气泡','D. 移取待测液所用的碱式滴定管未润洗'],ans:0,exp:'锥形瓶用待测液润洗会使瓶内NaOH<b>偏多</b>，耗酸偏多，结果<b>偏大</b>。B中残留水只稀释待测液，NaOH物质的量不变，<b>无影响</b>；C属规范操作，无影响；D中碱式滴定管未润洗使待测液被稀释，耗酸偏少，结果<b>偏小</b>。',tag:'计算错',src:'G2 实验综合'},
+    {q:'分离乙酸乙酯与饱和Na₂CO₃溶液，应采用的方法是',opts:['A. 分液','B. 蒸馏','C. 过滤','D. 蒸发结晶'],ans:0,exp:'乙酸乙酯难溶于饱和Na₂CO₃溶液且密度较小，二者<b>分层</b>，用<b>分液</b>即可分离（上层为乙酸乙酯）。B蒸馏适用于沸点差异大的互溶液体；C过滤分离固液；D蒸发结晶用于从溶液中得固体。',tag:'概念错',src:'G2 实验综合'}
+  ],
+  'gk-principle': [
+    {q:'恒温下，1 L密闭容器中充入1 mol H₂和1 mol I₂(g)，发生H₂(g)+I₂(g)⇌2HI(g)，平衡时HI为1.5 mol，则该温度下平衡常数K为',opts:['A. 36','B. 6','C. 9','D. 4'],ans:0,exp:'三段式：H₂、I₂各减少0.75 mol，平衡时c(H₂)=c(I₂)=0.25 mol·L⁻¹，c(HI)=1.5 mol·L⁻¹。K=c²(HI)/[c(H₂)·c(I₂)]=2.25/(0.25×0.25)=2.25/0.0625=<b>36</b>。B、C、D都是把浓度或平方关系算错的结果。',tag:'计算错',src:'G3 原理综合'},
+    {q:'同一反应在不同温度下测得"转化率—时间"图像，先出现拐点（先达到水平）的曲线对应的温度',opts:['A. 更高，因为温度高反应速率快，先达到平衡','B. 更低，因为低温更易平衡','C. 与温度无关','D. 无法判断'],ans:0,exp:'"<b>先拐先平</b>"：温度越高反应速率越快，越早达到平衡，故先出现拐点的曲线对应<b>高温</b>。B违背速率规律；C中温度必然影响达到平衡的时间；D可由拐点先后判断。',tag:'推断断链',src:'G3 原理综合'},
+    {q:'已知H₂(g)+½O₂(g)=H₂O(l) ΔH=-285.8 kJ·mol⁻¹，则氢气的燃烧热为',opts:['A. 285.8 kJ·mol⁻¹','B. -285.8 kJ·mol⁻¹','C. 571.6 kJ·mol⁻¹','D. 142.9 kJ·mol⁻¹'],ans:0,exp:'燃烧热是1 mol纯物质完全燃烧生成稳定氧化物时<b>放出</b>的热量，用<b>正值</b>表示，为285.8 kJ·mol⁻¹。B把ΔH的符号直接当作燃烧热；C按2 mol H₂计算；D按½ mol计算。',tag:'用语错',src:'G3 原理综合'},
+    {q:'碱性氢氧燃料电池中，负极的电极反应式为',opts:['A. H₂+2OH⁻-2e⁻=2H₂O','B. H₂-2e⁻=2H⁺','C. O₂+2H₂O+4e⁻=4OH⁻','D. 2H₂O+2e⁻=H₂↑+2OH⁻'],ans:0,exp:'碱性介质中负极H₂失电子，与OH⁻结合生成水：H₂+2OH⁻-2e⁻=2H₂O。B是酸性介质的负极反应；C是碱性介质的<b>正极</b>反应；D是电解水的阴极反应。',tag:'用语错',src:'G3 原理综合'},
+    {q:'对反应2SO₂(g)+O₂(g)⇌2SO₃(g) ΔH<0，为提高SO₂的转化率，可采取的措施是',opts:['A. 升高温度','B. 增大压强并及时分离出SO₃','C. 使用催化剂','D. 减小O₂的浓度'],ans:1,exp:'正反应气体分子数减小且放热，故<b>加压</b>使平衡右移、<b>分离产物</b>使平衡继续右移，都能提高SO₂转化率。A升温使平衡左移、转化率降低；C催化剂不影响转化率；D减少O₂浓度使平衡左移。',tag:'推断断链',src:'G3 原理综合'},
+    {q:'某可逆反应在t₁时刻缩小容器体积（加压），图像显示v正、v逆都突然增大且v正>v逆，则平衡',opts:['A. 向正反应方向移动','B. 向逆反应方向移动','C. 不移动','D. 先向正、后向逆移动'],ans:0,exp:'v正>v逆时，正反应占优，平衡<b>向正方向</b>移动。B需v逆>v正；C需v正=v逆；D中最终只向一个方向移动，不会来回。',tag:'推断断链',src:'G3 原理综合'},
+    {q:'用惰性电极电解CuSO₄溶液，阴极析出3.2 g铜，则电路中转移电子的物质的量约为',opts:['A. 0.1 mol','B. 0.05 mol','C. 0.2 mol','D. 1.0 mol'],ans:0,exp:'n(Cu)=3.2 g÷64 g·mol⁻¹=0.05 mol，Cu²⁺+2e⁻=Cu，故转移电子0.05×2=<b>0.1 mol</b>。B忘记乘以2；C多乘2；D直接把质量当作电子的物质的量。',tag:'计算错',src:'G3 原理综合'}
+  ],
+  'gk-inorganic': [
+    {q:'工业流程中先将矿石"粉碎"再"酸浸"，粉碎的主要目的是',opts:['A. 增大接触面积，加快反应速率，提高浸出率','B. 改变反应的反应热','C. 使杂质提前挥发','D. 提高最终产品的纯度'],ans:0,exp:'粉碎增大固液<b>接触面积</b>，使酸浸反应更快更彻底，提高目标成分的<b>浸出率</b>。B反应热与颗粒大小无关；C粉碎不使杂质挥发（灼烧才可能）；D纯度靠后续除杂，粉碎本身不提高纯度。',tag:'推断断链',src:'G4 无机化工'},
+    {q:'焙烧（灼烧）矿石的目的之一通常是',opts:['A. 使难溶物转化为可溶物，或除去硫、有机物等','B. 降低矿石的熔点便于熔化','C. 增加矿石中的杂质含量','D. 使目标产物挥发损失'],ans:0,exp:'焙烧可使硫化物氧化为氧化物（如4FeS₂+11O₂—高温→2Fe₂O₃+8SO₂），使后续酸浸更易进行，同时除去硫、碳、有机物。B不是焙烧目的；C、D与生产目标相反。',tag:'推断断链',src:'G4 无机化工'},
+    {q:'用稀硫酸"酸浸"矿石，其主要目的是',opts:['A. 将金属氧化物转化为可溶性硫酸盐进入溶液','B. 除去溶液中的SO₄²⁻','C. 使金属离子还原为金属单质','D. 中和溶液中的酸'],ans:0,exp:'金属氧化物与硫酸反应生成可溶性硫酸盐，如CuO+H₂SO₄=CuSO₄+H₂O，使目标元素进入溶液便于后续分离。B硫酸正是引入SO₄²⁻；C需还原剂；D酸浸本身就是加酸。',tag:'推断断链',src:'G4 无机化工'},
+    {q:'除杂时调节溶液pH至约3.2，其目的是',opts:['A. 使Fe³⁺完全水解为Fe(OH)₃沉淀除去，而目标金属离子不沉淀','B. 使Fe³⁺被还原为Fe²⁺','C. 使Fe³⁺挥发除去','D. 使溶液中所有金属离子都沉淀'],ans:0,exp:'Fe³⁺在pH≈3.2时已沉淀完全，而Cu²⁺、Zn²⁺等要到pH≈5以上才沉淀，故调pH至3~4可<b>选择性除去Fe³⁺</b>。B调pH不是氧化还原；C中Fe³⁺不挥发；D会使目标离子也损失。',tag:'推断断链',src:'G4 无机化工'},
+    {q:'检验沉淀是否洗涤干净，正确的操作是',opts:['A. 取最后一次洗涤液，检验其中是否还含有可溶性杂质离子','B. 取第一次洗涤液检验','C. 直接干燥后称重','D. 观察沉淀的颜色'],ans:0,exp:'若<b>最后一次洗涤液</b>中检不出杂质离子（如SO₄²⁻、Cl⁻），说明沉淀已洗净。B中第一次洗涤液必然含大量杂质，无法判断；C、D不能反映杂质是否除净。',tag:'高考真题',src:'G4 无机化工'},
+    {q:'工业流程中加入H₂O₂的常见作用是',opts:['A. 作氧化剂，将Fe²⁺氧化为Fe³⁺便于沉淀除去，且不引入新杂质','B. 作还原剂，将金属离子还原','C. 主要用来调节pH','D. 作催化剂'],ans:0,exp:'2Fe²⁺+H₂O₂+2H⁺=2Fe³⁺+2H₂O，把Fe²⁺氧化为更易沉淀的Fe³⁺；H₂O₂的还原产物是水，<b>不引入新杂质</b>，故广泛使用。B方向相反；C调pH需加碱或氧化物；D此处不作催化剂。',tag:'推断断链',src:'G4 无机化工'},
+    {q:'从溶液中获得晶体的常用操作是',opts:['A. 蒸发浓缩、冷却结晶、过滤','B. 直接蒸干溶液','C. 加水稀释后静置','D. 分液'],ans:0,exp:'先<b>蒸发浓缩</b>使溶液接近饱和，再<b>冷却结晶</b>析出晶体，最后<b>过滤</b>分离。B直接蒸干会使可溶性杂质混入且可能使晶体分解；C稀释不会析出晶体；D分液用于分离互不相溶的液体。',tag:'用语错',src:'G4 无机化工'}
+  ],
+  'gk-structure': [
+    {q:'基态Cu原子的电子排布式是',opts:['A. [Ar]3d¹⁰4s¹','B. [Ar]3d⁹4s²','C. [Ar]3d¹⁰4s²','D. [Ar]4s²3d⁹'],ans:0,exp:'Cu为29号元素，按能量顺序应为3d⁹4s²，但<b>3d全充满更稳定</b>，故1个4s电子跃迁，实际为[Ar]3d¹⁰4s¹。B是未考虑全充满的写法；C电子总数多1个；D书写顺序与事实都不对。',tag:'概念错',src:'G5 物质结构'},
+    {q:'苯分子中碳原子的杂化类型及苯环中的大π键是',opts:['A. sp²杂化，6个未杂化的p轨道形成大π键','B. sp³杂化，无大π键','C. sp杂化，形成2个大π键','D. sp²杂化，只有4个p轨道参与'],ans:0,exp:'苯中每个碳形成3个σ键，为<b>sp²杂化</b>；每个碳剩下1个垂直于环平面的p轨道，<b>6个p轨道</b>侧向重叠形成大π键，使苯环特别稳定。B、C杂化类型错；D把参与大π键的p轨道数弄错。',tag:'概念错',src:'G5 物质结构'},
+    {q:'NaCl晶胞参数a=564 pm，NaCl摩尔质量为58.5 g·mol⁻¹，一个晶胞含4个NaCl，N_A=6.02×10²³ mol⁻¹，则NaCl晶体密度约为',opts:['A. 2.2 g·cm⁻³','B. 4.4 g·cm⁻³','C. 1.1 g·cm⁻³','D. 5.8 g·cm⁻³'],ans:0,exp:'a=5.64×10⁻⁸ cm，V=a³≈1.79×10⁻²² cm³；ρ=4×58.5/(6.02×10²³×1.79×10⁻²²)≈234/107.8≈<b>2.2 g·cm⁻³</b>。B把微粒数当作8个；C当作2个；D直接用摩尔质量。',tag:'计算错',src:'G5 物质结构'},
+    {q:'NaCl晶体中，每个Na⁺周围最近且等距离的Cl⁻数目为',opts:['A. 6','B. 4','C. 8','D. 12'],ans:0,exp:'NaCl中Na⁺与Cl⁻交替排列成立方体结构，每个Na⁺被上下、前后、左右共<b>6个</b>Cl⁻包围，配位数为6。B、C、D分别对应其他结构类型的配位数。',tag:'概念错',src:'G5 物质结构'},
+    {q:'下列元素中第一电离能最大的是',opts:['A. N','B. O','C. C','D. B'],ans:0,exp:'N的2p轨道为<b>半充满（2p³）</b>，较稳定，第一电离能出现反常，比同周期的O还大。故顺序为N>O>C>B。B容易误选，因为同周期一般从左到右增大，但ⅤA与ⅥA之间存在反常。',tag:'推断断链',src:'G5 物质结构'},
+    {q:'下列分子中，中心原子为sp³杂化且分子呈V形的是',opts:['A. H₂O','B. CO₂','C. BF₃','D. CH₄'],ans:0,exp:'H₂O中O为sp³杂化，2个σ键加2对孤对，分子呈<b>V形</b>。B中CO₂为sp杂化、直线形；C中BF₃为sp²杂化、平面三角形；D中CH₄为sp³杂化，但无孤对，呈正四面体形。',tag:'推断断链',src:'G5 物质结构'}
+  ],
+  'gk-organic': [
+    {q:'某烃的相对分子质量为42，能使溴水褪色，其结构简式为',opts:['A. CH₃CH=CH₂','B. CH₃CH₂CH₃','C. CH≡CCH₃','D. C₄H₁₀'],ans:0,exp:'相对分子质量42对应C₃H₆（12×3+6=42）；能使溴水褪色说明含C=C，故为<b>丙烯</b>。B为C₃H₈（44）；C为C₃H₄（40）；D为C₄H₁₀（58）。',tag:'计算错',src:'G6 有机化学'},
+    {q:'下列反应属于取代反应的是',opts:['A. 乙烯与溴水反应','B. 苯与液溴在FeBr₃催化下反应','C. 乙醇与金属钠反应','D. 乙醛的银镜反应'],ans:1,exp:'苯环上的氢被溴原子<b>取代</b>，生成溴苯和HBr，属取代反应。A是加成；C中钠置换羟基氢，属置换（广义取代中的一种特殊类型，教材归为置换）；D是氧化还原。',tag:'概念错',src:'G6 有机化学'},
+    {q:'某有机物能与NaHCO₃溶液反应放出CO₂，则该有机物一定含',opts:['A. —OH','B. —CHO','C. —COOH','D. 酯基'],ans:2,exp:'能与NaHCO₃反应放出CO₂是<b>羧基—COOH</b>的特征（酸性强于碳酸）。A中醇羟基酸性太弱；B中醛基不能与NaHCO₃反应（醛基只与银氨溶液、新制Cu(OH)₂等弱氧化剂反应）；D中酯基不与NaHCO₃反应。',tag:'推断断链',src:'G6 有机化学'},
+    {q:'分子式为C₄H₉Cl的卤代烃（不考虑立体异构）有',opts:['A. 3种','B. 4种','C. 5种','D. 2种'],ans:1,exp:'C₄H₉Cl相当于丁烷的一氯代物：正丁烷有2类等效氢、异丁烷有2类等效氢，共<b>4种</b>。A漏掉一种；C多算；D只考虑正丁烷的2种。',tag:'计算错',src:'G6 有机化学'},
+    {q:'核磁共振氢谱显示2组峰、峰面积比为3∶1的有机物是',opts:['A. 丙烷','B. 乙醇','C. 甲烷','D. 苯'],ans:0,exp:'丙烷CH₃CH₂CH₃有两类氢：6个甲基氢与2个CH₂氢，个数比6∶2=<b>3∶1</b>，符合题意。B中乙醇有3类氢（3∶2∶1）；C中甲烷只有1类氢；D中苯只有1类氢。',tag:'推断断链',src:'G6 有机化学'},
+    {q:'鉴别苯酚溶液和乙醇溶液，可选用的试剂是',opts:['A. FeCl₃溶液','B. 蒸馏水','C. NaCl溶液','D. 稀盐酸'],ans:0,exp:'苯酚遇FeCl₃显<b>紫色</b>，乙醇无此现象，故可鉴别。B、C、D中二者都易溶于水、不与试剂显色或反应，无法区分。',tag:'推断断链',src:'G6 有机化学'},
+    {q:'以乙烯为原料合成乙酸乙酯，必要的步骤包括',opts:['A. 加水制乙醇、氧化制乙酸，再酯化','B. 只需一步酯化','C. 只需加氢制乙烷','D. 只需发生消去反应'],ans:0,exp:'CH₂=CH₂+H₂O→CH₃CH₂OH；乙醇催化氧化得乙醛、再氧化得乙酸；最后CH₃COOH+C₂H₅OH⇌CH₃COOC₂H₅+H₂O。B缺原料；C、D都不能得到含羧基的产物。',tag:'推断断链',src:'G6 有机化学'},
+    {q:'某有机物完全燃烧只生成CO₂和H₂O，则该有机物',opts:['A. 一定含C、H元素，可能含O元素','B. 只含C、H两种元素','C. 一定含O元素','D. 一定含N元素'],ans:0,exp:'只生成CO₂和H₂O，说明一定含<b>C、H</b>；O元素可能来自有机物本身，也可能来自燃烧时消耗的O₂，无法仅凭产物判断，需通过质量数据计算确定。B、C都过度推断；D中若含N通常会生成N₂或氮氧化物。',tag:'推断断链',src:'G6 有机化学'}
   ]
 };
 
@@ -1505,25 +2890,69 @@ document.addEventListener('DOMContentLoaded', injectDeepContent);
 /* ================= 题库 =================
    优先使用 questions.js 中的扩充题库（70题），若未加载则用内置精简题库 */
 /* ============ 配套网课视频表 ============
-   数据源：B站 UP主「一化儿」《【高一化学】必修一+必修二 大合集》
-   合集 BV 号：BV1fDTu6yE9m（709万播放，2026年6月更新）
-   每节选了 1 个最贴合的分 P，t 填分 P 序号（B站从第1集开始数）。
-   想替换成自己的视频：直接改 bv / t 两个字段即可。
-   规则：
-   - bv: B站 BV 号（必填），t: 分P序号（可选，默认1）
-   - linkUrl: 如果想改成"跳转按钮"而不是内嵌，把 bv/t 删掉只留 linkUrl */
+   数据源：B站 UP主「一化儿」《高中化学基础与解法全集（涵盖所有）》
+   合集 BV 号：BV1Qi4y1R7tW（198 集，1.18 亿播放，持续更新中）
+   分 P 编号已按 2026-12-20 抓取的真实标题逐一核对映射。
+   注意：合集目前已更新到 P184（选必3·炔烃），选必3 后半部分（苯/卤代烃/醇酚/醛羧酸酯/合成/高分子）
+   合集尚未更新，暂用必修二对应基础分P替代，待合集更新后调整 t 字段即可。 */
 const VIDEO_LINKS = {
-  '1-1': { title: '物质的分类及转化',        bv: 'BV1fDTu6yE9m', t: 3,  linkUrl: '' },
-  '1-2': { title: '离子反应',                bv: 'BV1fDTu6yE9m', t: 7,  linkUrl: '' },
-  '1-3': { title: '氧化还原反应',            bv: 'BV1fDTu6yE9m', t: 12, linkUrl: '' },
-  '2-1': { title: '钠及其化合物',            bv: 'BV1fDTu6yE9m', t: 19, linkUrl: '' },
-  '2-2': { title: '氯及其化合物',            bv: 'BV1fDTu6yE9m', t: 21, linkUrl: '' },
-  '2-3': { title: '物质的量',                bv: 'BV1fDTu6yE9m', t: 24, linkUrl: '' },
-  '3-1': { title: '铁及其化合物',            bv: 'BV1fDTu6yE9m', t: 28, linkUrl: '' },
-  '3-2': { title: '金属材料',                bv: 'BV1fDTu6yE9m', t: 32, linkUrl: '' },
-  '4-1': { title: '原子结构与元素周期表',     bv: 'BV1fDTu6yE9m', t: 34, linkUrl: '' },
-  '4-2': { title: '元素周期律',              bv: 'BV1fDTu6yE9m', t: 40, linkUrl: '' },
-  '4-3': { title: '化学键（暂用原子结构替代）', bv: 'BV1fDTu6yE9m', t: 34, linkUrl: '' }
+  /* ===== 必修一（P3~P59，合集已完整覆盖） ===== */
+  '1-1': { title: '物质的分类及转化',        bv: 'BV1Qi4y1R7tW', t: 3,  linkUrl: '' },
+  '1-2': { title: '离子反应',                bv: 'BV1Qi4y1R7tW', t: 7,  linkUrl: '' },
+  '1-3': { title: '氧化还原反应',            bv: 'BV1Qi4y1R7tW', t: 15, linkUrl: '' },
+  '2-1': { title: '钠及其化合物',            bv: 'BV1Qi4y1R7tW', t: 25, linkUrl: '' },
+  '2-2': { title: '氯及其化合物',            bv: 'BV1Qi4y1R7tW', t: 27, linkUrl: '' },
+  '2-3': { title: '物质的量',                bv: 'BV1Qi4y1R7tW', t: 30, linkUrl: '' },
+  '3-1': { title: '铁及其化合物',            bv: 'BV1Qi4y1R7tW', t: 40, linkUrl: '' },
+  '3-2': { title: '金属材料',                bv: 'BV1Qi4y1R7tW', t: 44, linkUrl: '' },
+  '4-1': { title: '原子结构与元素周期表',     bv: 'BV1Qi4y1R7tW', t: 49, linkUrl: '' },
+  '4-2': { title: '元素周期律',              bv: 'BV1Qi4y1R7tW', t: 54, linkUrl: '' },
+  '4-3': { title: '化学键',                  bv: 'BV1Qi4y1R7tW', t: 55, linkUrl: '' },
+  /* ===== 必修二（P60~P88） ===== */
+  'bx2-5-1': { title: '硫及其化合物',          bv: 'BV1Qi4y1R7tW', t: 60, linkUrl: '' },
+  'bx2-5-2': { title: '氮及其化合物',          bv: 'BV1Qi4y1R7tW', t: 66, linkUrl: '' },
+  'bx2-5-3': { title: '硅及其化合物',          bv: 'BV1Qi4y1R7tW', t: 73, linkUrl: '' },
+  'bx2-6-1': { title: '化学反应与热能（原电池）', bv: 'BV1Qi4y1R7tW', t: 74, linkUrl: '' },
+  'bx2-6-2': { title: '化学反应速率与限度',     bv: 'BV1Qi4y1R7tW', t: 77, linkUrl: '' },
+  'bx2-7-1': { title: '甲烷与乙烯',            bv: 'BV1Qi4y1R7tW', t: 81, linkUrl: '' },
+  'bx2-7-2': { title: '乙醇与乙酸（酯化）',     bv: 'BV1Qi4y1R7tW', t: 84, linkUrl: '' },
+  'bx2-7-3': { title: '基本营养物质',          bv: 'BV1Qi4y1R7tW', t: 86, linkUrl: '' },
+  /* ===== 选必1 化学反应原理（P89~P151） ===== */
+  'xb1-1-1': { title: '焓变·反应热·热化学方程式', bv: 'BV1Qi4y1R7tW', t: 89, linkUrl: '' },
+  'xb1-1-2': { title: '反应热计算与盖斯定律',    bv: 'BV1Qi4y1R7tW', t: 91, linkUrl: '' },
+  'xb1-2-1': { title: '化学反应速率基本概念',   bv: 'BV1Qi4y1R7tW', t: 94, linkUrl: '' },
+  'xb1-2-2': { title: '化学平衡常数',          bv: 'BV1Qi4y1R7tW', t: 104, linkUrl: '' },
+  'xb1-2-3': { title: '水的电离与溶液酸碱性·pH', bv: 'BV1Qi4y1R7tW', t: 119, linkUrl: '' },
+  'xb1-3-1': { title: '盐类水解基本概念',        bv: 'BV1Qi4y1R7tW', t: 125, linkUrl: '' },
+  'xb1-3-2': { title: '沉淀溶解平衡',           bv: 'BV1Qi4y1R7tW', t: 129, linkUrl: '' },
+  'xb1-4-1': { title: '原电池基本概念',        bv: 'BV1Qi4y1R7tW', t: 140, linkUrl: '' },
+  'xb1-4-2': { title: '电解池基本概念',        bv: 'BV1Qi4y1R7tW', t: 143, linkUrl: '' },
+  /* ===== 选必2 物质结构与性质（P152~P178） ===== */
+  'xb2-1-1': { title: '构造原理·电子排布式',    bv: 'BV1Qi4y1R7tW', t: 153, linkUrl: '' },
+  'xb2-1-2': { title: '电离能与电负性',        bv: 'BV1Qi4y1R7tW', t: 157, linkUrl: '' },
+  'xb2-2-1': { title: '共价键·σ键与π键',      bv: 'BV1Qi4y1R7tW', t: 161, linkUrl: '' },
+  'xb2-2-2': { title: '氢键与范德华力',        bv: 'BV1Qi4y1R7tW', t: 168, linkUrl: '' },
+  'xb2-3-1': { title: '晶体常识·晶胞',        bv: 'BV1Qi4y1R7tW', t: 170, linkUrl: '' },
+  'xb2-3-2': { title: '分子晶体与共价晶体',     bv: 'BV1Qi4y1R7tW', t: 172, linkUrl: '' },
+  'xb2-3-3': { title: '离子晶体·金属晶体',      bv: 'BV1Qi4y1R7tW', t: 174, linkUrl: '' },
+  /* ===== 选必3 有机化学基础（P179~P184，合集持续更新中） ===== */
+  'xb3-1-1': { title: '有机物命名（烷+烯+炔）',  bv: 'BV1Qi4y1R7tW', t: 179, linkUrl: '' },
+  'xb3-1-2': { title: '研究有机化合物的一般方法', bv: 'BV1Qi4y1R7tW', t: 182, linkUrl: '' },
+  'xb3-2-1': { title: '烯烃·炔烃',            bv: 'BV1Qi4y1R7tW', t: 183, linkUrl: '' },
+  'xb3-2-2': { title: '苯及其同系物', bv: '', linkUrl: '' },
+  'xb3-2-3': { title: '卤代烃', bv: '', linkUrl: '' },
+  'xb3-2-4': { title: '醇与酚', bv: '', linkUrl: '' },
+  'xb3-2-5': { title: '醛·羧酸·酯', bv: '', linkUrl: '' },
+  'xb3-3-1': { title: '有机合成与推断', bv: '', linkUrl: '' },
+  'xb3-4-1': { title: '糖类·油脂·蛋白质', bv: '', linkUrl: '' },
+  'xb3-4-2': { title: '合成高分子化合物', bv: '', linkUrl: '' },
+  /* ===== 高考复习（映射到对应"考点精华"高考题型分P） ===== */
+  'gk-stse':       { title: '化学与可持续发展·STSE',   bv: 'BV1Qi4y1R7tW', t: 87, linkUrl: '' },
+  'gk-exp':        { title: '一定物质的量浓度溶液配制·实验', bv: 'BV1Qi4y1R7tW', t: 34, linkUrl: '' },
+  'gk-principle':  { title: '高考热点 Kp 计算（原理大题）', bv: 'BV1Qi4y1R7tW', t: 113, linkUrl: '' },
+  'gk-inorganic':  { title: '铁盐铜盐反应题型（化工流程雏形）', bv: 'BV1Qi4y1R7tW', t: 47, linkUrl: '' },
+  'gk-structure':  { title: '晶体密度计算题型（结构大题）', bv: 'BV1Qi4y1R7tW', t: 177, linkUrl: '' },
+  'gk-organic':    { title: '烯烃·有机基础（有机大题）', bv: 'BV1Qi4y1R7tW', t: 183, linkUrl: '' }
 };
 
 /* 把视频区挂载到每一节 sec-block 的开头 */
@@ -1555,8 +2984,8 @@ function renderVideoSlots(){
       body.innerHTML = `<div class="video-placeholder"><b>该平台不支持网页内嵌</b><span>点击下方按钮跳转到视频页面观看</span><a class="vp-btn" href="${v.linkUrl}" target="_blank" rel="noopener">▶ 打开网课（新标签页）</a></div>`;
       statusEl.textContent = '点击跳转观看';
     } else {
-      body.innerHTML = `<div class="video-placeholder"><b>该节网课待补充</b><span>老师/我会后续把视频链接配进来</span></div>`;
-      statusEl.textContent = '待补充';
+      body.innerHTML = `<div class="video-placeholder"><b>📭 本节暂无配套视频</b><span>「一化儿」合集尚未更新到此节，可先用文字知识点 + 习题学习</span></div>`;
+      statusEl.textContent = '暂无视频';
     }
 
     slot.appendChild(head);
@@ -1567,6 +2996,27 @@ function renderVideoSlots(){
   setupVideoObserver();
 }
 document.addEventListener('DOMContentLoaded', renderVideoSlots);
+
+/* 静态占位符（必修二/选必/高考）点击才加载视频，避免自动播放串音 */
+document.addEventListener('click', e=>{
+  const ph=e.target.closest('.video-placeholder[data-bv]');
+  if(!ph||ph.dataset.loaded) return;
+  const bv=ph.dataset.bv, pg=ph.dataset.page||1;
+  ph.dataset.loaded='1';
+  ph.innerHTML=`<iframe src="https://player.bilibili.com/player.html?bvid=${bv}&page=${pg}&high_quality=1&danmaku=0" style="width:100%;aspect-ratio:16/9;border:0;border-radius:8px" allowfullscreen></iframe>`;
+});
+/* 切页时清空所有未加载的占位符（防止切回来又自动播） */
+window.pauseAllVideos=function(){
+  document.querySelectorAll('.video-placeholder[data-bv] iframe, iframe').forEach(f=>{
+    try{f.remove();}catch(e){}
+  });
+  document.querySelectorAll('.video-placeholder[data-bv]').forEach(ph=>{
+    ph.dataset.loaded='';
+    const bv=ph.dataset.bv, pg=ph.dataset.page||1;
+    const txt=ph.querySelector('b');
+    ph.innerHTML=(txt?txt.outerHTML:'<b>点击播放</b>')+'<div class="vp-play"></div>';
+  });
+};
 
 const QUESTIONS = window.CHEM_QUESTIONS || {
   '1-1': [
@@ -1704,7 +3154,7 @@ const QUESTIONS = window.CHEM_QUESTIONS || {
   ]
 };
 
-const SECTION_TOTAL = 11;
+const SECTION_TOTAL = 51;
 const LS_PROGRESS = 'chem_progress_v1';
 const LS_MISTAKES = 'chem_mistakes_v1';
 const LS_THEME = 'chem_theme_v1';
@@ -1835,7 +3285,12 @@ $$('.tree-item[data-chapter]').forEach(b=>b.addEventListener('click',()=>{
   $$('.cs-btn').forEach(x=>x.classList.toggle('active', x.dataset.chapter===ch));
   $$('.chapter-body').forEach(x=>x.classList.toggle('active', x.dataset.chapterBody===ch));
   $$('.tree-item[data-chapter]').forEach(x=>x.classList.toggle('active',x===b));
-  setTimeout(()=>{ const el=$('#sec-'+ch+'-'+sec); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },120);
+  setTimeout(()=>{
+    // 兼容必修一旧 id（sec-1-1）与新册次 id（sec-bx2-5-1）
+    let el=$('#sec-'+ch+'-'+sec);
+    if(!el && ch==='bx1') el=$('#sec-'+sec);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  },120);
 }));
 
 /* 章节卡片：进入对应章节 */
@@ -1844,7 +3299,11 @@ $$('.chapter-card').forEach(c=>c.addEventListener('click',()=>{
   goPage('chapters');
   $$('.cs-btn').forEach(x=>x.classList.toggle('active', x.dataset.chapter===ch));
   $$('.chapter-body').forEach(x=>x.classList.toggle('active', x.dataset.chapterBody===ch));
-  setTimeout(()=>{ const el=$('#sec-'+ch+'-'+sec); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },120);
+  setTimeout(()=>{
+    let el=$('#sec-'+ch+'-'+sec);
+    if(!el && ch==='bx1') el=$('#sec-'+sec);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  },120);
 }));
 
 /* 章节切换 tab */
@@ -2045,6 +3504,255 @@ $('#tipNext').addEventListener('click',()=>{ tipIdx=(tipIdx+1)%TIPS.length; $('#
 window.closeModal=()=>$('#quizModal').classList.remove('show');
 $('#quizModal').addEventListener('click',e=>{ if(e.target.id==='quizModal') window.closeModal(); });
 
+/* ========== 🎮 化学大陆 · RPG 冒险 ========== */
+(function(){
+  const $=id=>document.getElementById(id);
+
+  // ===== 存档 =====
+  const store={
+    get(k,d){try{return JSON.parse(localStorage.getItem('rpg_'+k))??d}catch(e){return d}},
+    set(k,v){localStorage.setItem('rpg_'+k,JSON.stringify(v))}
+  };
+
+  let player=store.get('player',{
+    lv:1,hp:100,hpmax:100,atk:15,def:5,gold:50,exp:0,expnext:50,potion:2,
+    cleared:0 // 已通关区域数
+  });
+
+  // ===== 9 大区域 =====
+  const REGIONS=[
+    {name:'化合物平原',icon:'🌾',enemy:{name:'分子史莱姆',sprite:'🟢',hp:40,atk:8,def:2},boss:{name:'元素巨像',sprite:'🗿',hp:120,atk:15,def:5},reward:{gold:30,exp:20}},
+    {name:'离子海滩',icon:'🏖️',enemy:{name:'氯离子怪',sprite:'🧂',hp:55,atk:10,def:3},boss:{name:'电解魔王',sprite:'⚡',hp:160,atk:18,def:6},reward:{gold:50,exp:30}},
+    {name:'氧化火山',icon:'🌋',enemy:{name:'还原剂小鬼',sprite:'👺',hp:70,atk:13,def:4},boss:{name:'氧化之王',sprite:'🔥',hp:200,atk:22,def:8},reward:{gold:80,exp:40}},
+    {name:'钠之沙漠',icon:'🏜️',enemy:{name:'钠离子兵',sprite:'🔵',hp:85,atk:15,def:5},boss:{name:'过氧化巨兽',sprite:'💥',hp:250,atk:26,def:10},reward:{gold:100,exp:50}},
+    {name:'氯气峡谷',icon:'🏔️',enemy:{name:'氯气雾怪',sprite:'☁️',hp:100,atk:18,def:6},boss:{name:'剧毒之母',sprite:'🐍',hp:300,atk:30,def:12},reward:{gold:130,exp:60}},
+    {name:'摩尔森林',icon:'🌲',enemy:{name:'阿伏伽德罗雀',sprite:'🐦',hp:120,atk:20,def:7},boss:{name:'常数守护者',sprite:'🦉',hp:350,atk:34,def:14},reward:{gold:160,exp:70}},
+    {name:'铁矿洞穴',icon:'⛏️',enemy:{name:'铁离子矿工',sprite:'⚫',hp:140,atk:23,def:8},boss:{name:'三价铁龙王',sprite:'🐉',hp:420,atk:38,def:16},reward:{gold:200,exp:80}},
+    {name:'周期表塔',icon:'🗼',enemy:{name:'周期幽灵',sprite:'👻',hp:165,atk:26,def:10},boss:{name:'门捷列夫幻影',sprite:'🧙',hp:500,atk:42,def:18},reward:{gold:250,exp:100}},
+    {name:'化学键圣殿',icon:'🏛️',enemy:{name:'共价鸟',sprite:'🐤',hp:190,atk:30,def:12},boss:{name:'化学键之神',sprite:'👑',hp:650,atk:50,def:22},reward:{gold:400,exp:150}},
+  ];
+
+  // ===== 题库 =====
+  const QUIZ=[
+    {q:'下列属于电解质的是？',o:['Cu','蔗糖','NaCl固体','CO₂'],a:2},
+    {q:'Na在空气中燃烧的产物？',o:['Na₂O','Na₂O₂','NaOH','NaHCO₃'],a:1},
+    {q:'1mol H₂O含分子数约为？',o:['6.02×10²³','3.01×10²³','1.204×10²⁴','1'],a:0},
+    {q:'能大量共存的离子组？',o:['H⁺+OH⁻','Ba²⁺+SO₄²⁻','Na⁺+Cl⁻','Ag⁺+Cl⁻'],a:2},
+    {q:'Fe与盐酸反应生成？',o:['FeCl₃','FeCl₂','Fe₂O₃','FeO'],a:1},
+    {q:'Cl₂通入NaOH生成？',o:['NaCl','NaClO','NaCl+NaClO','HCl'],a:2},
+    {q:'属于氧化还原反应的是？',o:['CaCO₃分解','Na₂O+H₂O','Fe+CuSO₄','NaOH+HCl'],a:2},
+    {q:'同周期从左到右？',o:['半径增大','金属性增强','非金属性增强','电子层增多'],a:2},
+    {q:'NaCl晶体中的化学键？',o:['共价键','离子键','金属键','氢键'],a:1},
+    {q:'配制0.5mol/L NaCl 200mL需NaCl？(M=58.5)',o:['5.85g','11.7g','2.925g','8.775g'],a:1},
+    {q:'下列是胶体的是？',o:['食盐水','豆浆','酒精溶液','糖水'],a:1},
+    {q:'Na₂O₂与水反应生成？',o:['NaOH+O₂','Na₂CO₃','NaCl','NaHCO₃'],a:0},
+    {q:'检验Fe³⁺用？',o:['KSCN','酚酞','盐酸','NaOH'],a:0},
+    {q:'标准状况下22.4L O₂物质的量？',o:['0.5mol','1mol','2mol','22.4mol'],a:1},
+    {q:'下列是酸性氧化物的是？',o:['CO','CO₂','Na₂O','CaO'],a:1},
+  ];
+
+  // ===== 商店 =====
+  const SHOP=[
+    {id:'sword',icon:'🗡️',name:'试管之剑+1',price:100,type:'atk',val:5},
+    {id:'armor',icon:'🛡️',name:'实验服+1',price:100,type:'def',val:3},
+    {id:'hpup',icon:'❤️',name:'生命强化',price:150,type:'hpmax',val:20},
+    {id:'potion',icon:'🧃',name:'药水（回复30）',price:40,type:'potion',val:1},
+  ];
+
+  // ===== 状态 =====
+  let currentRegion=0;
+  let battle=null; // {enemy, isBoss}
+
+  // ===== 界面切换 =====
+  function show(id){
+    ['rpg-menu','rpg-map','rpg-region','rpg-shop','rpg-status','rpg-battle'].forEach(s=>$(s).classList.add('hidden'));
+    if(id) $(id).classList.remove('hidden');
+  }
+
+  // ===== 顶部状态刷新 =====
+  function refreshTop(){
+    $('rpg-lv').textContent=player.lv;
+    $('rpg-hp').textContent=Math.max(0,player.hp);
+    $('rpg-hpmax').textContent=player.hpmax;
+    $('rpg-atk').textContent=player.atk;
+    $('rpg-def').textContent=player.def;
+    $('rpg-gold').textContent=player.gold;
+    $('rpg-exp').textContent=player.exp;
+    $('rpg-expnext').textContent=player.expnext;
+    $('rpg-potion').textContent=player.potion;
+    store.set('player',player);
+  }
+
+  // ===== 地图 =====
+  function renderMap(){
+    const wrap=$('rpg-map-grid');wrap.innerHTML='';
+    REGIONS.forEach((r,i)=>{
+      const unlocked=i<=player.cleared;
+      const cleared=i<player.cleared;
+      const div=document.createElement('div');
+      div.className='rpg-region'+(unlocked?'':' locked')+(cleared?' cleared':'');
+      div.innerHTML=`<div class="icon">${r.icon}</div><b>第${i+1}区 · ${r.name}</b><small>${cleared?'✅ 已通关':unlocked?'▶ 进入':'🔒 未解锁'}</small>`;
+      if(unlocked) div.onclick=()=>enterRegion(i);
+      wrap.appendChild(div);
+    });
+  }
+
+  function enterRegion(i){
+    currentRegion=i;
+    $('rpg-region-name').textContent=`${REGIONS[i].icon} 第${i+1}区 · ${REGIONS[i].name}`;
+    $('rpg-region-log').textContent='你来到了 '+REGIONS[i].name+'，准备好冒险了吗？';
+    show('rpg-region');
+  }
+
+  // ===== 商店 =====
+  function renderShop(){
+    const wrap=$('rpg-shop-grid');wrap.innerHTML='';
+    SHOP.forEach(item=>{
+      const div=document.createElement('div');
+      div.className='rpg-shop-item';
+      div.innerHTML=`<div class="icon">${item.icon}</div><b>${item.name}</b><div class="price">🪙 ${item.price}</div>`;
+      const btn=document.createElement('button');
+      btn.textContent='购买';
+      btn.disabled=player.gold<item.price;
+      btn.onclick=()=>buyItem(item);
+      div.appendChild(btn);
+      wrap.appendChild(div);
+    });
+  }
+  function buyItem(item){
+    if(player.gold<item.price) return;
+    player.gold-=item.price;
+    if(item.type==='atk') player.atk+=item.val;
+    else if(item.type==='def') player.def+=item.val;
+    else if(item.type==='hpmax'){player.hpmax+=item.val;player.hp+=item.val;}
+    else if(item.type==='potion') player.potion+=item.val;
+    refreshTop();renderShop();
+  }
+
+  // ===== 状态页 =====
+  function renderStatus(){
+    $('rpg-status-box').innerHTML=`
+      🧑‍🔬 等级：Lv.${player.lv}<br>
+      ❤️ 生命：${Math.max(0,player.hp)} / ${player.hpmax}<br>
+      ⚔️ 攻击：${player.atk}<br>
+      🛡️ 防御：${player.def}<br>
+      🪙 金币：${player.gold}<br>
+      🧪 经验：${player.exp} / ${player.expnext}<br>
+      🧃 药水：${player.potion}<br>
+      ✅ 已通关区域：${player.cleared} / ${REGIONS.length}
+    `;
+  }
+
+  // ===== 战斗 =====
+  function startBattle(isBoss){
+    const r=REGIONS[currentRegion];
+    const e=isBoss?r.boss:r.enemy;
+    battle={enemy:{...e,maxhp:e.hp},isBoss};
+    $('rpg-enemy-sprite').textContent=e.sprite;
+    $('rpg-enemy-name').textContent=(isBoss?'👹 ':'')+e.name;
+    updateBattleUI();
+    $('rpg-battle-log').textContent=(isBoss?'⚠️ BOSS战！':'⚔️ 遭遇战！')+' '+e.name+' 出现了！';
+    show('rpg-battle');
+  }
+
+  function updateBattleUI(){
+    if(!battle) return;
+    const e=battle.enemy;
+    $('rpg-enemy-hpbar').style.width=(e.hp/e.maxhp*100)+'%';
+    $('rpg-enemy-hp').textContent=Math.max(0,e.hp)+'/'+e.maxhp;
+    $('rpg-hero-hpbar').style.width=(player.hp/player.hpmax*100)+'%';
+  }
+
+  function playerAttack(correct){
+    if(!battle) return;
+    const dmg=correct?player.atk:Math.floor(player.atk*0.3);
+    battle.enemy.hp-=dmg;
+    $('rpg-battle-log').textContent=correct?`🗡️ 答对了！造成 ${dmg} 点伤害！`:`💔 答错了！攻击无力，仅造成 ${dmg} 点伤害`;
+    updateBattleUI();
+    if(battle.enemy.hp<=0){winBattle();return;}
+    // 敌人反击
+    setTimeout(enemyTurn,800);
+  }
+
+  function enemyTurn(){
+    if(!battle) return;
+    const dmg=Math.max(1,battle.enemy.atk-player.def);
+    player.hp-=dmg;
+    $('rpg-battle-log').textContent+=`\n${battle.enemy.name} 反击，你受到 ${dmg} 点伤害`;
+    refreshTop();updateBattleUI();
+    if(player.hp<=0){loseBattle();}
+  }
+
+  function winBattle(){
+    const r=REGIONS[currentRegion];
+    const reward=battle.isBoss?r.reward:{gold:Math.floor(r.reward.gold/3),exp:Math.floor(r.reward.exp/2)};
+    player.gold+=reward.gold;
+    player.exp+=reward.exp;
+    $('rpg-battle-log').textContent+=`\n🎉 胜利！获得 ${reward.gold}金币 +${reward.exp}EXP`;
+    // 升级
+    while(player.exp>=player.expnext){
+      player.exp-=player.expnext;
+      player.lv++;player.expnext=Math.floor(player.expnext*1.4);
+      player.hpmax+=10;player.hp=player.hpmax;player.atk+=3;player.def+=1;
+      $('rpg-battle-log').textContent+=`\n⬆️ 升级！Lv.${player.lv}，全属性提升，HP回满！`;
+    }
+    // BOSS 通关解锁下一区
+    if(battle.isBoss&&currentRegion===player.cleared){
+      player.cleared=Math.min(REGIONS.length,player.cleared+1);
+      $('rpg-battle-log').textContent+=`\n🗺️ 解锁下一区域！`;
+    }
+    refreshTop();
+    setTimeout(()=>{show('rpg-region');$('rpg-region-log').textContent=$('rpg-battle-log').textContent;},1500);
+  }
+
+  function loseBattle(){
+    player.hp=Math.floor(player.hpmax*0.5);
+    refreshTop();
+    $('rpg-battle-log').textContent=`💀 你倒下了...被传送回据点，HP恢复一半`;
+    setTimeout(()=>show('rpg-menu'),1500);
+  }
+
+  // ===== 答题弹窗 =====
+  function askQuestion(){
+    const q=QUIZ[Math.floor(Math.random()*QUIZ.length)];
+    $('rpg-q-text').textContent=q.q;
+    const wrap=$('rpg-q-options');wrap.innerHTML='';
+    q.o.forEach((opt,i)=>{
+      const b=document.createElement('button');
+      b.textContent=String.fromCharCode(65+i)+'. '+opt;
+      b.onclick=()=>{$('rpg-question').classList.add('hidden');playerAttack(i===q.a);};
+      wrap.appendChild(b);
+    });
+    $('rpg-question').classList.remove('hidden');
+  }
+
+  // ===== 按钮绑定 =====
+  $('btn-rpg-map').onclick=()=>{renderMap();show('rpg-map');};
+  $('btn-rpg-shop').onclick=()=>{renderShop();show('rpg-shop');};
+  $('btn-rpg-status').onclick=()=>{renderStatus();show('rpg-status');};
+  $('btn-rpg-explore').onclick=()=>startBattle(false);
+  $('btn-rpg-boss').onclick=()=>startBattle(true);
+  $('btn-rpg-heal').onclick=()=>{
+    if(player.potion<=0){$('rpg-region-log').textContent='没有药水了！去商店买。';return;}
+    player.potion--;player.hp=Math.min(player.hpmax,player.hp+30);
+    refreshTop();
+    $('rpg-region-log').textContent='🧃 喝下药水，HP+30！';
+  };
+  $('btn-rpg-attack').onclick=askQuestion;
+  $('btn-rpg-item').onclick=()=>{
+    if(player.potion<=0){$('rpg-battle-log').textContent='没有药水了！';return;}
+    player.potion--;player.hp=Math.min(player.hpmax,player.hp+30);
+    refreshTop();updateBattleUI();
+    $('rpg-battle-log').textContent='🧃 战斗中药水回复30HP！';
+    setTimeout(enemyTurn,800);
+  };
+  $('btn-rpg-flee').onclick=()=>{show('rpg-region');$('rpg-region-log').textContent='🏃 你逃跑了...';};
+  document.querySelectorAll('.rpg-back').forEach(b=>b.onclick=()=>show(b.dataset.back||'rpg-menu'));
+
+  // 初始化
+  refreshTop();
+  show('rpg-menu');
+})();
 </script>
 </body>
 </html>

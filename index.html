@@ -485,7 +485,7 @@ body.dark .mini-table th{color:var(--ink)}
   <div class="topbar-inner">
     <div class="logo" data-page="home">
       <span class="logo-mark">化</span>
-      <div class="logo-text"><strong>高中化学</strong><small>人教版全套 · 必修+选必+高考 <i class="build-tag" title="页面版本号，若不是最新请强制刷新">v12.22d</i></small></div>
+      <div class="logo-text"><strong>高中化学</strong><small>人教版全套 · 必修+选必+高考 <i class="build-tag" title="页面版本号，若不是最新请强制刷新">v12.22e</i></small></div>
     </div>
     <nav class="main-nav" id="mainNav">
       <button class="nav-btn active" data-page="home">首页导览</button>
@@ -3673,7 +3673,7 @@ $('#quizModal').addEventListener('click',e=>{ if(e.target.id==='quizModal') wind
 
   // ===== 存档 =====
   const store={
-    get(k,d){try{return JSON.parse(localStorage.getItem('rpg_'+k))??d}catch(e){return d}},
+    get(k,d){try{var v=JSON.parse(localStorage.getItem('rpg_'+k));return (v===null||v===undefined)?d:v}catch(e){return d}},
     set(k,v){localStorage.setItem('rpg_'+k,JSON.stringify(v))}
   };
 

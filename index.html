@@ -3113,6 +3113,11 @@ const VIDEO_LINKS = {
   'gk-organic':    { title: '烯烃·有机基础（有机大题）', bv: 'BV1Qi4y1R7tW', t: 183, linkUrl: '' }
 };
 
+/* 占位符统一由这里生成，bv / page 都写在标签上，避免取错视频 */
+function buildPlaceholder(v){
+  return `<div class="video-placeholder" data-bv="${v.bv}" data-page="${v.t||1}"><b>点击播放 ${v.title}</b><span>内嵌 B站播放器 · 点击后加载，切页自动停止</span></div>`;
+}
+
 /* 把视频区挂载到每一节 sec-block 的开头 */
 function renderVideoSlots(){
   Object.entries(VIDEO_LINKS).forEach(([key, v]) => {
@@ -3132,8 +3137,8 @@ function renderVideoSlots(){
     let statusEl = head.querySelector('.vs-status');
 
     if(v.bv){
-      // 初始不直接加载 iframe，让 IntersectionObserver 在进入视野时再加载
-      body.innerHTML = `<div class="video-placeholder"><b>点击播放 ${v.title}</b><span>内嵌 B站播放器 · 仅在可视区域加载</span></div>`;
+      // 初始只放占位符，点击才加载（避免移动端多视频同时加载串音）
+      body.innerHTML = buildPlaceholder(v);
       statusEl.textContent = '内嵌可播';
     } else if(v.embedUrl){
       body.innerHTML = `<iframe src="${v.embedUrl}" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>`;
@@ -3165,14 +3170,11 @@ document.addEventListener('click', e=>{
 });
 /* 切页时清空所有未加载的占位符（防止切回来又自动播） */
 window.pauseAllVideos=function(){
-  document.querySelectorAll('.video-placeholder[data-bv] iframe, iframe').forEach(f=>{
-    try{f.remove();}catch(e){}
-  });
-  document.querySelectorAll('.video-placeholder[data-bv]').forEach(ph=>{
-    ph.dataset.loaded='';
-    const bv=ph.dataset.bv, pg=ph.dataset.page||1;
-    const txt=ph.querySelector('b');
-    ph.innerHTML=(txt?txt.outerHTML:'<b>点击播放</b>')+'<div class="vp-play"></div>';
+  // 只清理视频 slot，还原成带正确 bv/page 的占位符
+  document.querySelectorAll('.video-slot').forEach(slot=>{
+    const v = VIDEO_LINKS[slot.dataset.videoKey];
+    const body = slot.querySelector('.video-body');
+    if(body && v && v.bv) body.innerHTML = buildPlaceholder(v);
   });
 };
 
@@ -3382,16 +3384,10 @@ function setupVideoObserver(){
       if(!v || !v.bv) return;
 
       if(entry.isIntersecting){
-        // 进入视野：如果 iframe 被清空了，重新加载
-        const existing = body.querySelector('iframe');
-        if(!existing || existing.src === 'about:blank' || existing.src === ''){
-          const page = v.t ? `&page=${encodeURIComponent(v.t)}` : '';
-          body.innerHTML = `<iframe src="https://player.bilibili.com/player.html?bvid=${encodeURIComponent(v.bv)}&autoplay=0&danmaku=0${page}" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>`;
-        }
+        // 进入视野不自动加载，等用户点击，杜绝串音
       } else {
-        // 滚出视野：立即暂停
-        const f = body.querySelector('iframe');
-        if(f) { try { f.src = 'about:blank'; } catch(e){} }
+        // 滚出视野：卸载 iframe 并还原占位符，下次进入可重新点击
+        if(body.querySelector('iframe')) body.innerHTML = buildPlaceholder(v);
       }
     });
   }, { threshold: 0.3 });

@@ -382,6 +382,8 @@ body.dark .mini-table th{color:var(--ink)}
 .video-slot-head{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:13px;font-weight:700;color:var(--blue-deep)}
 .video-slot-head .vs-tag{font-size:11px;background:var(--blue);color:#fff;border-radius:6px;padding:1px 7px;font-weight:600}
 .video-slot-head .vs-status{margin-left:auto;font-weight:500;font-size:12px}
+.vs-open{margin-left:auto;font-size:12px;font-weight:600;color:#0b5cab;text-decoration:none;background:#fff;border:1px solid #bcd6f0;border-radius:6px;padding:2px 8px}
+.vs-open:hover{background:#eaf3ff}
 .video-body{background:#0b1220;aspect-ratio:16/9;position:relative}
 .video-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#cbd5e1;font-size:13px;text-align:center;padding:0 20px}
@@ -483,7 +485,7 @@ body.dark .mini-table th{color:var(--ink)}
   <div class="topbar-inner">
     <div class="logo" data-page="home">
       <span class="logo-mark">化</span>
-      <div class="logo-text"><strong>高中化学</strong><small>人教版全套 · 必修+选必+高考 <i class="build-tag" title="页面版本号，若不是最新请强制刷新">v12.22c</i></small></div>
+      <div class="logo-text"><strong>高中化学</strong><small>人教版全套 · 必修+选必+高考 <i class="build-tag" title="页面版本号，若不是最新请强制刷新">v12.22d</i></small></div>
     </div>
     <nav class="main-nav" id="mainNav">
       <button class="nav-btn active" data-page="home">首页导览</button>
@@ -3130,7 +3132,8 @@ function renderVideoSlots(){
 
     const head = document.createElement('div');
     head.className = 'video-slot-head';
-    head.innerHTML = `<span class="vs-tag">📺 配套网课</span><span>${v.title}</span><span class="vs-status"></span>`;
+    const biliLink = v.t ? `<a class="vs-open" href="https://www.bilibili.com/video/${v.bv}?p=${v.t}" target="_blank" rel="noopener">B站打开</a>` : '';
+    head.innerHTML = `<span class="vs-tag">📺 配套网课</span><span>${v.title}</span>${biliLink}<span class="vs-status"></span>`;
 
     const body = document.createElement('div');
     body.className = 'video-body';
@@ -3169,7 +3172,7 @@ document.addEventListener('click', e=>{
   // B站新版播放器靠 cid 定位分P，只给 page 会被忽略并回落到第1P
   const cidParam = cid ? `&cid=${encodeURIComponent(cid)}` : '';
   ph.dataset.loaded='1';
-  const iframeHtml=`<iframe src="https://player.bilibili.com/player.html?bvid=${bv}${cidParam}&page=${pg}&high_quality=1&danmaku=0&autoplay=0" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>`;
+  const iframeHtml=`<iframe src="https://player.bilibili.com/player.html?aid=550216398&bvid=${bv}${cidParam}&page=${pg}&p=${pg}&high_quality=1&danmaku=0&autoplay=0" scrolling="no" frameborder="0" allowfullscreen="true"></iframe>`;
   // iframe 必须直接挂在 .video-body 下，否则会被占位符的 min-height 压成一条
   const body=ph.closest('.video-body');
   if(body){ body.innerHTML=iframeHtml; } else { ph.innerHTML=iframeHtml; }

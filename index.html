@@ -399,6 +399,7 @@ body.dark .mini-table th{color:var(--ink)}
 .rpg-topbar{display:flex;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#2c3e70,#1a2440);color:#fff;padding:10px 16px;border-radius:10px;margin:10px 0 14px;font-size:13px}
 .rpg-topbar b{color:#ffd700;margin-left:3px}
 .rpg-menu{background:linear-gradient(135deg,#1a2440,#3a4f8a);border-radius:16px;padding:36px 20px;text-align:center;color:#fff}
+.rpg-wip{margin:16px auto 0;max-width:560px;font-size:12px;color:#c7d2fe;background:rgba(255,255,255,.08);border:1px dashed rgba(199,210,254,.4);border-radius:8px;padding:9px 13px;line-height:1.65;text-align:left}
 .rpg-title{font-size:30px;font-weight:800;margin-bottom:6px}
 .rpg-sub{opacity:0.8;font-size:13px;margin-bottom:20px}
 .rpg-btns{display:flex;flex-direction:column;gap:10px;max-width:260px;margin:0 auto}
@@ -485,7 +486,7 @@ body.dark .mini-table th{color:var(--ink)}
   <div class="topbar-inner">
     <div class="logo" data-page="home">
       <span class="logo-mark">化</span>
-      <div class="logo-text"><strong>高中化学</strong><small>人教版全套 · 必修+选必+高考 <i class="build-tag" title="页面版本号，若不是最新请强制刷新">v12.22e</i></small></div>
+      <div class="logo-text"><strong>高中化学</strong><small>人教版全套 · 必修+选必+高考 <i class="build-tag" title="页面版本号，若不是最新请强制刷新">v12.23a</i></small></div>
     </div>
     <nav class="main-nav" id="mainNav">
       <button class="nav-btn active" data-page="home">首页导览</button>
@@ -2104,6 +2105,7 @@ body.dark .mini-table th{color:var(--ink)}
           <button class="rpg-btn" id="btn-rpg-shop">🏪 商店</button>
           <button class="rpg-btn" id="btn-rpg-status">📊 我的状态</button>
         </div>
+        <p class="rpg-wip">🚧 本模块持续开发中：当前 9 个区域对应必修一内容，后续将扩展到必修二、选必 1/2/3 与高考复习章节，并加入技能与装备系统。</p>
       </div>
 
       <!-- 大地图 -->
@@ -2194,8 +2196,19 @@ body.dark .mini-table th{color:var(--ink)}
         </div>
       </div>
 
+      <div class="notice-card" style="background:#fffbeb;border-color:#fde68a">
+        <div class="notice-icon">⏳</div>
+        <div>
+          <b>留言加载可能较慢，请耐心等待</b>
+          <p style="margin:6px 0 0;color:var(--ink-2);line-height:1.75">
+            留言板依赖 GitHub 的服务，受国内网络环境影响，首次打开通常需要 <b>10~60 秒</b>才能显示出留言内容，属于正常现象，请不要急着关掉页面。
+            如果等待超过 1 分钟仍是空白，可以尝试：<b>刷新页面</b>、<b>切换网络</b>（例如改用手机热点）、或<b>换一个浏览器</b>。
+          </p>
+        </div>
+      </div>
+
       <div id="giscusMount" style="margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px">
-        <div style="text-align:center;color:var(--ink-2);padding:30px 0">留言区加载中…（首次打开需联网拉取 Giscus，请稍候）</div>
+        <div style="text-align:center;color:var(--ink-2);padding:30px 0">留言区加载中…（首次打开需联网拉取 Giscus，网络较慢时请耐心等待 10~60 秒）</div>
       </div>
 
       <div class="notice-card small" style="margin-top:12px">
